@@ -19,10 +19,6 @@ int main(void)
         *answer = 99;
     }
     printf("a[1]=%d\n", a[1]);
-    const char *names[] = {"red", "green", "blue"};
-    const char *temp = names[0];
-    names[0] = names[2];
-    names[2] = temp;
-    for (int i = 0; i < 3; ++i) { printf("%s\n", names[i]); }
+
     return 0;
 }
