@@ -71,7 +71,7 @@
 .md-typeset .memfig-head { padding-bottom: .3rem; color: #59675e; font-size: .64rem; }
 .md-typeset .memfig-ptr { display: flex; align-items: center; justify-content: space-between; gap: .8em; min-width: 7.2em; align-self: stretch; margin-top: -1px; padding: 0 .6em; border: 1.5px solid #388e3c; background: #dcefe0; font-family: var(--md-code-font); color: #194e2c; }
 .md-typeset .memfig-ptr::after { content: ""; width: .55em; height: .55em; border-radius: 50%; background: #2e7d32; }
-.md-typeset .memfig-arrow { position: relative; height: 1.5px; background: #2e7d32; }
+.md-typeset .memfig-arrow { position: relative; height: 1.5px; margin-left: calc(-.875em - 1.5px); background: #2e7d32; }
 .md-typeset .memfig-arrow::after { content: ""; position: absolute; right: -1px; top: -.32em; border-left: .6em solid #2e7d32; border-top: .33em solid transparent; border-bottom: .33em solid transparent; }
 .md-typeset .memfig-cells { display: flex; margin: .3em 0; }
 .md-typeset .memfig-cells span { display: flex; align-items: center; justify-content: center; width: 1.8em; height: 2.1em; margin-left: -1px; border: 1px solid #9fbfa8; background: white; font-family: var(--md-code-font); }
