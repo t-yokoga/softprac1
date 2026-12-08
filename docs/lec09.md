@@ -281,16 +281,15 @@ const char *names[] = {"toyama", "ishikawa", "fukui"};
 `names`の各要素には，文字列リテラルの先頭のアドレスが入ります．
 文字列の文字そのものは`names`の中にはなく，別の場所に置かれています．
 
-~~~text
-names（ポインタ配列）       文字列リテラル
-+----------+
-| names[0] | ---------->  t o y a m a \0
-+----------+
-| names[1] | ---------->  i s h i k a w a \0
-+----------+
-| names[2] | ---------->  f u k u i \0
-+----------+
-~~~
+<figure class="memfig">
+<div class="memfig-grid">
+  <div class="memfig-head">names（ポインタ配列）</div><div></div><div class="memfig-head">文字列リテラル（別の場所に置かれる）</div>
+  <div class="memfig-ptr">names[0]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>t</span><span>o</span><span>y</span><span>a</span><span>m</span><span>a</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr">names[1]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>i</span><span>s</span><span>h</span><span>i</span><span>k</span><span>a</span><span>w</span><span>a</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr">names[2]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>f</span><span>u</span><span>k</span><span>u</span><span>i</span><span class="nul">\0</span></div>
+</div>
+<figcaption>ポインタ配列<code>names</code>の各要素は，文字列の先頭のアドレスを保存しています．</figcaption>
+</figure>
 
 `names`の3つの要素はメモリ上で連続していますが，指す先の文字列どうしが連続しているとは限りません．
 また，各要素が指す文字列の長さはばらばらで構いません．
@@ -435,12 +434,22 @@ int **p = rows;
 ポインタ配列と二次元配列は，どちらも`x[i][j]`の形で要素にアクセスできます．
 しかし，メモリ上でのデータの並び方は異なります．
 
-~~~text
-二次元配列 a:       [1 2 3][4 5 6]    6個のintが行ごとに連続して並ぶ
-ポインタ配列 rows:  [  *  ][  *  ]    各要素はアドレスを保存する
-                       ↓      ↓
-                    [1 2 3] [4 5]    指す先は別々の場所でもよく，長さも違ってよい
-~~~
+<figure class="memfig">
+<div class="memfig-block">
+<p class="memfig-title">二次元配列 <code>int a[2][3]</code> <small>― 6個の<code>int</code>が行ごとに連続して並ぶ</small></p>
+<div class="memfig-rowlabels"><span style="width:5.4em">a[0]</span><span style="width:5.4em">a[1]</span></div>
+<div class="memfig-cells" style="margin-top:0"><span>1</span><span>2</span><span>3</span><span class="row-start">4</span><span>5</span><span>6</span></div>
+</div>
+<div class="memfig-block">
+<p class="memfig-title">ポインタ配列 <code>int *rows[2]</code> <small>― 各要素はアドレスを保存する</small></p>
+<div class="memfig-grid">
+  <div class="memfig-head">rows</div><div></div><div class="memfig-head">row0，row1（別の場所でもよく，長さも違ってよい）</div>
+  <div class="memfig-ptr">rows[0]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>1</span><span>2</span><span>3</span></div>
+  <div class="memfig-ptr">rows[1]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>4</span><span>5</span></div>
+</div>
+</div>
+<figcaption>二次元配列は<code>int</code>本体だけが並び，ポインタ配列はアドレスを経由して各行の配列を指します．</figcaption>
+</figure>
 
 ### 同じ添字でも，たどる手順が違う
 
