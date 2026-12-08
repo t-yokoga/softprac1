@@ -2569,11 +2569,27 @@
 <p>今回も操作はVisual Studio内で行います．第1回の空プロジェクト，C17，Cとしてコンパイル，警告レベル4の設定を使います．これまでと異なり，<strong>1つのプロジェクトに複数の<code>.c</code>を入れる</strong>課題があります．ただし，実行ファイルを作るプロジェクトの<code>main</code>は1つです．</p>
 <h2 id="1">1　ビルドを分解する<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>第1回ではビルドを1回の操作として実行しました．内部では，インクルードなどを処理する<strong>前処理</strong>，Cのコードを機械語のオブジェクトへ変換する<strong>コンパイル</strong>，各部分を結び付ける<strong>リンク</strong>が行われます．コンパイラ内部でアセンブリ生成・アセンブルが別段階になることもあります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>main.c + calc.h → 前処理・コンパイル → main.obj ┐
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                               ├→ リンク → アプリ.exe
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>calc.c + calc.h → 前処理・コンパイル → calc.obj ┘
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                    標準ライブラリも利用
-</code></pre></div>
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:repeat(10, auto)">
+  <div class="fn sub" style="grid-row:1;grid-column:1"><code>main.c</code><br>+ <code>calc.h</code></div>
+  <div class="fh short" style="grid-row:1;grid-column:2"></div>
+  <div class="fn" style="grid-row:1;grid-column:3">前処理・<br>コンパイル</div>
+  <div class="fh short" style="grid-row:1;grid-column:4"></div>
+  <div class="fn sub" style="grid-row:1;grid-column:5"><code>main.obj</code></div>
+  <div class="fn sub" style="grid-row:2;grid-column:1"><code>calc.c</code><br>+ <code>calc.h</code></div>
+  <div class="fh short" style="grid-row:2;grid-column:2"></div>
+  <div class="fn" style="grid-row:2;grid-column:3">前処理・<br>コンパイル</div>
+  <div class="fh short" style="grid-row:2;grid-column:4"></div>
+  <div class="fn sub" style="grid-row:2;grid-column:5"><code>calc.obj</code></div>
+  <div class="fmerge" style="grid-row:1 / span 2;grid-column:6;min-width:1.2em"></div>
+  <div class="fh short" style="grid-row:1 / span 2;grid-column:7"></div>
+  <div class="fn" style="grid-row:1 / span 2;grid-column:8">リンク</div>
+  <div class="fh short" style="grid-row:1 / span 2;grid-column:9"></div>
+  <div class="fn sub" style="grid-row:1 / span 2;grid-column:10"><code>アプリ.exe</code></div>
+  <div class="ft" style="grid-row:3;grid-column:7 / span 3;justify-self:center">標準ライブラリも利用</div>
+</div>
+</figure>
+
 <p><code>main.obj</code>には<code>add</code>を呼びたいという情報があり，<code>calc.obj</code>には<code>add</code>の実装があります．リンカが結び付けます．関数名の綴りが違ったり，実装のファイルがビルドされなかったりすると，リンク時に解決できません．</p>
 <h3 id="11">1.1　各段階で何が分かるか<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
 <table>
@@ -2620,13 +2636,13 @@
 <p><strong>宣言</strong>は名前と型を知らせ，<strong>定義</strong>は関数本体や変数の領域を与えます．関数の宣言はヘッダへ，定義は原則1つの<code>.c</code>へ置きます．同じ関数を複数の<code>.c</code>で定義すると重複の原因になります．</p>
 <p><code>#include "calc.h"</code> は前処理でヘッダの内容を取り込みます．ライブラリの実装をリンクする操作ではありません．<code>#include "calc.c"</code> で実装ファイルを取り込む方式にもせず，各<code>.c</code>を別々にコンパイルします．</p>
 <h3 id="21">2.1　関数の使い方を先に知らせる<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);  </span><span style="color: #959077">/* 宣言：末尾は ; */</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);  </span><span style="color: #959077">/* 宣言：末尾は ; */</span>
 </code></pre></div>
 <p>この宣言から，<code>add</code>は<code>double</code>を2つ受け取り，<code>double</code>を返すと分かります．呼び出し側は，足し算の実装を見なくても引数と戻り値を扱えます．宣言の引数名は説明用であり，定義と同じ名前でなくてもかまいませんが，型は一致させます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)  </span><span style="color: #959077">/* 定義：関数本体がある */</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b;</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)  </span><span style="color: #959077">/* 定義：関数本体がある */</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div>
 <p>引数のない関数はC17では<code>void show(void);</code>のように書きます．<code>void show();</code>は「引数がない」という厳密な指定ではありません．プロトタイプを共有して，誤った呼び出しをコンパイル時に発見できる形にしましょう．</p>
 <h3 id="22">2.2　ヘッダに何を書くか<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
@@ -2659,51 +2675,51 @@
 <p>これは今回扱う通常の外部関数の分け方です．ヘッダに関数本体を書き，複数の<code>.c</code>から取り込むと，同じ外部関数の定義を複数のオブジェクトに作ってしまいます．また，呼び出し側と実装側に宣言を手書きで複製すると，変更時に片方だけ直す事故が起きます．<strong>共通のヘッダを両方から読む</strong>形にします．</p>
 <p><code>#include &lt;stdio.h&gt;</code>は処理系が提供するヘッダ，<code>#include "calc.h"</code>は自作ヘッダに用いる表記です．具体的な検索順序は処理系と設定に依存します．どちらの記法も「宣言を読む」ためのものであり，<code>.c</code>をビルド対象に追加する操作とは別です．</p>
 <h2 id="3-3">3　3ファイルの例<a class="headerlink" href="#3-3" title="Permanent link">&para;</a></h2>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">calc.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-1">1</a></span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">calc.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-1">1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-2">2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-3">3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-4">4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-5">5</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span style="color: #959077">#ifndef PL1_CALC_H</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span style="color: #959077">#define PL1_CALC_H</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">multiply</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span style="color: #959077">#endif</span>
+</code></pre></div></td></tr></table></div>
+<p><code>#ifndef</code>から<code>#endif</code>は<strong>インクルードガード</strong>です．同じ翻訳単位（前処理後の1つのソース）でヘッダの内容を重ねて取り込むのを防ぎます．別々の<code>.c</code>に同じ関数定義を入れたときの重複を防ぐ仕組みではありません．</p>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">calc.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-1">1</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-2">2</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-3">3</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-4">4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-5">5</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span style="color: #959077">#ifndef PL1_CALC_H</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span style="color: #959077">#define PL1_CALC_H</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">multiply</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b);</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span style="color: #959077">#endif</span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-5">5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-6">6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-7">7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-8">8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-9">9</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;calc.h&quot;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">multiply</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> b;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
-<p><code>#ifndef</code>から<code>#endif</code>は<strong>インクルードガード</strong>です．同じ翻訳単位（前処理後の1つのソース）でヘッダの内容を重ねて取り込むのを防ぎます．別々の<code>.c</code>に同じ関数定義を入れたときの重複を防ぐ仕組みではありません．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">calc.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-1">1</a></span>
+<p>実装側も自分のヘッダを読み，宣言と定義の型の不一致を検出しやすくします．</p>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-1">1</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-2">2</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-3">3</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-4">4</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-5">5</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-6">6</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-7">7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-8">8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-9">9</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;calc.h&quot;</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">add</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b;</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">multiply</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> b)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> b;</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9"></a><span style="color: #F8F8F2">}</span>
-</code></pre></div></td></tr></table></div>
-<p>実装側も自分のヘッダを読み，宣言と定義の型の不一致を検出しやすくします．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">main.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-1">1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-2">2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-3">3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-4">4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-5">5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-6">6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-7">7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-5-8">8</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;calc.h&quot;</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;add=%.1f</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, add(</span><span style="color: #AE81FF">1.5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">));</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;multiply=%.1f</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, multiply(</span><span style="color: #AE81FF">1.5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">));</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span style="color: #F8F8F2">}</span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-4-8">8</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;calc.h&quot;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;add=%.1f</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, add(</span><span style="color: #AE81FF">1.5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">));</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;multiply=%.1f</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, multiply(</span><span style="color: #AE81FF">1.5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">));</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/12/calc.h"><code>calc.h</code></a> ／ <a download="download" href="sample/12/calc.c"><code>calc.c</code></a> ／ <a download="download" href="sample/12/main.c"><code>main.c</code></a></p>
 <p>結果は <code>add=3.5</code> と <code>multiply=3.0</code> です．</p>
@@ -2756,13 +2772,10 @@
 <h3 id="41">4.1　プロジェクトと実ファイル<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
 <p>フォルダへファイルをコピーしただけでは，プロジェクトのビルド対象に入らない場合があります．「追加 → 既存の項目」で<code>.c</code>を登録し，「ビルドから除外」が「いいえ」になっていることを確かめます．ヘッダはそれ自体を通常の<code>.c</code>のようにコンパイルするものではありません．ソリューションエクスプローラーへの登録は管理上便利ですが，取り込みには実際のファイルの場所が重要です．</p>
 <p>ファイルが増えたときの配置例です．学習用の小さなプロジェクトでは，同じフォルダに置いてもかまいません．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>SplitCalc/
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  include/  calc.h             公開する宣言
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  src/      main.c, calc.c     自分で編集する実装
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  lib/      配布された.lib    リンク用の入力
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  bin/      .exeや必要な.dll   実行時に使うもの
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  build/    .objなど           作り直せる中間生成物
-</code></pre></div>
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn dir">SplitCalc/</span><ul><li><span class="tn dir">include/</span><span class="tnote"><code>calc.h</code>　公開する宣言</span></li><li><span class="tn dir">src/</span><span class="tnote"><code>main.c</code>，<code>calc.c</code>　自分で編集する実装</span></li><li><span class="tn dir">lib/</span><span class="tnote">配布された<code>.lib</code>　リンク用の入力</span></li><li><span class="tn dir">bin/</span><span class="tnote"><code>.exe</code>や必要な<code>.dll</code>　実行時に使うもの</span></li><li><span class="tn dir">build/</span><span class="tnote"><code>.obj</code>など　作り直せる中間生成物</span></li></ul></li></ul>
+</figure>
+
 <p>これは役割を表す例で，Visual Studioが必ずこの配置で出力するという意味ではありません．実際の中間ディレクトリと出力ディレクトリはプロジェクト設定で確認します．<code>.c</code>や<code>.h</code>を消しても<code>.obj</code>から元のコメントや変数名をすべて復元できるわけではないので，ソースを必ず保存します．</p>
 <h3 id="42">4.2　発展：前処理後の内容を見る<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
 <p>Visual Studioのファイルのプロパティで「C/C++ → プリプロセッサ → プリプロセス済みファイルの生成」を有効にすると，<code>/P</code>によって<code>.i</code>を生成できます．<code>.c</code>を選んで「コンパイル」すると，ヘッダを取り込んだ内容や，元の行位置を表す<code>#line</code>を確認できます．表示名はバージョンや言語設定で多少異なります．</p>
@@ -2796,17 +2809,17 @@
 <h2 id="6">6　公開するものを限定する<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><code>.c</code>のファイルスコープで <code>static</code> を付けた関数は，その翻訳単位内で使う内部の関数にできます．共有変数を使うならヘッダには <code>extern int count;</code> と宣言し，定義 <code>int count = 0;</code> は1つの<code>.c</code>だけに置きます．ただし，できるだけ引数と戻り値で情報を渡し，共有状態を減らします．</p>
 <h3 id="61-staticextern">6.1　<code>static</code>と<code>extern</code><a class="headerlink" href="#61-staticextern" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span style="color: #959077">/* counter.hに書く宣言の例 */</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span style="color: #66D9EF">extern</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> count;</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">increment</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span style="color: #959077">/* counter.hに書く宣言の例 */</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span style="color: #66D9EF">extern</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> count;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">increment</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">);</span>
 </code></pre></div>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span style="color: #959077">/* counter.cに書く定義の例 */</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> count </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">increment</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span style="color: #F8F8F2">    </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">count;</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span style="color: #959077">/* counter.cに書く定義の例 */</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> count </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">increment</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span style="color: #F8F8F2">    </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">count;</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div>
 <p>実際の<code>counter.c</code>も<code>counter.h</code>を取り込みます．<code>extern int count;</code>は「他に定義がある」ことを知らせる宣言で，初期化子のないこの形では変数の領域を定義しません．一方，ヘッダに<code>int count = 0;</code>を書くと，各<code>.c</code>が同じ変数を定義してしまいます．</p>
 <p>外に公開しない状態なら，<code>.c</code>のファイルスコープに<code>static int count = 0;</code>と置き，読み書きする関数だけを公開する設計もできます．ここでの<code>static</code>は名前を他の翻訳単位から直接参照させない指定です．関数内の<code>static</code>変数が呼び出しをまたいで値を保持する話と，区別して整理してください．</p>
@@ -2814,13 +2827,109 @@
 <h2 id="7">7　構造体を含むモジュール：ベクトルと行列<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p>2成分の<code>Vector</code>と2行2列の<code>Matrix</code>を考えます．第11回と同じく構造体の値を受け渡しますが，計算を<code>vector.c</code>と<code>matrix.c</code>へ分けます．この例は<code>Calc</code>とは<strong>別のプロジェクト</strong>です．</p>
 <h3 id="71">7.1　型の依存関係<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>vector_main.c ──→ matrix.h ──→ vector.h
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>       └────────────────────→ vector.h
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>matrix.c      ──→ matrix.h ──→ vector.h
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>vector.c      ──→ vector.h
-</code></pre></div>
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto minmax(3em, auto) auto minmax(3em, auto) auto">
+  <div class="fn sub" style="grid-row:1 / span 2;grid-column:1;justify-self:stretch"><code>vector_main.c</code></div>
+  <div class="fh" style="grid-row:1;grid-column:2"></div>
+  <div class="fn" style="grid-row:1;grid-column:3"><code>matrix.h</code></div>
+  <div class="fh" style="grid-row:1;grid-column:4"></div>
+  <div class="fn" style="grid-row:1;grid-column:5"><code>vector.h</code></div>
+  <div class="fh" style="grid-row:2;grid-column:2 / span 3"></div>
+  <div class="fn" style="grid-row:2;grid-column:5"><code>vector.h</code></div>
+  <div class="fn sub" style="grid-row:3;grid-column:1;justify-self:stretch"><code>matrix.c</code></div>
+  <div class="fh" style="grid-row:3;grid-column:2"></div>
+  <div class="fn" style="grid-row:3;grid-column:3"><code>matrix.h</code></div>
+  <div class="fh" style="grid-row:3;grid-column:4"></div>
+  <div class="fn" style="grid-row:3;grid-column:5"><code>vector.h</code></div>
+  <div class="fn sub" style="grid-row:4;grid-column:1;justify-self:stretch"><code>vector.c</code></div>
+  <div class="fh" style="grid-row:4;grid-column:2 / span 3"></div>
+  <div class="fn" style="grid-row:4;grid-column:5"><code>vector.h</code></div>
+</div>
+<figcaption>矢印は「インクルードする」関係です．白の枠はソースファイル，緑の枠はヘッダファイルです．</figcaption>
+</figure>
+
 <p><code>matrix.h</code>に宣言する関数は<code>Vector</code>を引数と戻り値に使うので，<code>matrix.h</code>自身が<code>vector.h</code>を取り込みます．利用者に「先に必ず<code>vector.h</code>を読んでください」と要求するより，<strong>ヘッダが自分で必要な宣言を読み込む</strong>方が安全です．<code>vector_main.c</code>からは<code>vector.h</code>へ2通りの経路がありますが，ガードによって重複を防げます．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-1"> 1</a></span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-11">11</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span style="color: #959077">#ifndef PL1_VECTOR_H</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span style="color: #959077">#define PL1_VECTOR_H</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> {</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span style="color: #F8F8F2">} Vector;</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">axpy</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Vector a, Vector b);</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_vector</span><span style="color: #F8F8F2">(Vector a);</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span style="color: #959077">#endif</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-8-13">13</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span style="color: #959077">#ifndef PL1_MATRIX_H</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span style="color: #959077">#define PL1_MATRIX_H</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> {</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> v[</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span style="color: #F8F8F2">} Matrix;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">gemv</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Matrix a, Vector x, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> beta, Vector y);</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_matrix</span><span style="color: #F8F8F2">(Matrix a);</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span style="color: #959077">#endif</span>
+</code></pre></div></td></tr></table></div>
+<p><code>Vector</code>の<code>v</code>は2要素の配列，<code>Matrix</code>の<code>v</code>は4要素の配列です．行列は行ごとに並べ，<code>v[0]</code>と<code>v[1]</code>が第1行，<code>v[2]</code>と<code>v[3]</code>が第2行です．行番号<code>i</code>，列番号<code>j</code>を0から数えると，対応する添字は<code>2 * i + j</code>です．</p>
+<h3 id="72">7.2　計算の実装<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
+<p><code>axpy(alpha, a, b)</code>は，ベクトルの各成分で<code>alpha * a + b</code>を計算します．ここでは入力を値渡しにし，新しい<code>Vector</code>を返すため，呼び出し側の<code>a</code>や<code>b</code>は変更しません．</p>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-14">14</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">axpy</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Vector a, Vector b)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span style="color: #F8F8F2">    Vector result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">],</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a><span style="color: #F8F8F2">                      alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]}};</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_vector</span><span style="color: #F8F8F2">(Vector a)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;(%.1f, %.1f)</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14"></a><span style="color: #F8F8F2">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>gemv(alpha, a, x, beta, y)</code>は<code>alpha * A * x + beta * y</code>です．行列とベクトルの積<code>Ax</code>では，第1成分に第1行と<code>x</code>の積の和，第2成分に第2行と<code>x</code>の積の和を使います．</p>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-1"> 1</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-2"> 2</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-3"> 3</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-4"> 4</a></span>
@@ -2830,19 +2939,31 @@
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-8"> 8</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-9"> 9</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-11">11</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span style="color: #959077">#ifndef PL1_VECTOR_H</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span style="color: #959077">#define PL1_VECTOR_H</span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-14">14</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-15">15</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-16">16</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-17">17</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;matrix.h&quot;</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> {</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span style="color: #F8F8F2">} Vector;</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7"></a>
-<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">axpy</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Vector a, Vector b);</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_vector</span><span style="color: #F8F8F2">(Vector a);</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10"></a>
-<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span style="color: #959077">#endif</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">gemv</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Matrix a, Vector x, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> beta, Vector y)</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span style="color: #F8F8F2">    Vector result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span style="color: #F8F8F2">        alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> (a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> beta </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> y.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">],</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span style="color: #F8F8F2">        alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> (a.v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> beta </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> y.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span style="color: #F8F8F2">    }};</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_matrix</span><span style="color: #F8F8F2">(Matrix a)</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;[%.1f %.1f]</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">[%.1f %.1f]</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">,</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a><span style="color: #F8F8F2">           a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.h</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-1"> 1</a></span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector_main.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-1"> 1</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-2"> 2</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-3"> 3</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-4"> 4</a></span>
@@ -2854,126 +2975,34 @@
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-10">10</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-11">11</a></span>
 <span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-13">13</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span style="color: #959077">#ifndef PL1_MATRIX_H</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2"></a><span style="color: #959077">#define PL1_MATRIX_H</span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-11-14">14</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;matrix.h&quot;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5"></a>
-<a id="__codelineno-11-6" name="__codelineno-11-6"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> {</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> v[</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8"></a><span style="color: #F8F8F2">} Matrix;</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a><span style="color: #F8F8F2">    Vector x </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">}};</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a><span style="color: #F8F8F2">    Vector y </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">3.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4.0</span><span style="color: #F8F8F2">}};</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a><span style="color: #F8F8F2">    Matrix a </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">-1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">-1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">}};</span>
 <a id="__codelineno-11-9" name="__codelineno-11-9"></a>
-<a id="__codelineno-11-10" name="__codelineno-11-10"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">gemv</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Matrix a, Vector x, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> beta, Vector y);</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_matrix</span><span style="color: #F8F8F2">(Matrix a);</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12"></a>
-<a id="__codelineno-11-13" name="__codelineno-11-13"></a><span style="color: #959077">#endif</span>
-</code></pre></div></td></tr></table></div>
-<p><code>Vector</code>の<code>v</code>は2要素の配列，<code>Matrix</code>の<code>v</code>は4要素の配列です．行列は行ごとに並べ，<code>v[0]</code>と<code>v[1]</code>が第1行，<code>v[2]</code>と<code>v[3]</code>が第2行です．行番号<code>i</code>，列番号<code>j</code>を0から数えると，対応する添字は<code>2 * i + j</code>です．</p>
-<h3 id="72">7.2　計算の実装<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
-<p><code>axpy(alpha, a, b)</code>は，ベクトルの各成分で<code>alpha * a + b</code>を計算します．ここでは入力を値渡しにし，新しい<code>Vector</code>を返すため，呼び出し側の<code>a</code>や<code>b</code>は変更しません．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-14">14</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3"></a>
-<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">axpy</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Vector a, Vector b)</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span style="color: #F8F8F2">    Vector result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">],</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span style="color: #F8F8F2">                      alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> b.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]}};</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
-<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10"></a>
-<a id="__codelineno-12-11" name="__codelineno-12-11"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_vector</span><span style="color: #F8F8F2">(Vector a)</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;(%.1f, %.1f)</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14"></a><span style="color: #F8F8F2">}</span>
-</code></pre></div></td></tr></table></div>
-<p><code>gemv(alpha, a, x, beta, y)</code>は<code>alpha * A * x + beta * y</code>です．行列とベクトルの積<code>Ax</code>では，第1成分に第1行と<code>x</code>の積の和，第2成分に第2行と<code>x</code>の積の和を使います．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-14">14</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-15">15</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-16">16</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-13-17">17</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;matrix.h&quot;</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3"></a>
-<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span style="color: #F8F8F2">Vector </span><span style="color: #A6E22E">gemv</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> alpha, Matrix a, Vector x, </span><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> beta, Vector y)</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span style="color: #F8F8F2">    Vector result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7"></a><span style="color: #F8F8F2">        alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> (a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> beta </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> y.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">],</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8"></a><span style="color: #F8F8F2">        alpha </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> (a.v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> a.v[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> x.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]) </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> beta </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> y.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9"></a><span style="color: #F8F8F2">    }};</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12"></a>
-<a id="__codelineno-13-13" name="__codelineno-13-13"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_matrix</span><span style="color: #F8F8F2">(Matrix a)</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;[%.1f %.1f]</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">[%.1f %.1f]</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">,</span>
-<a id="__codelineno-13-16" name="__codelineno-13-16"></a><span style="color: #F8F8F2">           a.v[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">], a.v[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-13-17" name="__codelineno-13-17"></a><span style="color: #F8F8F2">}</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">vector_main.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-14-14">14</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;matrix.h&quot;</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&quot;vector.h&quot;</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3"></a>
-<a id="__codelineno-14-4" name="__codelineno-14-4"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span style="color: #F8F8F2">    Vector x </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">}};</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7"></a><span style="color: #F8F8F2">    Vector y </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">3.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4.0</span><span style="color: #F8F8F2">}};</span>
-<a id="__codelineno-14-8" name="__codelineno-14-8"></a><span style="color: #F8F8F2">    Matrix a </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">-1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">-1.0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">}};</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9"></a>
-<a id="__codelineno-14-10" name="__codelineno-14-10"></a><span style="color: #F8F8F2">    print_matrix(a);</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11"></a><span style="color: #F8F8F2">    print_vector(axpy(</span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">, x, y));</span>
-<a id="__codelineno-14-12" name="__codelineno-14-12"></a><span style="color: #F8F8F2">    print_vector(gemv(</span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">, a, x, </span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, y));</span>
-<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a><span style="color: #F8F8F2">    print_matrix(a);</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a><span style="color: #F8F8F2">    print_vector(axpy(</span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">, x, y));</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a><span style="color: #F8F8F2">    print_vector(gemv(</span><span style="color: #AE81FF">2.0</span><span style="color: #F8F8F2">, a, x, </span><span style="color: #AE81FF">1.0</span><span style="color: #F8F8F2">, y));</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/12/vector.h"><code>vector.h</code></a> ／ <a download="download" href="sample/12/matrix.h"><code>matrix.h</code></a> ／ <a download="download" href="sample/12/vector.c"><code>vector.c</code></a> ／ <a download="download" href="sample/12/matrix.c"><code>matrix.c</code></a> ／ <a download="download" href="sample/12/vector_main.c"><code>vector_main.c</code></a></p>
 <p>このプロジェクトでコンパイルするのは<code>vector_main.c</code>，<code>vector.c</code>，<code>matrix.c</code>の3つです．実行すると次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>[1.0 -1.0]
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>[-1.0 1.0]
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>(5.0, 8.0)
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>(1.0, 6.0)
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[1.0 -1.0]
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>[-1.0 1.0]
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>(5.0, 8.0)
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>(1.0, 6.0)
 </code></pre></div>
 <p><code>2x + y = (2×1+3, 2×2+4) = (5, 8)</code>です．一方，<code>Ax = (1−2, −1+2) = (−1, 1)</code>なので，<code>2Ax + y = (1, 6)</code>になります．ファイル分割の前に手計算し，分割後も同じ計算になっていることを確かめましょう．</p>
 <h3 id="73">7.3　発展：内部の構造を隠す<a class="headerlink" href="#73" title="Permanent link">&para;</a></h3>
 <p>上のヘッダではメンバを公開しているため，利用者が<code>x.v[0]</code>と直接書けます．内部を配列から別の表現へ変更すると，利用者のコードも修正が必要です．もう一段進むと，ヘッダでは次のように名前だけを知らせる方法があります．<strong>これは上の完成例とは別の設計案です．そのまま置き換えません．</strong></p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">vector</span><span style="color: #F8F8F2"> Vector;</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">get_vec_element</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Vector </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p, </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> index);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">vector</span><span style="color: #F8F8F2"> Vector;</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span style="color: #66D9EF">double</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">get_vec_element</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Vector </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p, </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> index);</span>
 </code></pre></div>
 <p><code>struct vector</code>の中身を示していないので，この段階では不完全型です．利用者は<code>Vector *</code>を扱えますが，<code>Vector x;</code>で実体を用意したり，<code>sizeof(Vector)</code>を調べたり，メンバを直接参照したりはできません．実装の<code>.c</code>の中で<code>struct vector { double v[2]; };</code>と定義し，必要な操作を関数で提供します．</p>
 <p>実体をライブラリ側で動的に作る場合には，作成関数，失敗を知らせる方法，解放関数をそろえます．例えば解放関数を<code>void destroy_vector(Vector **p);</code>とすれば，解放後に呼び出し元のポインタを<code>NULL</code>にする設計ができます．ただし，他のポインタに複製された参照まで自動的に<code>NULL</code>になるわけではありません．この実装は，第13回の<code>malloc</code>・<code>free</code>と所有権を学んでから扱います．</p>
@@ -3028,19 +3057,19 @@
 <h3 id="82">8.2　文字の判定とバイト列のコピー<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
 <p><code>isalpha</code>や<code>isdigit</code>は，条件に合えば0以外を返します．「真なら必ず1」ではありません．真偽を0または1で表示したいなら<code>isdigit((unsigned char)c) != 0</code>とします．<code>char</code>が符号付きの環境で負の値をそのまま渡さないようにします．<code>getchar</code>の結果を<code>int</code>で保持した場合は<code>EOF</code>と区別できます．</p>
 <p>次の2つの操作は，途中に終端文字があるデータで違いが分かります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> src[</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&#39;a&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;b&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;\0&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;c&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;d&#39;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> text[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> bytes[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span style="color: #959077">/* string.hを取り込んだ関数内で行う操作の例 */</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span style="color: #F8F8F2">strcpy(text, src);</span>
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span style="color: #F8F8F2">memcpy(bytes, src, </span><span style="color: #66D9EF">sizeof</span><span style="color: #F8F8F2"> src);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> src[</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&#39;a&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;b&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;\0&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;c&#39;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&#39;d&#39;</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> text[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> bytes[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span style="color: #959077">/* string.hを取り込んだ関数内で行う操作の例 */</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span style="color: #F8F8F2">strcpy(text, src);</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span style="color: #F8F8F2">memcpy(bytes, src, </span><span style="color: #66D9EF">sizeof</span><span style="color: #F8F8F2"> src);</span>
 </code></pre></div>
 <p><code>strcpy</code>は最初の<code>'\0'</code>までを，その終端も含めてコピーします．<code>memcpy</code>は指定された5バイトをそのままコピーするので，<code>c</code>と<code>d</code>もコピーされます．この例のコピー先は十分な容量を持ち，重なっていません．一般の入力でも安全という意味ではありません．MSVCで<code>strcpy</code>に警告が出る場合も，単に警告を消すのではなく容量の根拠を確認します．</p>
 <p><code>memcpy</code>は文字列の終端を補いません．コピー先・元の範囲を確保し，領域が重なる場合には<code>memmove</code>を検討します．ポインタをコピーしても参照先までは複製しません．構造体の<code>memcmp</code>も，パディングがあるため値の等価判定としては使えないことを第11回と結び付けましょう．</p>
 <h3 id="83-assert">8.3　<code>assert</code>による前提の確認<a class="headerlink" href="#83-assert" title="Permanent link">&para;</a></h3>
 <p><code>assert</code>は関数ではなくマクロで，式が偽なら診断を出して異常終了します．開発時に「ここに来たらこの条件が成立するはず」を確認するものです．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span style="color: #959077">/* assert.hを取り込んだ関数内．nは検査済みの個数 */</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span style="color: #F8F8F2">assert(n </span><span style="color: #FF4689">&gt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;&amp;</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> capacity);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span style="color: #959077">/* assert.hを取り込んだ関数内．nは検査済みの個数 */</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span style="color: #F8F8F2">assert(n </span><span style="color: #FF4689">&gt;=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;&amp;</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> capacity);</span>
 </code></pre></div>
 <p><code>NDEBUG</code>が定義されていると<code>assert</code>は無効になります．そのため，ユーザーの入力やファイルの内容は<code>if</code>などで常に検査します．<code>assert(++n &lt; capacity);</code>のように副作用を入れると，設定によって<code>n</code>を増やす処理自体がなくなるので不適切です．<code>assert</code>が正常に通っただけで，すべての入力に正しいと保証されたわけでもありません．</p>
 <h3 id="84">8.4　擬似乱数と並べ替え<a class="headerlink" href="#84" title="Permanent link">&para;</a></h3>

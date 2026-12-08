@@ -2697,11 +2697,18 @@
 <p>条件を書くだけでは十分ではありません．例えば<code>n</code>が減らなければ，到達できないまま呼び出し続けます．</p>
 <h3 id="11">1.1　再帰的な定義をプログラムにする<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
 <p>階乗は，0以上の整数<code>n</code>に対して定義します．0!は1とし，<code>n</code>が正なら<code>n</code>と<code>(n</code>−1)!を掛けます．0!を0にすると，以後のすべての結果が0になってしまいます．0の場合だけを特別扱いするのではなく，積を組み立てる出発点として1が必要です．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>問題：n!を求める
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  n = 0      → これ以上分けずに1を返す
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  n &gt; 0      → (n - 1)!を求め，nを掛けて返す
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>小さくなる量：n
-</code></pre></div>
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto auto auto auto">
+  <div class="fn" style="grid-row:1 / span 2;grid-column:1"><code>n!</code>を求める</div>
+  <div class="fmerge fsplit" style="grid-row:1 / span 2;grid-column:2"></div>
+  <div class="fh" style="grid-row:1;grid-column:3;min-width:4em"><span>n = 0</span></div>
+  <div class="fn sub" style="grid-row:1;grid-column:4;justify-self:start">これ以上分けずに1を返す</div>
+  <div class="fh" style="grid-row:2;grid-column:3;min-width:4em"><span>n > 0</span></div>
+  <div class="fn" style="grid-row:2;grid-column:4;justify-self:start"><code>(n - 1)!</code>を求め，<code>n</code>を掛けて返す</div>
+</div>
+<figcaption>1回呼び出すごとに小さくなる量は<code>n</code>です．</figcaption>
+</figure>
+
 <p>関数の中で自分と同じ関数を呼ぶことを直接再帰といいます．複数の関数が互いに呼び合う間接再帰もありますが，今回の実装は直接再帰を中心にします．どちらも「いつ止まり，何が小さくなるか」を説明できなければなりません．</p>
 <h3 id="12">1.2　入力の範囲も停止の根拠に含める<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
 <p><code>n</code>が0以上なら，<code>n</code>−1を繰り返すと0へ到達します．しかし負数から始めると，0から遠ざかります．基底条件を<code>n == 0</code>と書いただけでは，あらゆる整数で止まることを保証できません．<strong>関数が受け付ける範囲を先に決める</strong>必要があります．</p>
@@ -2716,22 +2723,24 @@
 <p>例えば合計なら「0〜<code>n</code>の合計を返す」「<code>n=0</code>なら0」「<code>n</code>−1へ進む」「戻った答えに<code>n</code>を足す」となります．階乗と形は似ていますが，基底値も組み合わせる演算も違います．見た目だけでコードを流用しないようにしましょう．</p>
 <h2 id="2">2　呼び出しと復帰<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>階乗の3!は次のように進みます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>factorial(3) = 3 × factorial(2)   計算の続きを待つ
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>factorial(2) = 2 × factorial(1)
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>factorial(1) = 1 × factorial(0)
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>factorial(0) = 1                 基底条件
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>              ↓ 復帰
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>factorial(1) = 1
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>factorial(2) = 2
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>factorial(3) = 6
-</code></pre></div>
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab l">↓ 呼び出し（計算の続きを待つ）</td><td class="gap"></td><td class="lab l">↑ 復帰（値が決まる）</td></tr>
+<tr><td class="c" style="text-align:left">factorial(3) = 3 × factorial(2)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(3) = 6</td></tr>
+<tr><td class="c" style="text-align:left">factorial(2) = 2 × factorial(1)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(2) = 2</td></tr>
+<tr><td class="c" style="text-align:left">factorial(1) = 1 × factorial(0)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(1) = 1</td></tr>
+<tr><td class="c hl" colspan="3">factorial(0) = 1　（基底条件）</td></tr>
+</table>
+<figcaption>左の列を上から下へ呼び出し，基底条件に達した後，右の列を下から上へ戻ります．</figcaption>
+</figure>
+
 <p>各呼び出しの仮引数<code>n</code>は別々です．深い呼び出しで<code>n</code>が0になっても，待っている呼び出しの<code>n</code>まで0になるわけではありません．</p>
 <h3 id="21">2.1　待っている計算は消えない<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
 <p><code>return n * factorial(n - 1);</code>は「次の関数を呼んだら，この関数はもう終わり」という意味ではありません．呼び出しの結果が届いてから掛け算をし，その値を返します．次のように分けて読むと分かりやすくなります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span style="color: #959077">/* factorialの再帰部分と同じ意味の断片 */</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> smaller </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> factorial(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> smaller;</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span style="color: #959077">/* factorialの再帰部分と同じ意味の断片 */</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> smaller </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> factorial(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> smaller;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2775,53 +2784,53 @@
 <p><code>static</code>局所変数も呼び出しごとに新しく作られる変数ではありません．第13回で学んだとおり，すべての呼び出しから同じオブジェクトを使います．再帰途中の値を保存するつもりで不用意に<code>static</code>を付けると，深い呼び出しで上書きされることがあります．</p>
 <p>「同じ名前<code>n</code>がある」と「同じ変数を共有している」は別です．呼び出し番号や深さを添えて，<code>n</code>₁，<code>n</code>₂のように紙へ書き分けると追跡しやすくなります．</p>
 <h2 id="3">3　例：階乗と最大公約数<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">recursion.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-14">14</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-15">15</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-16">16</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-17">17</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-18">18</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-19">19</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-20">20</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-21">21</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-22">22</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">factorial</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">; }</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> factorial(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">gcd</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> b)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (b </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a; }</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> gcd(b, a </span><span style="color: #FF4689">%</span><span style="color: #F8F8F2"> b);</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2">) {</span>
-<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span style="color: #F8F8F2">        fprintf(stderr, </span><span style="color: #E6DB74">&quot;n must be 0..20</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%u! = %llu</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n, factorial(n));</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;gcd=%u</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, gcd(</span><span style="color: #AE81FF">48</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">18</span><span style="color: #F8F8F2">));</span>
-<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">recursion.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-14">14</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-15">15</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-16">16</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-17">17</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-18">18</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-19">19</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-20">20</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-21">21</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-22">22</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">factorial</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">; }</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2"> factorial(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">gcd</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a, </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> b)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (b </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> a; }</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> gcd(b, a </span><span style="color: #FF4689">%</span><span style="color: #F8F8F2"> b);</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2">) {</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span style="color: #F8F8F2">        fprintf(stderr, </span><span style="color: #E6DB74">&quot;n must be 0..20</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%u! = %llu</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n, factorial(n));</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;gcd=%u</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, gcd(</span><span style="color: #AE81FF">48</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">18</span><span style="color: #F8F8F2">));</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/14/recursion.c"><code>recursion.c</code></a></p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>5! = 120
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>gcd=6
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>5! = 120
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>gcd=6
 </code></pre></div>
 <p>階乗は急速に大きくなります．この例では，<code>unsigned long long</code>に結果が収まる<strong>0〜20</strong>に限定します．<code>unsigned</code>だから無限に計算できるわけではありません．関数の引数<code>n</code>もこの範囲にしてください．</p>
 <p>最大公約数はユークリッドの互除法を使います．<code>b</code>が0なら<code>a</code>を返し，そうでなければ<code>(a, b)</code>を<code>(b, a % b)</code>に変えます．<code>b</code>が正なら余りは<code>b</code>より小さく，0へ近づきます．<strong><code>b</code>が0か調べてから剰余を求める</strong>ので，0による剰余を避けられます．この講義では<code>gcd(0, 0)</code>は数学的な最大公約数の入力対象外とします．</p>
@@ -2875,12 +2884,18 @@
 <p>ただし，最適化で呼び出し方が変わる場合があるため，すべてのCの再帰が必ず同じ物理的スタックを使うとは限りません．「深さはいくつまで安全か」を一律の数字で決めず，大きな入力には反復や別のアルゴリズムも検討します．</p>
 <h3 id="41">4.1　スタックフレームの概念図<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
 <p>呼び出しごとに必要な情報のまとまりをスタックフレームと呼びます．<code>factorial(3)</code>から<code>factorial(0)</code>まで進んだ時点を概念的に表すと，次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>現在実行中   factorial(0)  n=0，1を返す
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>待機中       factorial(1)  n=1，戻った値に1を掛ける
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>待機中       factorial(2)  n=2，戻った値に2を掛ける
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>待機中       factorial(3)  n=3，戻った値に3を掛ける
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>呼び出し元   main          最終結果を表示する
-</code></pre></div>
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab">状態</td><td class="lab">スタックフレーム</td><td class="lab l">内容</td></tr>
+<tr><td class="lab r">現在実行中</td><td class="c hl" style="min-width:9em">factorial(0)</td><td class="lab l"><code>n=0</code>，1を返す</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(1)</td><td class="lab l"><code>n=1</code>，戻った値に1を掛ける</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(2)</td><td class="lab l"><code>n=2</code>，戻った値に2を掛ける</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(3)</td><td class="lab l"><code>n=3</code>，戻った値に3を掛ける</td></tr>
+<tr><td class="lab r">呼び出し元</td><td class="c">main</td><td class="lab l">最終結果を表示する</td></tr>
+</table>
+<figcaption>上にあるほど後に呼ばれたフレームです．</figcaption>
+</figure>
+
 <p>一番後に呼ばれた関数から先に戻ります．これを後入れ先出し（LIFO）といいます．図の上下は説明用であり，実際のアドレスの増減方向を表すものではありません．戻る場所や保存する値の実装は，処理系・最適化・呼び出し規約によって変わります．</p>
 <p>基底条件で<code>return</code>しても，<code>main</code>へ一気に戻るわけではありません．1つ手前の呼び出しへ戻り，その関数の続きを実行します．必要な計算を終えるたびに，もう1段戻ります．</p>
 <h3 id="42">4.2　呼び出し回数と最大深さ<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
@@ -2894,62 +2909,62 @@
 <p>無限再帰で実際にクラッシュさせる必要はありません．停止条件と変化を紙で確認し，小さな入力で追跡します．</p>
 </div>
 <h2 id="5">5　例：表示位置で流れを見る<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">trace.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-14">14</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-15">15</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-16">16</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-17">17</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-18">18</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-19">19</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-20">20</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-21">21</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-22">22</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-6-23">23</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">sum_to</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;enter %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n);</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) {</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span style="color: #F8F8F2">        printf(</span><span style="color: #E6DB74">&quot;leave 0: 0</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> sum_to(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;leave %d: %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n, result);</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">||</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100</span><span style="color: #F8F8F2">) {</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17"></a><span style="color: #F8F8F2">        fputs(</span><span style="color: #E6DB74">&quot;n must be 0..100</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, stderr);</span>
-<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> sum_to(n);</span>
-<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;sum=%d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, result);</span>
-<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">trace.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-14">14</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-15">15</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-16">16</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-17">17</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-18">18</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-19">19</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-20">20</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-21">21</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-22">22</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-3-23">23</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">sum_to</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;enter %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n);</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">) {</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a><span style="color: #F8F8F2">        printf(</span><span style="color: #E6DB74">&quot;leave 0: 0</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> sum_to(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;leave %d: %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, n, result);</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (n </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">||</span><span style="color: #F8F8F2"> n </span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">100</span><span style="color: #F8F8F2">) {</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17"></a><span style="color: #F8F8F2">        fputs(</span><span style="color: #E6DB74">&quot;n must be 0..100</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, stderr);</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> sum_to(n);</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;sum=%d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, result);</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/14/trace.c"><code>trace.c</code></a></p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>enter 3
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>enter 2
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>enter 1
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>enter 0
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>leave 0: 0
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>leave 1: 1
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>leave 2: 3
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>leave 3: 6
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>sum=6
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>enter 3
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>enter 2
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>enter 1
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>enter 0
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>leave 0: 0
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>leave 1: 1
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>leave 2: 3
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>leave 3: 6
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>sum=6
 </code></pre></div>
 <p>Visual Studioでは再帰呼び出しの行にブレークポイントを置き，<code>F5</code>でデバッグを開始できます．「呼び出し履歴」で待っている呼び出しを見て，<code>F11</code>でステップインします．その場の<code>n</code>と呼び出し履歴を対応させましょう．</p>
 <h3 id="51">5.1　表示を置く位置<a class="headerlink" href="#51" title="Permanent link">&para;</a></h3>
@@ -2970,15 +2985,15 @@
 <p>階乗や合計は<code>for</code>でも簡単に書けます．再帰は木構造など「同じ形の小さい問題」に分かれる処理に向いていますが，常に速いとは限りません．再帰でフィボナッチ数を素朴に求めると同じ値を何度も計算します．<strong>呼び出し回数</strong>と<strong>最大の深さ</strong>も違う量です．1回の呼び出しから2回呼べば，深さが小さくても総回数は増えます．</p>
 <h3 id="61">6.1　何を保存すれば反復にできるか<a class="headerlink" href="#61" title="Permanent link">&para;</a></h3>
 <p>互除法では，必要なのは現在の<code>a</code>と<code>b</code>です．余りを一時変数に保存して<code>(a,b)</code>を更新すれば，<code>while</code>で書けます．階乗では，ここまでの積を変数へ蓄えながら1から<code>n</code>まで進みます．再帰の引数が変化することと，反復の状態変数が変化することを対応させましょう．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span style="color: #959077">/* nは0〜20を前提とする */</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">factorial_loop</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> n; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span style="color: #F8F8F2">        result </span><span style="color: #FF4689">*=</span><span style="color: #F8F8F2"> i;</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span style="color: #959077">/* nは0〜20を前提とする */</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">factorial_loop</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> result </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;=</span><span style="color: #F8F8F2"> n; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span style="color: #F8F8F2">        result </span><span style="color: #FF4689">*=</span><span style="color: #F8F8F2"> i;</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> result;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div>
 <p>0ならループを1回も実行せず1を返します．この例では反復のための追加領域が入力に比例して増えません．ただし，木の走査のように「後で戻って右側も処理する」必要がある場合は，反復版でも明示的なスタックなどに続きを記録する必要があります．何でも1つのカウンタだけに置き換えられるとは限りません．</p>
 <h3 id="62">6.2　末尾再帰<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
@@ -2986,25 +3001,20 @@
 <p>処理系が末尾再帰を反復に相当する処理へ最適化する場合がありますが，C17はその最適化を保証しません．「末尾再帰に書けばスタックが増えない」と仮定して大きな入力を与えないでください．深さを避けたい場合は，意図を明示して反復にする方法があります．</p>
 <h2 id="7">7　分岐する再帰と重複計算<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p>フィボナッチ数を<code>F(0)=0</code>，<code>F(1)=1</code>，<code>F(n)=F(n</code>−<code>1)+F(n</code>−2)と定義します．数列の先頭は0，1，1，2，3，5，8です．定義をそのまま関数にすると，1回の呼び出しから2つへ分かれます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>fib(4)
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├─ fib(3)
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>│  ├─ fib(2)
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>│  │  ├─ fib(1)
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│  │  └─ fib(0)
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│  └─ fib(1)
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>└─ fib(2)
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>   ├─ fib(1)
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>   └─ fib(0)
-</code></pre></div>
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn">fib(4)</span><ul><li><span class="tn">fib(3)</span><ul><li><span class="tn dup">fib(2)</span><ul><li><span class="tn">fib(1)</span></li><li><span class="tn">fib(0)</span></li></ul></li><li><span class="tn">fib(1)</span></li></ul></li><li><span class="tn dup">fib(2)</span><ul><li><span class="tn">fib(1)</span></li><li><span class="tn">fib(0)</span></li></ul></li></ul></li></ul>
+<figcaption><span class="legend"></span>同じ<code>fib(2)</code>を2回計算しています．</figcaption>
+</figure>
+
 <p><code>fib(2)</code>を2回計算しています．全体では9回呼び出しますが，左右の枝は順に処理するので，同時に9個を待機させるわけではありません．最も深い経路4→3→2→1は4個です．深さと総回数を別々に数えます．</p>
 <h3 id="71">7.1　呼び出し回数の漸化式<a class="headerlink" href="#71" title="Permanent link">&para;</a></h3>
 <p>基底条件でも関数を呼んだ回数は1です．C(0)=C(1)=1とし，<code>n</code>≥2ではC(n)=1+C(n−1)+C(n−2)です．先頭の1は自分の呼び出しを表します．したがってC(2)=3，C(3)=5，C(4)=9，C(5)=15となります．</p>
 <p>入力が大きくなると，単純な反復に比べて重複計算が急増します．返す答えの大きさだけでなく，計算に何回関数を呼ぶかも考える必要があります．授業では素朴な再帰版を0〜20に制限し，巨大な値で処理時間の限界を試しません．</p>
 <h3 id="72">7.2　順序と共有カウンタ<a class="headerlink" href="#72" title="Permanent link">&para;</a></h3>
 <p><code>fib(n - 1) + fib(n - 2)</code>の左右を，Cが必ず左から計算するとは限りません．表示順や共有カウンタの観察を行う実装では，次のように文を分けて順序を明示します．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> fib(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> fib(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> left </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> right;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> fib(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">long</span><span style="color: #F8F8F2"> right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> fib(n </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> left </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> right;</span>
 </code></pre></div>
 <p>演習では回数や深さの記録をポインタで渡し，各呼び出しの入口で更新します．実行順序を1つに定めてから，紙に描いた木と対応させます．</p>
 <h3 id="73">7.3　改善の方向<a class="headerlink" href="#73" title="Permanent link">&para;</a></h3>
@@ -3013,14 +3023,11 @@
 <p>再帰は，データ自体が同じ形の部分へ分かれる場面で役立ちます．根付き木には根（<code>root</code>）があり，根以外の各ノードには親が1つあります．子を持たないノードは葉（<code>leaf</code>）です．同じ親を持つノードは兄弟と呼びます．</p>
 <p>二分木では，各ノードが左と右の最大2つの子を持ちます．一方の子がない場合もあり，「二分木ならすべての段が埋まる」とは限りません．最下段以外が埋まり，最下段が左から詰まった形は完全二分木と呼び，二分木全体の一部です．また，値の大小で配置する二分探索木とは別の概念です．</p>
 <h3 id="81">8.1　構造体のポインタでつなぐ<a class="headerlink" href="#81" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>          1
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>       /     \
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>      2       7
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>     / \     / \
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    3   6   8  10
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>   / \     /
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>  4   5   9
-</code></pre></div>
+<figure class="memfig">
+<div class="svgfig"><svg viewBox="0 0 560 244" width="460" role="img" aria-label="1を根とする二分木"><line x1="300" y1="28" x2="160" y2="90" stroke="#9fbfa8" stroke-width="2"/><line x1="300" y1="28" x2="440" y2="90" stroke="#9fbfa8" stroke-width="2"/><line x1="160" y1="90" x2="90" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="160" y1="90" x2="230" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="440" y1="90" x2="370" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="440" y1="90" x2="510" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="90" y1="152" x2="50" y2="214" stroke="#9fbfa8" stroke-width="2"/><line x1="90" y1="152" x2="130" y2="214" stroke="#9fbfa8" stroke-width="2"/><line x1="370" y1="152" x2="330" y2="214" stroke="#9fbfa8" stroke-width="2"/><circle cx="300" cy="28" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="300" y="33" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">1</text><circle cx="160" cy="90" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="160" y="95" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">2</text><circle cx="440" cy="90" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="440" y="95" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">7</text><circle cx="90" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="90" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">3</text><circle cx="230" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="230" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">6</text><circle cx="370" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="370" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">8</text><circle cx="510" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="510" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">10</text><circle cx="50" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="50" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">4</text><circle cx="130" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="130" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">5</text><circle cx="330" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="330" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">9</text></svg></div>
+<figcaption>各ノードは左右に最大2つの子を持ちます．<code>8</code>は左の子<code>9</code>だけを持ちます．</figcaption>
+</figure>
+
 <p>この木では，1の左部分木も，2を根とする同じ形の問題として処理できます．子がない場所を<code>NULL</code>で表せば，<code>NULL</code>に来たら何もしないことが基底条件になります．</p>
 <p><code>Node</code>は自分と同じ型へのポインタを持つ自己参照構造体です．本体の中に<code>Node</code>そのものを無限に埋め込むのではなく，固定サイズのポインタを置いて他のノードを参照します．</p>
 <h3 id="82">8.2　表示する場所で順序が変わる<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
@@ -3051,116 +3058,116 @@
 </tbody>
 </table>
 <p>ここで「左」は左の子1個を表示するだけではなく，左部分木全体を同じ方法で処理するという意味です．これらは深さ優先の走査です．左右の部分木を先に処理するか後に処理するかで，出力順を変更できます．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">tree.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-14">14</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-15">15</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-16">16</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-17">17</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-18">18</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-19">19</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-20">20</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-21">21</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-22">22</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-23">23</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-24">24</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-25">25</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-26">26</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-27">27</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-28">28</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-29">29</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-30">30</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-31">31</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-32">32</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-33">33</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-34">34</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-35">35</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-36">36</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-37">37</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-38">38</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-39">39</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-40">40</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-41">41</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-42">42</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-43">43</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-44">44</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-45">45</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-46">46</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-47">47</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-48">48</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-49">49</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-50">50</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-51">51</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-52">52</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-12-53">53</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2"></a>
-<a id="__codelineno-12-3" name="__codelineno-12-3"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> {</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> value;</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">left;</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">right;</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span style="color: #F8F8F2">} Node;</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8"></a>
-<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">preorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-11" name="__codelineno-12-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13"></a><span style="color: #F8F8F2">    preorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14"></a><span style="color: #F8F8F2">    preorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
-<a id="__codelineno-12-15" name="__codelineno-12-15"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-12-16" name="__codelineno-12-16"></a>
-<a id="__codelineno-12-17" name="__codelineno-12-17"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">inorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-19" name="__codelineno-12-19"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
-<a id="__codelineno-12-20" name="__codelineno-12-20"></a><span style="color: #F8F8F2">    inorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
-<a id="__codelineno-12-21" name="__codelineno-12-21"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
-<a id="__codelineno-12-22" name="__codelineno-12-22"></a><span style="color: #F8F8F2">    inorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
-<a id="__codelineno-12-23" name="__codelineno-12-23"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-12-24" name="__codelineno-12-24"></a>
-<a id="__codelineno-12-25" name="__codelineno-12-25"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">postorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
-<a id="__codelineno-12-26" name="__codelineno-12-26"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
-<a id="__codelineno-12-28" name="__codelineno-12-28"></a><span style="color: #F8F8F2">    postorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
-<a id="__codelineno-12-29" name="__codelineno-12-29"></a><span style="color: #F8F8F2">    postorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
-<a id="__codelineno-12-30" name="__codelineno-12-30"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
-<a id="__codelineno-12-31" name="__codelineno-12-31"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-12-32" name="__codelineno-12-32"></a>
-<a id="__codelineno-12-33" name="__codelineno-12-33"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-12-34" name="__codelineno-12-34"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-12-35" name="__codelineno-12-35"></a><span style="color: #F8F8F2">    Node nodes[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-12-36" name="__codelineno-12-36"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
-<a id="__codelineno-12-37" name="__codelineno-12-37"></a><span style="color: #F8F8F2">        nodes[i].value </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-38" name="__codelineno-12-38"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-12-39" name="__codelineno-12-39"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-12-40" name="__codelineno-12-40"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-12-41" name="__codelineno-12-41"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-12-42" name="__codelineno-12-42"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">7</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">9</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-12-43" name="__codelineno-12-43"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">7</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">8</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-12-44" name="__codelineno-12-44"></a>
-<a id="__codelineno-12-45" name="__codelineno-12-45"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;pre:&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-12-46" name="__codelineno-12-46"></a><span style="color: #F8F8F2">    preorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-12-47" name="__codelineno-12-47"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">in:&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-12-48" name="__codelineno-12-48"></a><span style="color: #F8F8F2">    inorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-12-49" name="__codelineno-12-49"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">post:&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-12-50" name="__codelineno-12-50"></a><span style="color: #F8F8F2">    postorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-12-51" name="__codelineno-12-51"></a><span style="color: #F8F8F2">    putchar(</span><span style="color: #E6DB74">&#39;\n&#39;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-12-52" name="__codelineno-12-52"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-53" name="__codelineno-12-53"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">tree.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-14">14</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-15">15</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-16">16</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-17">17</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-18">18</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-19">19</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-20">20</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-21">21</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-22">22</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-23">23</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-24">24</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-25">25</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-26">26</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-27">27</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-28">28</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-29">29</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-30">30</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-31">31</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-32">32</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-33">33</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-34">34</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-35">35</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-36">36</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-37">37</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-38">38</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-39">39</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-40">40</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-41">41</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-42">42</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-43">43</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-44">44</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-45">45</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-46">46</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-47">47</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-48">48</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-49">49</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-50">50</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-51">51</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-52">52</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-7-53">53</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span style="color: #66D9EF">typedef</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> {</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> value;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">left;</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">struct</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">node</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">right;</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a><span style="color: #F8F8F2">} Node;</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">preorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span style="color: #F8F8F2">    preorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a><span style="color: #F8F8F2">    preorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a>
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">inorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
+<a id="__codelineno-7-20" name="__codelineno-7-20"></a><span style="color: #F8F8F2">    inorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
+<a id="__codelineno-7-21" name="__codelineno-7-21"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
+<a id="__codelineno-7-22" name="__codelineno-7-22"></a><span style="color: #F8F8F2">    inorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
+<a id="__codelineno-7-23" name="__codelineno-7-23"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-7-24" name="__codelineno-7-24"></a>
+<a id="__codelineno-7-25" name="__codelineno-7-25"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">postorder</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> Node </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">p)</span>
+<a id="__codelineno-7-26" name="__codelineno-7-26"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-7-27" name="__codelineno-7-27"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> (p </span><span style="color: #FF4689">==</span><span style="color: #F8F8F2"> NULL) { </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2">; }</span>
+<a id="__codelineno-7-28" name="__codelineno-7-28"></a><span style="color: #F8F8F2">    postorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">left);</span>
+<a id="__codelineno-7-29" name="__codelineno-7-29"></a><span style="color: #F8F8F2">    postorder(p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">right);</span>
+<a id="__codelineno-7-30" name="__codelineno-7-30"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot; %d&quot;</span><span style="color: #F8F8F2">, p</span><span style="color: #FF4689">-&gt;</span><span style="color: #F8F8F2">value);</span>
+<a id="__codelineno-7-31" name="__codelineno-7-31"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-7-32" name="__codelineno-7-32"></a>
+<a id="__codelineno-7-33" name="__codelineno-7-33"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-7-34" name="__codelineno-7-34"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-7-35" name="__codelineno-7-35"></a><span style="color: #F8F8F2">    Node nodes[</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-7-36" name="__codelineno-7-36"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
+<a id="__codelineno-7-37" name="__codelineno-7-37"></a><span style="color: #F8F8F2">        nodes[i].value </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">+</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-7-38" name="__codelineno-7-38"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-7-39" name="__codelineno-7-39"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-40" name="__codelineno-7-40"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-41" name="__codelineno-7-41"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-42" name="__codelineno-7-42"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">7</span><span style="color: #F8F8F2">];  nodes[</span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">].right </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">9</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-43" name="__codelineno-7-43"></a><span style="color: #F8F8F2">    nodes[</span><span style="color: #AE81FF">7</span><span style="color: #F8F8F2">].left </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">8</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-7-44" name="__codelineno-7-44"></a>
+<a id="__codelineno-7-45" name="__codelineno-7-45"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;pre:&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-7-46" name="__codelineno-7-46"></a><span style="color: #F8F8F2">    preorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-7-47" name="__codelineno-7-47"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">in:&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-7-48" name="__codelineno-7-48"></a><span style="color: #F8F8F2">    inorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-7-49" name="__codelineno-7-49"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">post:&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-7-50" name="__codelineno-7-50"></a><span style="color: #F8F8F2">    postorder(</span><span style="color: #FF4689">&amp;</span><span style="color: #F8F8F2">nodes[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-7-51" name="__codelineno-7-51"></a><span style="color: #F8F8F2">    putchar(</span><span style="color: #E6DB74">&#39;\n&#39;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-7-52" name="__codelineno-7-52"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-7-53" name="__codelineno-7-53"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/14/tree.c"><code>tree.c</code></a></p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>pre: 1 2 3 4 5 6 7 8 9 10
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>in: 4 3 5 2 6 1 9 8 7 10
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>post: 4 5 3 6 2 9 8 10 7 1
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>pre: 1 2 3 4 5 6 7 8 9 10
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>in: 4 3 5 2 6 1 9 8 7 10
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>post: 4 5 3 6 2 9 8 10 7 1
 </code></pre></div>
 <p>配列の添字0〜9と，ノードに保存した値1〜10を区別してください．<code>nodes[0]</code>の値は1です．初期化子{0}は，省略したポインタメンバを<code>NULL</code>に初期化します．これは<code>calloc</code>で全ビット0にすることと，型の規則としての説明が異なります．</p>
 <h3 id="83">8.3　停止の前提と寿命<a class="headerlink" href="#83" title="Permanent link">&para;</a></h3>

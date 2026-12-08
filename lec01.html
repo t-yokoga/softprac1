@@ -2544,12 +2544,11 @@
 <h3 id="_2">ファイル・フォルダとパス<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p><strong>ファイル</strong>は，ソースコードなどのデータを保存する単位です．<strong>フォルダ（ディレクトリ）</strong> は，ファイルや別のフォルダをまとめる入れ物です．<code>hello.c</code>の<code>.c</code>は<strong>拡張子</strong>で，ファイルの種類を見分ける手掛かりになります．ソースファイル<code>.c</code>と，ビルドで作られる実行ファイル<code>.exe</code>は別のファイルです．</p>
 <p>ファイルやフォルダの場所を表す文字列を<strong>パス</strong>と呼びます．次は説明用の配置です．実際のプロジェクトの配置とは異なる場合があります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>C:\Users\student\Documents\PL1\
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── week01\
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   └── hello.c
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>└── week02\
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    └── area.c
-</code></pre></div>
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn dir">C:\Users\student\Documents\PL1\</span><ul><li><span class="tn dir">week01\</span><ul><li><span class="tn">hello.c</span></li></ul></li><li><span class="tn dir">week02\</span><ul><li><span class="tn">area.c</span></li></ul></li></ul></li></ul>
+<figcaption>緑の枠はフォルダ，白の枠はファイルを表します．</figcaption>
+</figure>
+
 <table>
 <thead>
 <tr>
@@ -2609,19 +2608,19 @@ C++用の <code>.cpp</code> のままにしないでください．</p>
 <li>「C++ファイル（<code>.cpp</code>）」を選び，<strong>名前を <code>hello.c</code> に変更して</strong>追加する．簡易入力欄が出る場合も，ファイル名を <code>hello.c</code> にする．</li>
 <li>次のコードを入力し，<strong>Ctrl+S</strong> で保存する．</li>
 </ol>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">hello.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-1">1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-2">2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-3">3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-4">4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-5">5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-6">6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">hello.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-1">1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-2">2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-3">3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-4">4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-5">5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-6">6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-1-7">7</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/01/hello.c">サンプルファイルをダウンロード</a></p>
 <p>人が読める形で書かれたプログラムを <strong>ソースコード</strong>，保存したファイルを <strong>ソースファイル</strong> と呼びます．
@@ -2670,7 +2669,7 @@ C++用の <code>.cpp</code> のままにしないでください．</p>
 <h3 id="_5">実行する<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p><strong>「デバッグ → デバッグなしで開始」</strong> を選びます（<strong>Ctrl+F5</strong>）．
 コンソール画面に，次の内容が表示されます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Hello, world!
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Hello, world!
 </code></pre></div>
 <p>Visual Studioが，終了コードや「何かキーを押してください」といった案内を追加で表示する場合があります．それらは，今回の <code>printf</code> が表示した文字列とは別です．確認後，コンソールを閉じます．</p>
 <div class="build-flow" role="img" aria-label="hello.cをビルドしてHelloC.exeを作り，実行するとHello, world!が表示される">
@@ -2685,41 +2684,41 @@ C++用の <code>.cpp</code> のままにしないでください．</p>
 Visual Studioが実行前にビルドを自動で行う場合もありますが，最初は各段階の結果を確認しましょう．</p>
 <h2 id="4c">4．Cプログラムの構造<a class="headerlink" href="#4c" title="Permanent link">&para;</a></h2>
 <h3 id="include"><code>#include</code>：必要な宣言を読み込む<a class="headerlink" href="#include" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
 </code></pre></div>
 <p><code>stdio.h</code> は標準入出力に関する <strong>ヘッダ</strong> です．この例では，後で使う <code>printf</code> の宣言を利用できるようにします．
 <code>#include</code> は，コンパイルに先立つ前処理の指示です．末尾にセミコロンは付けません．</p>
 <h3 id="main"><code>main</code>：プログラムの入口<a class="headerlink" href="#main" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> main(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> main(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
 </code></pre></div>
 <p>今回のような通常のCプログラムは，<code>main</code> 関数から処理を始めます．
 <code>int</code> は整数を返すこと，<code>void</code> はここでは引数を受け取らないことを表します．
 関数を自分で定義する方法は第5回で学びます．まずはこの形を使ってください．</p>
 <p><code>{</code> と <code>}</code> で囲まれた部分に，実行する処理を書きます．今回の例では，表示を行ってから終了します．</p>
 <h3 id="printf"><code>printf</code>：文字列を表示する<a class="headerlink" href="#printf" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
 </code></pre></div>
 <p><code>printf</code> は，指定した内容を標準出力へ書き出す関数です．この実行例では，標準出力はコンソール画面につながっています．
 <code>"..."</code> で囲んだものを <strong>文字列リテラル</strong> と呼びます．最後の <code>\n</code> は改行を表します．</p>
 <p>関数を呼び出す式などの末尾に <code>;</code> を置くと，1つの文になります．
 <strong>すべての行末に <code>;</code> を付けるわけではありません</strong>．<code>#include</code> や，ここでの <code>main</code> の宣言部分，開き波括弧の行には付けません．</p>
 <h3 id="return"><code>return</code>：処理を終える<a class="headerlink" href="#return" title="Permanent link">&para;</a></h3>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
 </code></pre></div>
 <p><code>return</code> は関数の処理を終え，値を返します．
 <code>main</code> から <code>0</code> を返すと，プログラムが正常に終了したことを実行環境へ伝えます．画面に数字の <code>0</code> を表示する命令ではありません．</p>
 <h3 id="_6">インデントとコメント<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>波括弧の内側を字下げすると，処理のまとまりが読み取りやすくなります．この資料では，基本的に半角空白4つ分の <strong>インデント</strong> を使います．
 また，コードの意味を説明する文章を <strong>コメント</strong> として書けます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span style="color: #959077">// これは行末までのコメントです．</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span style="color: #959077">/* この書き方では，囲まれた部分がコメントです． */</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span style="color: #959077">// これは行末までのコメントです．</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span style="color: #959077">/* この書き方では，囲まれた部分がコメントです． */</span>
 </code></pre></div>
 <p>コメントの文章自体が，画面に表示されることはありません．
 コード中の記号は，半角の <code>"</code>，<code>;</code>，<code>(</code>，<code>)</code>，<code>{</code>，<code>}</code> を使ってください．</p>
 <h2 id="5">5．表示を変えてみる<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <h3 id="_7">編集してからもう一度ビルドする<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p><code>hello.c</code> の表示する文字列を，次のように変更します．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, C!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, C!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
 </code></pre></div>
 <p>変更後は，<strong>保存 → ビルド → 実行</strong>をもう一度行ってください．
 ソースを編集・保存しただけでは，既に作成した実行ファイルは変わりません．</p>
@@ -2753,33 +2752,33 @@ Visual Studioが実行前にビルドを自動で行う場合もありますが�
 </table>
 <p><code>printf</code> で <code>%</code> そのものを表示する場合は，書式文字列内に <code>%%</code> と書きます．これはバックスラッシュによるエスケープとは別の，<code>printf</code> の書式の規則です．</p>
 <p>次の例では，<strong>現在の <code>hello.c</code> の内容を一時的に置き換えて</strong>動作を確認してください．別の <code>main</code> を持つファイルを，同じプロジェクトに追加しないようにします．</p>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">表示を確かめるコード</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-10-10">10</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2"></a>
-<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;First line</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">Second line</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;She said, </span><span style="color: #AE81FF">\&quot;</span><span style="color: #E6DB74">Hello!</span><span style="color: #AE81FF">\&quot;\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Backslash: </span><span style="color: #AE81FF">\\\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Progress: 100%%</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">表示を確かめるコード</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-9-10">10</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;First line</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">Second line</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;She said, </span><span style="color: #AE81FF">\&quot;</span><span style="color: #E6DB74">Hello!</span><span style="color: #AE81FF">\&quot;\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Backslash: </span><span style="color: #AE81FF">\\\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;Progress: 100%%</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/01/escape.c">この例のソースをダウンロード</a></p>
 <p>ビルドして実行すると，次の内容を表示します．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>First line
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>Second line
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>She said, &quot;Hello!&quot;
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Backslash: \
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>Progress: 100%
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>First line
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Second line
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>She said, &quot;Hello!&quot;
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Backslash: \
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Progress: 100%
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">ソースの改行と，表示の改行は別</p>
@@ -2813,7 +2812,7 @@ Visual Studioが実行前にビルドを自動で行う場合もありますが�
 </tbody>
 </table>
 <p>例えば，<code>printf</code> の行末のセミコロンを忘れたとします．</p>
-<div class="highlight" style="background: #272822"><span class="filename">間違いを含むコードの一部</span><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">)</span>
+<div class="highlight" style="background: #272822"><span class="filename">間違いを含むコードの一部</span><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span style="color: #F8F8F2">printf(</span><span style="color: #E6DB74">&quot;Hello, world!</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">)</span>
 </code></pre></div>
 <p>MSVCでは，例えば <strong><code>C2143</code></strong> という番号と，<code>;</code> がないことを示す構文エラーの説明が表示されます．文面や行番号は環境により異なります．
 「エラー一覧」の <strong>ファイル・行・説明</strong> を確認し，該当項目をダブルクリックしてコードへ移動します．必要なら「出力」のビルドログも確認してください．</p>
