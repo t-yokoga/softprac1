@@ -2890,15 +2890,16 @@
 </code></pre></div>
 <p><code>names</code>の各要素には，文字列リテラルの先頭のアドレスが入ります．
 文字列の文字そのものは<code>names</code>の中にはなく，別の場所に置かれています．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>names（ポインタ配列）       文字列リテラル
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>+----------+
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>| names[0] | ----------&gt;  t o y a m a \0
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>+----------+
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>| names[1] | ----------&gt;  i s h i k a w a \0
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>+----------+
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>| names[2] | ----------&gt;  f u k u i \0
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>+----------+
-</code></pre></div>
+<figure class="memfig">
+<div class="memfig-grid">
+  <div class="memfig-head">names（ポインタ配列）</div><div></div><div class="memfig-head">文字列リテラル（別の場所に置かれる）</div>
+  <div class="memfig-ptr">names[0]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>t</span><span>o</span><span>y</span><span>a</span><span>m</span><span>a</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr">names[1]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>i</span><span>s</span><span>h</span><span>i</span><span>k</span><span>a</span><span>w</span><span>a</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr">names[2]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>f</span><span>u</span><span>k</span><span>u</span><span>i</span><span class="nul">\0</span></div>
+</div>
+<figcaption>ポインタ配列<code>names</code>の各要素は，文字列の先頭のアドレスを保存しています．</figcaption>
+</figure>
+
 <p><code>names</code>の3つの要素はメモリ上で連続していますが，指す先の文字列どうしが連続しているとは限りません．
 また，各要素が指す文字列の長さはばらばらで構いません．</p>
 <p><code>names[i]</code>は<code>i</code>番目の文字列の先頭を指すポインタで，<code>names[i][j]</code>はその文字列の<code>j</code>番目の文字です．
@@ -2906,9 +2907,9 @@
 <code>j</code>として使える範囲は文字列ごとに異なり，<code>names[2]</code>なら終端の<code>'\0'</code>を含めて<code>names[2][0]</code>〜<code>names[2][5]</code>です．</p>
 <h3 id="_6">ポインタを交換する<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>ポインタ配列では，要素どうしを交換することで文字列の並び順を変えられます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">temp </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span style="color: #F8F8F2">names[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span style="color: #F8F8F2">names[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> temp;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">temp </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span style="color: #F8F8F2">names[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">];</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span style="color: #F8F8F2">names[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> temp;</span>
 </code></pre></div>
 <p>交換後は，<code>names[0]</code>が<code>"fukui"</code>を，<code>names[2]</code>が<code>"toyama"</code>を指します．
 このとき交換されたのはポインタの値（アドレス）だけで，文字列の文字は1つも移動していません．
@@ -2919,47 +2920,47 @@
 <code>const</code>を外したりキャストしたりして書き換えると，未定義の動作になります．</p>
 <h3 id="_7">文字を書き換えたい場合<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>文字を書き換えたい場合は，変更可能な文字配列を用意し，そのアドレスをポインタ配列に入れます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s1[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;toyama&quot;</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s2[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s3[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;fukui&quot;</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">editable[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {s1, s2, s3};</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span style="color: #F8F8F2">    editable[i][</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&#39;A&#39;</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%s</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, editable[i]);</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s1[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;toyama&quot;</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s2[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> s3[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&quot;fukui&quot;</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">editable[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {s1, s2, s3};</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span style="color: #F8F8F2">    editable[i][</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">&#39;A&#39;</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%s</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, editable[i]);</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Aoyama
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Ashikawa
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Aukui
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Aoyama
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Ashikawa
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>Aukui
 </code></pre></div>
 <p>ここで変わったのは<code>editable</code>の要素（ポインタの値）ではなく，各ポインタが指す配列<code>s1</code>，<code>s2</code>，<code>s3</code>の先頭の文字です．
 そのため，<code>printf("%s\n", s1);</code>のように元の配列を表示しても<code>Aoyama</code>となります．</p>
 <h3 id="_8">ポインタ配列を関数に渡す<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>ポインタ配列を受け取って表示する関数と，2つの要素を交換する関数の例です．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_each</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">prefectures[], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> n; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span style="color: #F8F8F2">        printf(</span><span style="color: #E6DB74">&quot;%s-ken</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, prefectures[i]);</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">swap_names</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">names[], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i, </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> j)</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">temp </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[i];</span>
-<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span style="color: #F8F8F2">    names[i] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[j];</span>
-<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span style="color: #F8F8F2">    names[j] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> temp;</span>
-<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">print_each</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">prefectures[], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> n)</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; i </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> n; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">i) {</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span style="color: #F8F8F2">        printf(</span><span style="color: #E6DB74">&quot;%s-ken</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, prefectures[i]);</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span style="color: #66D9EF">void</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">swap_names</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">names[], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> i, </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> j)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">temp </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[i];</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span style="color: #F8F8F2">    names[i] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> names[j];</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span style="color: #F8F8F2">    names[j] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> temp;</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div>
 <p><code>print_each</code>は，各文字列の後ろに<code>-ken</code>を付けて表示します．
 <code>-ken</code>は表示のときに付け足しているだけで，文字列そのものは変わりません．
 <code>swap_names</code>は，前の節と同じポインタの交換を関数で行います．
 最初の状態の<code>names</code>に対して次のように呼び出すと，<code>toyama</code>と<code>fukui</code>の順番が入れ替わります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span style="color: #F8F8F2">swap_names(names, </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">);</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span style="color: #F8F8F2">print_each(names, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">);</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span style="color: #F8F8F2">swap_names(names, </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">);</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span style="color: #F8F8F2">print_each(names, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">);</span>
 </code></pre></div>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>fukui-ken
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>ishikawa-ken
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>toyama-ken
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>fukui-ken
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>ishikawa-ken
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>toyama-ken
 </code></pre></div>
 <p>仮引数の<code>const char *prefectures[]</code>と<code>const char *names[]</code>は，どちらも<code>const char **</code>型のポインタとして扱われます．
 配列を受け取る仮引数<code>int a[]</code>が<code>int *a</code>と同じ意味になるのと同じ規則で，要素の型が<code>const char *</code>の配列は<code>const char **</code>になるからです．
@@ -2971,11 +2972,11 @@
 <h3 id="int">長さの異なる<code>int</code>の行をまとめる<a class="headerlink" href="#int" title="Permanent link">&para;</a></h3>
 <p>ポインタ配列は文字列以外にも使えます．
 次の例では，長さの異なる2つの<code>int</code>配列をポインタ配列<code>rows</code>にまとめています．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> row0[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> row1[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">rows[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {row0, row1};</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> lengths[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">**</span><span style="color: #F8F8F2">p </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> rows;</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> row0[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> row1[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">rows[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {row0, row1};</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> lengths[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">**</span><span style="color: #F8F8F2">p </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> rows;</span>
 </code></pre></div>
 <p><code>p</code>は<code>rows</code>の先頭要素を指す<code>int **</code>型のポインタです．
 <code>p[0]</code>は<code>row0</code>の先頭を，<code>p[1]</code>は<code>row1</code>の先頭を指すので，<code>p[0][1]</code>は<code>row0[1]</code>の2，<code>p[1][0]</code>は<code>row1[0]</code>の4です．
@@ -3028,11 +3029,23 @@
 <h2 id="4">4　二次元配列と比較する<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>ポインタ配列と二次元配列は，どちらも<code>x[i][j]</code>の形で要素にアクセスできます．
 しかし，メモリ上でのデータの並び方は異なります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>二次元配列 a:       [1 2 3][4 5 6]    6個のintが行ごとに連続して並ぶ
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>ポインタ配列 rows:  [  *  ][  *  ]    各要素はアドレスを保存する
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>                       ↓      ↓
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>                    [1 2 3] [4 5]    指す先は別々の場所でもよく，長さも違ってよい
-</code></pre></div>
+<figure class="memfig">
+<div class="memfig-block">
+<p class="memfig-title">二次元配列 <code>int a[2][3]</code> <small>― 6個の<code>int</code>が行ごとに連続して並ぶ</small></p>
+<div class="memfig-rowlabels"><span style="width:5.4em">a[0]</span><span style="width:5.4em">a[1]</span></div>
+<div class="memfig-cells" style="margin-top:0"><span>1</span><span>2</span><span>3</span><span class="row-start">4</span><span>5</span><span>6</span></div>
+</div>
+<div class="memfig-block">
+<p class="memfig-title">ポインタ配列 <code>int *rows[2]</code> <small>― 各要素はアドレスを保存する</small></p>
+<div class="memfig-grid">
+  <div class="memfig-head">rows</div><div></div><div class="memfig-head">row0，row1（別の場所でもよく，長さも違ってよい）</div>
+  <div class="memfig-ptr">rows[0]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>1</span><span>2</span><span>3</span></div>
+  <div class="memfig-ptr">rows[1]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>4</span><span>5</span></div>
+</div>
+</div>
+<figcaption>二次元配列は<code>int</code>本体だけが並び，ポインタ配列はアドレスを経由して各行の配列を指します．</figcaption>
+</figure>
+
 <h3 id="_10">同じ添字でも，たどる手順が違う<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p><code>a[1][1]</code>を読むときは，<code>a</code>の先頭から1行分（<code>int</code>3個分）進んだ位置にある行を選び，その行の2個目の<code>int</code>を読みます．
 途中でアドレスを読み出すことはありません．
@@ -3136,7 +3149,7 @@
 1行のバイト数を知りたいときは<code>sizeof *q</code>とします．</p>
 <h3 id="_12">文字列を二次元配列へ入れる<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>文字列の並びは，ポインタ配列ではなく<code>char</code>の二次元配列でも表せます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> prefectures[][</span><span style="color: #AE81FF">9</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;toyama&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;fukui&quot;</span><span style="color: #F8F8F2">};</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> prefectures[][</span><span style="color: #AE81FF">9</span><span style="color: #F8F8F2">] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;toyama&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;fukui&quot;</span><span style="color: #F8F8F2">};</span>
 </code></pre></div>
 <p>これは3行9列，合計27個の<code>char</code>からなる配列です．
 列数の9は，最も長い<code>"ishikawa"</code>の8文字に終端の<code>'\0'</code>を加えた数です．
@@ -3149,49 +3162,49 @@
 <code>'\0'</code>も含めて全要素を交換すれば，長さの違う文字列どうしでも正しく入れ替えられます．
 ポインタを1回交換するだけで済むポインタ配列と比べると，文字を移動する分だけ手間がかかります．</p>
 <h2 id="5">5　二次元配列を受け取る関数<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-1"> 1</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-2"> 2</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-3"> 3</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-4"> 4</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-5"> 5</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-6"> 6</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-7"> 7</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-8"> 8</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-9"> 9</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-10">10</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-11">11</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-12">12</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-13">13</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-14">14</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-15">15</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-16">16</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-17">17</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-18">18</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-19">19</a></span>
-<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-20-20">20</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2"></a><span style="color: #66D9EF">enum</span><span style="color: #F8F8F2"> { COLS </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2"> };</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">matrix_sum</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a[][COLS], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> rows)</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> sum </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-20-6" name="__codelineno-20-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> r </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; r </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> rows; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">r) {</span>
-<a id="__codelineno-20-7" name="__codelineno-20-7"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> c </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; c </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> COLS; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">c) {</span>
-<a id="__codelineno-20-8" name="__codelineno-20-8"></a><span style="color: #F8F8F2">            sum </span><span style="color: #FF4689">+=</span><span style="color: #F8F8F2"> a[r][c];</span>
-<a id="__codelineno-20-9" name="__codelineno-20-9"></a><span style="color: #F8F8F2">        }</span>
-<a id="__codelineno-20-10" name="__codelineno-20-10"></a><span style="color: #F8F8F2">    }</span>
-<a id="__codelineno-20-11" name="__codelineno-20-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> sum;</span>
-<a id="__codelineno-20-12" name="__codelineno-20-12"></a><span style="color: #F8F8F2">}</span>
-<a id="__codelineno-20-13" name="__codelineno-20-13"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
-<a id="__codelineno-20-14" name="__codelineno-20-14"></a><span style="color: #F8F8F2">{</span>
-<a id="__codelineno-20-15" name="__codelineno-20-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">][COLS] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">}, {</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">}};</span>
-<a id="__codelineno-20-16" name="__codelineno-20-16"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> (</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">row)[COLS] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> a;</span>
-<a id="__codelineno-20-17" name="__codelineno-20-17"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%d %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, row[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">][</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">], row[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">][</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">]);</span>
-<a id="__codelineno-20-18" name="__codelineno-20-18"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;sum=%d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, matrix_sum(a, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">));</span>
-<a id="__codelineno-20-19" name="__codelineno-20-19"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
-<a id="__codelineno-20-20" name="__codelineno-20-20"></a><span style="color: #F8F8F2">}</span>
+<div class="highlight" style="background: #272822"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">matrix.c</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-1"> 1</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-2"> 2</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-3"> 3</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-4"> 4</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-5"> 5</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-6"> 6</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-7"> 7</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-8"> 8</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-9"> 9</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-10">10</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-11">11</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-12">12</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-13">13</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-14">14</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-15">15</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-16">16</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-17">17</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-18">18</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-19">19</a></span>
+<span style="color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px;"><a href="#__codelineno-18-20">20</a></span></pre></div></td><td class="code"><div><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span style="color: #959077">#include</span><span style="color: #F8F8F2"> </span><span style="color: #959077">&lt;stdio.h&gt;</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a><span style="color: #66D9EF">enum</span><span style="color: #F8F8F2"> { COLS </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2"> };</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">matrix_sum</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a[][COLS], </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> rows)</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> sum </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> r </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; r </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> rows; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">r) {</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7"></a><span style="color: #F8F8F2">        </span><span style="color: #66D9EF">for</span><span style="color: #F8F8F2"> (</span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> c </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">; c </span><span style="color: #FF4689">&lt;</span><span style="color: #F8F8F2"> COLS; </span><span style="color: #FF4689">++</span><span style="color: #F8F8F2">c) {</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8"></a><span style="color: #F8F8F2">            sum </span><span style="color: #FF4689">+=</span><span style="color: #F8F8F2"> a[r][c];</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9"></a><span style="color: #F8F8F2">        }</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10"></a><span style="color: #F8F8F2">    }</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> sum;</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12"></a><span style="color: #F8F8F2">}</span>
+<a id="__codelineno-18-13" name="__codelineno-18-13"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">(</span><span style="color: #66D9EF">void</span><span style="color: #F8F8F2">)</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14"></a><span style="color: #F8F8F2">{</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> a[</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">][COLS] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {{</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">}, {</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">}};</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> (</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">row)[COLS] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> a;</span>
+<a id="__codelineno-18-17" name="__codelineno-18-17"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;%d %d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, row[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">][</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">], row[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">][</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">]);</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18"></a><span style="color: #F8F8F2">    printf(</span><span style="color: #E6DB74">&quot;sum=%d</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">&quot;</span><span style="color: #F8F8F2">, matrix_sum(a, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">));</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19"></a><span style="color: #F8F8F2">    </span><span style="color: #66D9EF">return</span><span style="color: #F8F8F2"> </span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">;</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20"></a><span style="color: #F8F8F2">}</span>
 </code></pre></div></td></tr></table></div>
 <p><a download="download" href="sample/09/matrix.c"><code>matrix.c</code></a></p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>3 6
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>sum=21
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>3 6
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>sum=21
 </code></pre></div>
 <p><code>main</code>の<code>row</code>は<code>int (*)[COLS]</code>型で，<code>a</code>の先頭行を指します．
 そのため，<code>row[0][2]</code>は3，<code>row[1][2]</code>は6です．
@@ -3228,7 +3241,7 @@
 <code>p</code>は最初の行<code>a[0]</code>の要素を指すポインタなので，その行の範囲を越えたアクセスはC言語の規則では保証されないからです．
 二次元配列は<code>a[r][c]</code>の形で走査します．</p>
 <p>要素を一列に並べて扱いたいなら，最初から一次元配列を用意します．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> flat[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">};</span>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span style="color: #66D9EF">int</span><span style="color: #F8F8F2"> flat[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">6</span><span style="color: #F8F8F2">};</span>
 </code></pre></div>
 <p>これを3列の行列とみなすと，<code>r</code>行<code>c</code>列の要素の添字は<code>r * 3 + c</code>です．
 例えば<code>r = 1</code>，<code>c = 2</code>なら添字は5で，<code>flat[5]</code>は6です．
