@@ -66,14 +66,13 @@ printf("%d\n", *p); // 30
 ポインタも変数と同様にメモリ上にありますので，アドレスがあります．
 `p` に保存されたアドレスの値を表示するには，書式 `%p` を用いて `printf("%p\n", (void *)p);` とします．
 
-~~~text
-変数pの領域                         変数xの領域
-┌───────────────────┐              ┌─────────────┐
-│ xを指すアドレス値  │ ───────────→ │ 整数20      │
-└───────────────────┘              └─────────────┘
- この箱の場所は&p                    この箱の場所は&x
- 箱の中身を読む式はp                 箱の中身を読む式はxまたは*p
-~~~
+<figure class="memfig">
+<div class="memfig-grid">
+  <div class="memfig-head">変数<code>p</code>の領域</div><div></div><div class="memfig-head">変数<code>x</code>の領域</div>
+  <div class="memfig-ptr"><code>x</code>を指すアドレス値</div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">整数20</span></div>
+  <div class="memfig-note">この箱の場所は<code>&amp;p</code><br>箱の中身を読む式は<code>p</code></div><div></div><div class="memfig-note">この箱の場所は<code>&amp;x</code><br>箱の中身を読む式は<code>x</code>または<code>*p</code></div>
+</div>
+</figure>
 
 ~~~c
 int x = 20;
@@ -263,14 +262,15 @@ int *p = values; // *p = values[0]
 int *q = p + 2; // *q = values[2]
 ~~~
 
-~~~text
-添字       0       1       2       3       4        1つ先
-        ┌───────┬───────┬───────┬───────┬───────┐
-        │ 10    │ 20    │ 30    │ 40    │ 50    │
-        └───────┴───────┴───────┴───────┴───────┘
-          ↑               ↑                       ↑
-          p               q = p + 2                values + 5
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab r">添字</td><td class="lab">0</td><td class="lab">1</td><td class="lab">2</td><td class="lab">3</td><td class="lab">4</td><td class="lab">1つ先</td></tr>
+<tr><td></td><td class="c">10</td><td class="c">20</td><td class="c">30</td><td class="c">40</td><td class="c">50</td><td class="c ghost">範囲外</td></tr>
+<tr><td></td><td class="arr">↑</td><td></td><td class="arr">↑</td><td></td><td></td><td class="arr">↑</td></tr>
+<tr><td></td><td class="lab over"><span><code>p</code></span></td><td></td><td class="lab over"><span><code>q = p + 2</code></span></td><td></td><td></td><td class="lab over"><span><code>values + 5</code></span></td></tr>
+</table>
+<figcaption><code>values + 5</code>は終端の1つ先を指します．アドレスとして比較には使えますが，間接参照はできません．</figcaption>
+</figure>
 
 `int`が4バイトのとき，`q`は`p`から2要素，つまり8バイト先を指します．
 `double`なら`double`のサイズ，`char`なら1バイトが1要素分です．

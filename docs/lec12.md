@@ -26,12 +26,26 @@ title: 第12回 講義：コンパイル
 
 第1回ではビルドを1回の操作として実行しました．内部では，インクルードなどを処理する**前処理**，Cのコードを機械語のオブジェクトへ変換する**コンパイル**，各部分を結び付ける**リンク**が行われます．コンパイラ内部でアセンブリ生成・アセンブルが別段階になることもあります．
 
-~~~text
-main.c + calc.h → 前処理・コンパイル → main.obj ┐
-                                               ├→ リンク → アプリ.exe
-calc.c + calc.h → 前処理・コンパイル → calc.obj ┘
-                                    標準ライブラリも利用
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:repeat(10, auto)">
+  <div class="fn sub" style="grid-row:1;grid-column:1"><code>main.c</code><br>+ <code>calc.h</code></div>
+  <div class="fh short" style="grid-row:1;grid-column:2"></div>
+  <div class="fn" style="grid-row:1;grid-column:3">前処理・<br>コンパイル</div>
+  <div class="fh short" style="grid-row:1;grid-column:4"></div>
+  <div class="fn sub" style="grid-row:1;grid-column:5"><code>main.obj</code></div>
+  <div class="fn sub" style="grid-row:2;grid-column:1"><code>calc.c</code><br>+ <code>calc.h</code></div>
+  <div class="fh short" style="grid-row:2;grid-column:2"></div>
+  <div class="fn" style="grid-row:2;grid-column:3">前処理・<br>コンパイル</div>
+  <div class="fh short" style="grid-row:2;grid-column:4"></div>
+  <div class="fn sub" style="grid-row:2;grid-column:5"><code>calc.obj</code></div>
+  <div class="fmerge" style="grid-row:1 / span 2;grid-column:6;min-width:1.2em"></div>
+  <div class="fh short" style="grid-row:1 / span 2;grid-column:7"></div>
+  <div class="fn" style="grid-row:1 / span 2;grid-column:8">リンク</div>
+  <div class="fh short" style="grid-row:1 / span 2;grid-column:9"></div>
+  <div class="fn sub" style="grid-row:1 / span 2;grid-column:10"><code>アプリ.exe</code></div>
+  <div class="ft" style="grid-row:3;grid-column:7 / span 3;justify-self:center">標準ライブラリも利用</div>
+</div>
+</figure>
 
 `main.obj`には`add`を呼びたいという情報があり，`calc.obj`には`add`の実装があります．リンカが結び付けます．関数名の綴りが違ったり，実装のファイルがビルドされなかったりすると，リンク時に解決できません．
 
@@ -156,14 +170,9 @@ MSVCでは`#pragma once`も使えますが，これはISO C17の標準機能で�
 
 ファイルが増えたときの配置例です．学習用の小さなプロジェクトでは，同じフォルダに置いてもかまいません．
 
-~~~text
-SplitCalc/
-  include/  calc.h             公開する宣言
-  src/      main.c, calc.c     自分で編集する実装
-  lib/      配布された.lib    リンク用の入力
-  bin/      .exeや必要な.dll   実行時に使うもの
-  build/    .objなど           作り直せる中間生成物
-~~~
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn dir">SplitCalc/</span><ul><li><span class="tn dir">include/</span><span class="tnote"><code>calc.h</code>　公開する宣言</span></li><li><span class="tn dir">src/</span><span class="tnote"><code>main.c</code>，<code>calc.c</code>　自分で編集する実装</span></li><li><span class="tn dir">lib/</span><span class="tnote">配布された<code>.lib</code>　リンク用の入力</span></li><li><span class="tn dir">bin/</span><span class="tnote"><code>.exe</code>や必要な<code>.dll</code>　実行時に使うもの</span></li><li><span class="tn dir">build/</span><span class="tnote"><code>.obj</code>など　作り直せる中間生成物</span></li></ul></li></ul>
+</figure>
 
 これは役割を表す例で，Visual Studioが必ずこの配置で出力するという意味ではありません．実際の中間ディレクトリと出力ディレクトリはプロジェクト設定で確認します．`.c`や`.h`を消しても`.obj`から元のコメントや変数名をすべて復元できるわけではないので，ソースを必ず保存します．
 
@@ -222,12 +231,26 @@ void increment(void)
 
 ### 7.1　型の依存関係
 
-~~~text
-vector_main.c ──→ matrix.h ──→ vector.h
-       └────────────────────→ vector.h
-matrix.c      ──→ matrix.h ──→ vector.h
-vector.c      ──→ vector.h
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto minmax(3em, auto) auto minmax(3em, auto) auto">
+  <div class="fn sub" style="grid-row:1 / span 2;grid-column:1;justify-self:stretch"><code>vector_main.c</code></div>
+  <div class="fh" style="grid-row:1;grid-column:2"></div>
+  <div class="fn" style="grid-row:1;grid-column:3"><code>matrix.h</code></div>
+  <div class="fh" style="grid-row:1;grid-column:4"></div>
+  <div class="fn" style="grid-row:1;grid-column:5"><code>vector.h</code></div>
+  <div class="fh" style="grid-row:2;grid-column:2 / span 3"></div>
+  <div class="fn" style="grid-row:2;grid-column:5"><code>vector.h</code></div>
+  <div class="fn sub" style="grid-row:3;grid-column:1;justify-self:stretch"><code>matrix.c</code></div>
+  <div class="fh" style="grid-row:3;grid-column:2"></div>
+  <div class="fn" style="grid-row:3;grid-column:3"><code>matrix.h</code></div>
+  <div class="fh" style="grid-row:3;grid-column:4"></div>
+  <div class="fn" style="grid-row:3;grid-column:5"><code>vector.h</code></div>
+  <div class="fn sub" style="grid-row:4;grid-column:1;justify-self:stretch"><code>vector.c</code></div>
+  <div class="fh" style="grid-row:4;grid-column:2 / span 3"></div>
+  <div class="fn" style="grid-row:4;grid-column:5"><code>vector.h</code></div>
+</div>
+<figcaption>矢印は「インクルードする」関係です．白の枠はソースファイル，緑の枠はヘッダファイルです．</figcaption>
+</figure>
 
 `matrix.h`に宣言する関数は`Vector`を引数と戻り値に使うので，`matrix.h`自身が`vector.h`を取り込みます．利用者に「先に必ず`vector.h`を読んでください」と要求するより，**ヘッダが自分で必要な宣言を読み込む**方が安全です．`vector_main.c`からは`vector.h`へ2通りの経路がありますが，ガードによって重複を防げます．
 

@@ -20,18 +20,21 @@ title: 第10回 講義：ファイル
 
 今回の例はWindowsのVisual Studio，C17，`.c`ファイルで実行します．ソースを書くエディタ，実行するプログラム，データを保存するフォルダを区別してください．ファイルを「プロジェクトへ追加すること」と「実行時に正しい場所へ保存すること」は別です．
 
-~~~text
-起動時の引数：input.txt
-        |
-        v
-プログラム -- fopen --> ファイルのストリーム
-        |                 |
-        |             fgetc / fgets / fread
-        |                 v
-        |             変数・配列で処理
-        |                 |
-        +-- printf --> 画面     fprintf / fwrite --> 出力ファイル
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto minmax(4em, auto) auto minmax(8.5em, auto) auto">
+  <div class="fn sub" style="grid-row:1;grid-column:1">起動時の引数：<code>input.txt</code></div>
+  <div class="fv" style="grid-row:2;grid-column:1"></div>
+  <div class="fn" style="grid-row:3;grid-column:1">プログラム</div>
+  <div class="fh" style="grid-row:3;grid-column:2"><span>fopen</span></div>
+  <div class="fn" style="grid-row:3;grid-column:3">ファイルのストリーム</div>
+  <div class="fv" style="grid-row:4;grid-column:1"><span>printf</span></div>
+  <div class="fv" style="grid-row:4;grid-column:3"><span>fgetc / fgets / fread</span></div>
+  <div class="fn sub" style="grid-row:5;grid-column:1">画面</div>
+  <div class="fn" style="grid-row:5;grid-column:3">変数・配列で処理</div>
+  <div class="fh" style="grid-row:5;grid-column:4"><span>fprintf / fwrite</span></div>
+  <div class="fn sub" style="grid-row:5;grid-column:5">出力ファイル</div>
+</div>
+</figure>
 
 短い設定値やファイル名は起動引数，多数の数値や長い文章はファイル，という使い分けができます．リダイレクトも有効な方法ですが，今回はプログラムの中で明示的にファイルを開きます．
 
@@ -123,13 +126,17 @@ if (fscanf(fp, "ID:%d", &id) == 1) {
 
 コマンド引数欄へ`input.txt 42`と書くと，通常は次の関係になります．`argv[0]`の具体的な表示は環境によって異なります．
 
-~~~text
-argc = 3
-argv[0] --> 実行プログラムを表す文字列
-argv[1] --> "input.txt"
-argv[2] --> "42"
-argv[3] = NULL
-~~~
+<figure class="memfig">
+<p class="memfig-title"><code>argc = 3</code></p>
+<div class="memfig-grid">
+  <div class="memfig-head">argv（ポインタ配列）</div><div></div><div class="memfig-head">指す先の文字列</div>
+  <div class="memfig-ptr">argv[0]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">実行プログラムを表す文字列</span></div>
+  <div class="memfig-ptr">argv[1]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>i</span><span>n</span><span>p</span><span>u</span><span>t</span><span>.</span><span>t</span><span>x</span><span>t</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr">argv[2]</div><div class="memfig-arrow"></div><div class="memfig-cells"><span>4</span><span>2</span><span class="nul">\0</span></div>
+  <div class="memfig-ptr null" style="min-height:2.4em">argv[3]<span>NULL</span></div><div></div><div></div>
+</div>
+<figcaption><code>argv[2]</code>が指すのは整数42ではなく，<code>'4'</code>，<code>'2'</code>，終端からなる文字列です．</figcaption>
+</figure>
 
 `argv`は，第9回で扱ったポインタ配列の引数です．仮引数`char *argv[]`は`char **argv`とも書けます．`argc`と`argv`という名前自体は任意ですが，この慣用的な名前を使います．`argv[2]`は整数42ではなく，`'4'`，`'2'`，終端からなる文字列を指します．
 
@@ -253,11 +260,14 @@ CRは`0D`，LFは`0A`です．Windowsでテキストモードへ`\n`を書けば
 
 複数の数値を保存するなら，「先頭に個数，その後に数値を順番に置く」などの約束を作ります．個数や形式の情報をヘッダ，実際の値をデータ部分と呼びます．読み取った個数が配列容量以内か，その個数分のデータが本当にあるかを確認してから使います．
 
-~~~text
-この回の小さな実験形式
-[個数1バイト: 03][double 1個目][double 2個目][double 3個目]
-  ヘッダ           データ部分（同じ処理系でのみ読み戻す）
-~~~
+<figure class="memfig">
+<p class="memfig-title">この回の小さな実験形式</p>
+<table class="memstrip">
+<tr><td class="lab">1バイト</td><td class="lab">8バイト</td><td class="lab">8バイト</td><td class="lab">8バイト</td></tr>
+<tr><td class="c hl">個数 03</td><td class="c" style="min-width:7em;font-family:inherit">double 1個目</td><td class="c" style="min-width:7em;font-family:inherit">double 2個目</td><td class="c" style="min-width:7em;font-family:inherit">double 3個目</td></tr>
+<tr><td class="brace"><span></span>ヘッダ</td><td class="brace" colspan="3"><span></span>データ部分（同じ処理系でのみ読み戻す）</td></tr>
+</table>
+</figure>
 
 実際のファイル形式でも，先頭情報を読んで後続データを解釈します．ただし，すべての形式が固定長の同じヘッダを持つわけではありません．構造体をそのまま`fread`で読む方法にも，隙間・型サイズ・バイト順への依存があります．構造体は第11回で学びます．
 

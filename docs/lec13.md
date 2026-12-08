@@ -36,17 +36,29 @@ title: 第13回 講義：メモリ管理
 
 ### 1.1　ポインタ自身と，指す領域を分ける
 
-~~~text
-関数の実行中
-  局所変数p [アドレス] ──→ 動的領域 [要素0][要素1][要素2]
-
-return pで呼び出し元へアドレスを返した後
-  関数内のpの寿命は終了
-  呼び出し元q [同じアドレス] ──→ 動的領域はまだ有効
-
-free(q)の後
-  動的領域の寿命は終了．qや別名から読み書きしない
-~~~
+<figure class="memfig">
+<div class="memfig-block">
+<p class="memfig-title">関数の実行中</p>
+<div class="memfig-grid">
+  <div></div><div></div><div class="memfig-head">動的領域</div>
+  <div class="memfig-ptr">局所変数<code>p</code></div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">要素0</span><span class="box">要素1</span><span class="box">要素2</span></div>
+</div>
+</div>
+<div class="memfig-block">
+<p class="memfig-title"><code>return p</code>で呼び出し元へアドレスを返した後 <small>― 動的領域はまだ有効</small></p>
+<div class="memfig-grid">
+  <div class="memfig-ptr dead" style="margin-bottom:.4em">関数内の<code>p</code></div><div></div><div class="memfig-note">関数が戻ったので<code>p</code>の寿命は終了</div>
+  <div class="memfig-ptr">呼び出し元<code>q</code></div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">要素0</span><span class="box">要素1</span><span class="box">要素2</span></div>
+</div>
+</div>
+<div class="memfig-block">
+<p class="memfig-title"><code>free(q)</code>の後 <small>― 動的領域の寿命は終了</small></p>
+<div class="memfig-grid">
+  <div class="memfig-ptr"><code>q</code></div><div class="memfig-arrow dashed"></div><div class="memfig-cells freed"><span class="box">要素0</span><span class="box">要素1</span><span class="box">要素2</span></div>
+</div>
+<p class="memfig-note"><code>q</code>には古いアドレスが残っていますが，<code>q</code>や別名から読み書きしてはいけません．</p>
+</div>
+</figure>
 
 `p`という**ポインタ変数**が局所変数であることと，`p`が指す領域が局所変数であることは同じではありません．`malloc`で確保した領域は，ポインタを持つ関数が戻っても自動では解放されません．逆に，通常の局所配列の先頭アドレスを返しても，その配列の寿命は延びません．
 
@@ -101,12 +113,14 @@ Cでは`malloc`の戻り値を`int *`へ明示的にキャストする必要は�
 
 `malloc`の引数は要素数ではなく**バイト数**で，型は`size_t`です．仮に`sizeof(int)`が4の環境なら，`int`を5個確保するには20バイトが必要です．ただし4を直接書くのではなく`sizeof`を使います．
 
-~~~text
-n = 5，sizeof *values = 4 の場合の概念図
-values ─→ [ int ][ int ][ int ][ int ][ int ]
-添字          0      1      2      3      4
-総バイト数 = 5 × 4 = 20
-~~~
+<figure class="memfig">
+<p class="memfig-title"><code>n = 5</code>，<code>sizeof *values = 4</code> の場合の概念図</p>
+<div class="memfig-grid">
+  <div class="memfig-ptr">values</div><div class="memfig-arrow"></div><div class="memfig-cells"><span style="width:3em">int</span><span style="width:3em">int</span><span style="width:3em">int</span><span style="width:3em">int</span><span style="width:3em">int</span></div>
+  <div class="memfig-note" style="justify-self:end">添字</div><div></div><div class="memfig-cells index"><span style="width:3em">0</span><span style="width:3em">1</span><span style="width:3em">2</span><span style="width:3em">3</span><span style="width:3em">4</span></div>
+</div>
+<figcaption>総バイト数 = 5 × 4 = 20</figcaption>
+</figure>
 
 `values + 1`は次の`int`要素を指します．1バイト先とは限りません．`malloc`は通常の`int`や構造体を置くのに適した境界へ整列した領域を返すので，この授業の型では追加の位置調整は不要です．
 
@@ -169,12 +183,26 @@ values ─→ [ int ][ int ][ int ][ int ][ int ]
 
 ### 4.1　所有と借用
 
-~~~text
-確保後                     解放後
-所有者p ─┐                 p = NULL
-         ├→ [動的な配列]    [領域の寿命は終了]
-借用者q ─┘                 qを評価・参照・freeしない
-~~~
+<figure class="memfig">
+<div class="memfig-panels">
+<div><p class="memfig-title">確保後</p>
+<div class="flowfig" style="grid-template-columns:auto auto auto auto">
+  <div class="memfig-ptr" style="grid-row:1;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em">所有者<code>p</code></div>
+  <div class="memfig-ptr" style="grid-row:2;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em">借用者<code>q</code></div>
+  <div class="fmerge"style="grid-row:1 / span 2;grid-column:2;margin-left:calc(-.875em - 1.5px);min-width:1.4em"></div>
+  <div class="fh" style="grid-row:1 / span 2;grid-column:3;min-width:2em"></div>
+  <div style="grid-row:1 / span 2;grid-column:4;justify-self:start"><div class="memfig-cells"><span class="box">動的な配列</span></div></div>
+</div>
+</div>
+<div><p class="memfig-title">解放後</p>
+<div class="memfig-grid">
+  <div class="memfig-ptr null" style="margin-bottom:.4em"><code>p</code><span>NULL</span></div><div></div><div class="memfig-note"><code>p = NULL</code>とする</div>
+  <div class="memfig-ptr dead"><code>q</code></div><div class="memfig-arrow dashed"></div><div class="memfig-cells freed"><span class="box">領域の寿命は終了</span></div>
+</div>
+<p class="memfig-note"><code>q</code>を評価・参照・<code>free</code>しない</p>
+</div>
+</div>
+</figure>
 
 例えば`main`が配列を確保し，表示関数に渡す場合，表示関数は一時的に借りて読むだけです．表示関数が勝手に`free`すると，`main`がその後使えなくなります．反対に，生成関数が新しい配列を返す場合は，呼び出し元へ解放責任を移す仕様にできます．これはCの型だけで自動的に検査される規則ではないので，コメントや関数名でも明示します．
 
@@ -225,11 +253,26 @@ if (next != NULL) {
 
 ### 5.2　`realloc`は成功してから持ち替える
 
-~~~text
-失敗： next = NULL       values ─→ 元の領域（まだ有効）
-成功： next ─→ 新しい領域（移動する場合がある）
-       values = next    古いポインタや古い要素への参照は使わない
-~~~
+<figure class="memfig">
+<div class="memfig-panels">
+<div><p class="memfig-title">失敗：<code>next = NULL</code></p>
+<div class="memfig-grid">
+  <div class="memfig-ptr null" style="margin-bottom:.4em"><code>next</code><span>NULL</span></div><div></div><div></div>
+  <div class="memfig-ptr"><code>values</code></div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">元の領域（まだ有効）</span></div>
+</div>
+</div>
+<div><p class="memfig-title">成功：<code>values = next</code>の後</p>
+<div class="flowfig" style="grid-template-columns:auto auto auto auto">
+  <div class="memfig-ptr" style="grid-row:1;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em"><code>next</code></div>
+  <div class="memfig-ptr" style="grid-row:2;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em"><code>values</code></div>
+  <div class="fmerge"style="grid-row:1 / span 2;grid-column:2;margin-left:calc(-.875em - 1.5px);min-width:1.4em"></div>
+  <div class="fh" style="grid-row:1 / span 2;grid-column:3;min-width:2em"></div>
+  <div style="grid-row:1 / span 2;grid-column:4;justify-self:start"><div class="memfig-cells"><span class="box">新しい領域（移動する場合がある）</span></div></div>
+</div>
+<p class="memfig-note">古いポインタや古い要素への参照は使わない</p>
+</div>
+</div>
+</figure>
 
 成功時は，たとえ見かけ上同じ場所だったとしても，返されたポインタを使って参照を作り直します．元のポインタと返されたポインタの値を比較して「移動したか」を判定する必要はありません．
 
@@ -284,11 +327,13 @@ typedef struct {
 
 この構造体の本体を確保しても，`data`の指す配列は自動で作られません．本体と配列を別に確保したなら，解放も別です．配列の確保に失敗した場合には，先に成功した本体の確保を解放する必要があります．
 
-~~~text
-buffer ─→ [ length | data ] ─→ [int][int][int]
-              本体の確保           配列の確保
-解放順：dataの指す配列 → bufferの指す本体
-~~~
+<figure class="memfig">
+<div class="memfig-grid wide">
+  <div class="memfig-ptr">buffer</div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">length</span><span class="ptrf">data</span></div><div class="memfig-arrow"></div><div class="memfig-cells"><span class="box">int</span><span class="box">int</span><span class="box">int</span></div>
+  <div></div><div></div><div class="memfig-note">本体の確保</div><div></div><div class="memfig-note">配列の確保</div>
+</div>
+<figcaption>解放順：<code>data</code>の指す配列 → <code>buffer</code>の指す本体</figcaption>
+</figure>
 
 本体を先に`free`してから`buffer->data`を読むのは解放後の使用です．また，構造体を代入してもポインタメンバの参照先まではコピーされません．2つの構造体が同じ配列を指す場合，両方が所有者のつもりで解放すると二重解放になります．所有権移動，借用，独立したコピーのどれかを決めます．
 

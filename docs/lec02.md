@@ -50,11 +50,9 @@ int main(void)
 エクスプローラーで，前回の`PL1`フォルダの中に `week02` を作成してください．
 第1回のファイルはそのまま残し，第2回のプログラムを別に管理します．
 
-~~~text
-PL1/
-├── week01/
-└── week02/
-~~~
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn dir">PL1/</span><ul><li><span class="tn dir">week01/</span></li><li><span class="tn dir">week02/</span></li></ul></li></ul>
+</figure>
 
 1. Visual StudioでC++／Windowsの「空のプロジェクト」を作成する．
 2. プロジェクト名を `Variables`，場所を`week02`にし，ソリューションとプロジェクトを同じディレクトリに配置する．
@@ -367,26 +365,19 @@ Cでの1バイトのビット数は `CHAR_BIT` で確認できます．
 
 次は`int`が4バイトの環境で，`height`に10，`width`に5を保存する**概念図**です．1行が1バイトを表し，アドレスは説明用の架空の値です．
 
-~~~text
-アドレス     1バイトの区画        変数の領域
-0x1000       ┌────────────┐  ← &height（先頭）
-             │            │  ┐
-0x1001       ├────────────┤  │
-             │            │  │ height：4バイトで値10を保存
-0x1002       ├────────────┤  │
-             │            │  │
-0x1003       ├────────────┤  │
-             │            │  ┘
-0x1004       ├────────────┤  ← &width（先頭）
-             │            │  ┐
-0x1005       ├────────────┤  │
-             │            │  │ width：4バイトで値5を保存
-0x1006       ├────────────┤  │
-             │            │  │
-0x1007       ├────────────┤  │
-             │            │  ┘
-             └────────────┘
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab">アドレス</td><td class="lab">1バイトの区画</td><td class="lab l">変数の領域</td></tr>
+<tr><td class="lab">0x1000</td><td class="c" style="min-width:7em;height:1.7em"></td><td class="vbrace" rowspan="4"><span></span><code>height</code>：4バイトで値10を保存<br>先頭のアドレスは<code>&amp;height</code></td></tr>
+<tr><td class="lab">0x1001</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+<tr><td class="lab">0x1002</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+<tr><td class="lab">0x1003</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+<tr><td class="lab">0x1004</td><td class="c" style="min-width:7em;height:1.7em"></td><td class="vbrace" rowspan="4"><span></span><code>width</code>：4バイトで値5を保存<br>先頭のアドレスは<code>&amp;width</code></td></tr>
+<tr><td class="lab">0x1005</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+<tr><td class="lab">0x1006</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+<tr><td class="lab">0x1007</td><td class="c" style="min-width:7em;height:1.7em"></td></tr>
+</table>
+</figure>
 
 `height`の値10は，各区画に10を1つずつ保存するのではなく，**4バイト全体で1つの値として表現**されます．`&height`はその領域の先頭を指します．個々のバイトへの値の分かれ方は，この図では省略しています．
 

@@ -398,11 +398,13 @@ Cでは0で始まる整数リテラルは8進数として扱われます．
 
 正の63から−63のビット列を作るには，8ビットの範囲で全ビットを反転し，1を加えます．
 
-~~~text
- 63       00111111
-反転      11000000
-1を加算   11000001   → 2の補数として読むと−63
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab r">63</td><td class="c">0</td><td class="c">0</td><td class="c hl">1</td><td class="c hl">1</td><td class="c hl">1</td><td class="c hl">1</td><td class="c hl">1</td><td class="c hl">1</td><td class="lab l"></td></tr>
+<tr><td class="lab r">反転</td><td class="c hl">1</td><td class="c hl">1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="lab l"></td></tr>
+<tr><td class="lab r">1を加算</td><td class="c hl">1</td><td class="c hl">1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c hl">1</td><td class="lab l">2の補数として読むと−63</td></tr>
+</table>
+</figure>
 
 これは**固定した8ビット上での表現の説明**です．Cの`~`演算を`char`に適用すると整数拡張が行われるため，その式の結果が8ビットだけになるとは限りません．また，表現が2の補数でも，符号付き整数の範囲を超える計算が安全になるわけではありません．
 

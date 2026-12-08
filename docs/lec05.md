@@ -72,13 +72,13 @@ int d[5] = {0};
 
 `int`が4バイトの場合，`int a[3] = {12, 3, 5};`は合計12バイトを占めます．次は架空のアドレスによる概念図です．
 
-~~~text
-先頭アドレス    0x1000         0x1004         0x1008
-              ┌────────────┬────────────┬────────────┐
-要素          │ a[0] = 12  │ a[1] = 3   │ a[2] = 5   │
-              └────────────┴────────────┴────────────┘
-サイズ           4バイト        4バイト        4バイト
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab r">先頭アドレス</td><td class="lab">0x1000</td><td class="lab">0x1004</td><td class="lab">0x1008</td></tr>
+<tr><td class="lab r">要素</td><td class="c" style="min-width:6.5em">a[0] = 12</td><td class="c" style="min-width:6.5em">a[1] = 3</td><td class="c" style="min-width:6.5em">a[2] = 5</td></tr>
+<tr><td class="lab r">サイズ</td><td class="lab">4バイト</td><td class="lab">4バイト</td><td class="lab">4バイト</td></tr>
+</table>
+</figure>
 
 第2回の別々の変数とは異なり，**配列の要素は添字の順に連続して並ぶ**ことが保証されます．次のコードで先頭アドレスを表示できます．具体的な値は実行ごとに変わり得ます．`%p`に合わせる`(void *)`の詳細は第8回で扱います．
 
@@ -112,11 +112,14 @@ int table[2][3] = {{1, 2, 3}, {4, 5, 6}};
 | 0 | 1 | 2 | 3 |
 | 1 | 4 | 5 | 6 |
 
-~~~text
-メモリの順：table[0][0] [0][1] [0][2] │ [1][0] [1][1] [1][2]
-値：             1       2      3   │    4      5      6
-                 └─── 0行目 ───┘        └─── 1行目 ───┘
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab r">メモリの順</td><td class="lab"><code>[0][0]</code></td><td class="lab"><code>[0][1]</code></td><td class="lab"><code>[0][2]</code></td><td class="lab"><code>[1][0]</code></td><td class="lab"><code>[1][1]</code></td><td class="lab"><code>[1][2]</code></td></tr>
+<tr><td class="lab r">値</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c" style="border-left:2.5px solid #388e3c">4</td><td class="c">5</td><td class="c">6</td></tr>
+<tr><td></td><td class="brace" colspan="3"><span></span>0行目</td><td class="brace" colspan="3"><span></span>1行目</td></tr>
+</table>
+<figcaption><code>table[0][0]</code>から順に，最後の添字（列）が変わる方向に並びます．</figcaption>
+</figure>
 
 最後の添字（列）が変わる方向に要素が連続します．全体の要素数は2×3＝6ですが，`table[0][3]`は0行目の範囲外です．メモリ上で次の行が続いていても，正しく`table[1][0]`と書く必要があります．
 

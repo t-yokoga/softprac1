@@ -36,12 +36,19 @@ struct point p = {1.0, 2.0};
 
 `struct point`は型の名前で，`point`の部分を構造体タグと呼びます．上の型定義だけでは，座標を保存する変数`p`は作られません．`struct point p;`と書くことで，その型の変数を定義します．この変数を構造体の実体，あるいはインスタンスと呼ぶことがあります．
 
-~~~text
-型の定義：struct point          その型の変数
-  xというdoubleを持つ           p [ x:1.0 | y:2.0 ]
-  yというdoubleを持つ           q [ x:5.0 | y:8.0 ]
-  （データの形を決める）          （それぞれ別の保存場所）
-~~~
+<figure class="memfig">
+<div class="memfig-panels">
+<div><p class="memfig-title">型の定義：<code>struct point</code> <small>― データの形を決める</small></p>
+<table class="memstrip">
+<tr><td class="c ghost">x：double</td><td class="c ghost">y：double</td></tr>
+</table></div>
+<div><p class="memfig-title">その型の変数 <small>― それぞれ別の保存場所</small></p>
+<table class="memstrip">
+<tr><td class="c name">p</td><td class="c">x: 1.0</td><td class="c">y: 2.0</td></tr>
+<tr><td class="c name">q</td><td class="c">x: 5.0</td><td class="c">y: 8.0</td></tr>
+</table></div>
+</div>
+</figure>
 
 実際の配置には隙間が入る場合がありますが，まずは各メンバに名前が付いた箱として考えます．構造体のメンバ`x`は，単独の変数名`x`ではありません．どの構造体の`x`かを`p.x`や`q.x`で指定します．
 
@@ -148,11 +155,20 @@ Triple b = a;
 b.values[0] = 100;
 ~~~
 
-~~~text
-代入直後                      b.values[0]を変更した後
-a [1][2][3]                   a [  1][2][3]
-b [1][2][3]                   b [100][2][3]
-~~~
+<figure class="memfig">
+<div class="memfig-panels">
+<div><p class="memfig-title">代入直後</p>
+<table class="memstrip">
+<tr><td class="c name">a</td><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+<tr><td class="c name">b</td><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+</table></div>
+<div><p class="memfig-title"><code>b.values[0]</code>を変更した後</p>
+<table class="memstrip">
+<tr><td class="c name">a</td><td class="c">1</td><td class="c">2</td><td class="c">3</td></tr>
+<tr><td class="c name">b</td><td class="c hl">100</td><td class="c">2</td><td class="c">3</td></tr>
+</table></div>
+</div>
+</figure>
 
 `a`と`b`はそれぞれ自分の配列を持ちます．構造体の代入という規則により配列メンバの値もコピーされるのであって，配列変数に対する代入が一般に可能になったわけではありません．`b.values`自体を別の配列で置き換えることはできません．要素を代入するか，構造体全体を代入します．
 
@@ -165,16 +181,27 @@ typedef struct { char *text; } TextPointer;
 
 `TextArray`は最大6バイトの文字列と終端を内部に持てます．`TextPointer`は文字列本体を持たず，別の場所にある`char`を指します．この2つでは，構造体の外にあるものが違います．
 
-~~~text
-配列メンバをコピー
-a1 [ h o g e \0 0 0 ]       a2 [ h o g e \0 0 0 ]
-    自分の文字配列               自分の文字配列
-
-ポインタメンバをコピー
-p1 [アドレス] ----+
-                 +----> buffer [ h o g e \0 ]
-p2 [アドレス] ----+
-~~~
+<figure class="memfig">
+<div class="memfig-block">
+<p class="memfig-title">配列メンバをコピー</p>
+<table class="memstrip">
+<tr><td class="c name">a1</td><td class="c">h</td><td class="c">o</td><td class="c">g</td><td class="c">e</td><td class="c nul">\0</td><td class="c nul">\0</td><td class="c nul">\0</td><td class="lab l">自分の文字配列</td></tr>
+<tr><td class="c name">a2</td><td class="c">h</td><td class="c">o</td><td class="c">g</td><td class="c">e</td><td class="c nul">\0</td><td class="c nul">\0</td><td class="c nul">\0</td><td class="lab l">自分の文字配列</td></tr>
+</table>
+</div>
+<div class="memfig-block">
+<p class="memfig-title">ポインタメンバをコピー</p>
+<div class="flowfig" style="grid-template-columns:auto auto auto auto">
+  <div class="memfig-head" style="grid-row:1;grid-column:1">構造体のメンバ</div>
+  <div class="memfig-head" style="grid-row:1;grid-column:4;justify-self:start">buffer（構造体の外の配列）</div>
+  <div class="memfig-ptr" style="grid-row:2;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em">p1.text</div>
+  <div class="memfig-ptr" style="grid-row:3;grid-column:1;min-height:2.4em;margin:0;min-width:7.2em">p2.text</div>
+  <div class="fmerge"style="grid-row:2 / span 2;grid-column:2;margin-left:calc(-.875em - 1.5px);min-width:1.4em"></div>
+  <div class="fh" style="grid-row:2 / span 2;grid-column:3;min-width:2em"></div>
+  <div style="grid-row:2 / span 2;grid-column:4;justify-self:start"><div class="memfig-cells"><span>h</span><span>o</span><span>g</span><span>e</span><span class="nul">\0</span></div></div>
+</div>
+</div>
+</figure>
 
 配列版で`a1`だけを書き換えると`a2`は変わりません．ポインタ版で共有する`buffer`を書き換えると，`p1.text`からも`p2.text`からも変更が見えます．ただし`p1.text`そのものを別の配列へ向けても，`p2.text`の値は変わりません．「ポインタの先の変更」と「ポインタ値の変更」を区別してください．
 
@@ -283,12 +310,15 @@ Aki Mki
 
 ### 「構造体の配列」と「配列メンバ」
 
-~~~text
-Student class_list[3]
-  [0] [ name[16] | score ]
-  [1] [ name[16] | score ]
-  [2] [ name[16] | score ]
-~~~
+<figure class="memfig">
+<p class="memfig-title"><code>Student class_list[3]</code></p>
+<table class="memstrip">
+<tr><td class="lab r">[0]</td><td class="c" style="min-width:10em">name[16]</td><td class="c">score</td></tr>
+<tr><td class="lab r">[1]</td><td class="c" style="min-width:10em">name[16]</td><td class="c">score</td></tr>
+<tr><td class="lab r">[2]</td><td class="c" style="min-width:10em">name[16]</td><td class="c">score</td></tr>
+</table>
+<figcaption>配列の各要素が，<code>name</code>と<code>score</code>を持つ1つの構造体です．</figcaption>
+</figure>
 
 `class_list`は`Student`が3個の配列です．1個の`Student`の中に`name`という16個の`char`の配列があります．`class_list[1].name[0]`は，2人目の名前の先頭文字です．外側の人数の範囲と，内側の名前の容量の両方を確認します．
 
@@ -310,11 +340,15 @@ typedef struct {
 
 通常のVisual Studio x64の既定設定で，`int`が4バイトなら，`tag`が0，`count`が4，`flag`が8バイト目，全体が12バイトという配置になります．これは環境依存の観察例で，すべてのC処理系での固定仕様ではありません．パディングを削る設定をこの課題のために変更する必要はありません．
 
-~~~text
-一例：Record 1個
-[tag][隙間3バイト][count 4バイト][flag][隙間3バイト]
-  0                4             8                  合計12
-~~~
+<figure class="memfig">
+<p class="memfig-title">一例：<code>Record</code> 1個</p>
+<table class="memstrip">
+<tr><td class="lab" style="min-width:2.2em">0</td><td class="lab" style="min-width:2.2em">1</td><td class="lab" style="min-width:2.2em">2</td><td class="lab" style="min-width:2.2em">3</td><td class="lab" style="min-width:2.2em">4</td><td class="lab" style="min-width:2.2em">5</td><td class="lab" style="min-width:2.2em">6</td><td class="lab" style="min-width:2.2em">7</td><td class="lab" style="min-width:2.2em">8</td><td class="lab" style="min-width:2.2em">9</td><td class="lab" style="min-width:2.2em">10</td><td class="lab" style="min-width:2.2em">11</td></tr>
+<tr><td class="c hl">tag</td><td class="c pad" colspan="3">隙間</td><td class="c" colspan="4">count</td><td class="c hl">flag</td><td class="c pad" colspan="3">隙間</td></tr>
+<tr><td class="brace" colspan="12"><span></span>合計12バイト</td></tr>
+</table>
+<figcaption>上の数字はメンバの先頭からのバイト位置です．<code>tag</code>は0，<code>count</code>は4，<code>flag</code>は8バイト目から始まります．</figcaption>
+</figure>
 
 `offsetof`はメンバの位置を調べるためのマクロです．異なるメンバのアドレスを適当なポインタ型へ変換して引き算するのではなく，標準の仕組みを使います．[offsetofの仕様](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/offsetof-macro?view=msvc-170)と[Microsoftのx64配置規則](https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions)も参照できます．
 

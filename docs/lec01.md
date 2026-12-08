@@ -83,13 +83,10 @@ PL1/
 
 ファイルやフォルダの場所を表す文字列を**パス**と呼びます．次は説明用の配置です．実際のプロジェクトの配置とは異なる場合があります．
 
-~~~text
-C:\Users\student\Documents\PL1\
-├── week01\
-│   └── hello.c
-└── week02\
-    └── area.c
-~~~
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn dir">C:\Users\student\Documents\PL1\</span><ul><li><span class="tn dir">week01\</span><ul><li><span class="tn">hello.c</span></li></ul></li><li><span class="tn dir">week02\</span><ul><li><span class="tn">area.c</span></li></ul></li></ul></li></ul>
+<figcaption>緑の枠はフォルダ，白の枠はファイルを表します．</figcaption>
+</figure>
 
 | 種類 | 例 | 読み方 |
 | --- | --- | --- |

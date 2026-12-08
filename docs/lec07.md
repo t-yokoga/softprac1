@@ -157,13 +157,14 @@ ab
 
 ふつうのコンソールでは，打ち込んだ文字はEnterを押すまでいったんためておかれ，Enterを押した時点で改行も含めてまとめてプログラムに渡されます．ただし，これはコンソールの仕組みによるもので，「`getchar`は必ずEnterを待つ」というC言語の決まりではありません．まだ読んでいない文字が残っていれば，`getchar`は待たずにその文字を読みます．
 
-~~~text
-コンソールで ab と入力してEnter
-              ↓
-読む順序：    'a' → 'b' → '\n' → 次の入力を待つ
-              ↓      ↓       ↓
-複写の出力：   a      b      改行
-~~~
+<figure class="memfig">
+<p class="memfig-title">コンソールで <code>ab</code> と入力してEnter</p>
+<table class="memstrip">
+<tr><td class="lab r">読む順序</td><td class="c">'a'</td><td class="arr">→</td><td class="c">'b'</td><td class="arr">→</td><td class="c">'\n'</td><td class="arr">→</td><td class="lab l">次の入力を待つ</td></tr>
+<tr><td></td><td class="arr">↓</td><td></td><td class="arr">↓</td><td></td><td class="arr">↓</td></tr>
+<tr><td class="lab r">複写の出力</td><td class="c">a</td><td></td><td class="c">b</td><td></td><td class="c" style="font-family:inherit">改行</td></tr>
+</table>
+</figure>
 
 | 状況 | 意味 | `EOF`まで読むループ |
 | --- | --- | --- |
@@ -555,11 +556,26 @@ next=new line
 
 標準入力はいつもキーボード，標準出力はいつも画面，と決まっているわけではありません．**リダイレクト**は，入力や出力のつながる先をファイルなどに変えることです．**パイプ**は，あるプログラムの標準出力を，別のプログラムの標準入力につなぐことです．
 
-~~~text
-通常の入力：    キーボード → プログラム → 画面
-リダイレクト：  入力ファイル → プログラム → 出力ファイル
-パイプ：        プログラムAのstdout → プログラムBのstdin
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto auto minmax(7.5em, auto) auto auto auto">
+  <div class="fl">通常の入力</div>
+  <div class="fn sub">キーボード</div>
+  <div class="fh"></div>
+  <div class="fn">プログラム</div>
+  <div class="fh"></div>
+  <div class="fn sub">画面</div>
+  <div class="fl">リダイレクト</div>
+  <div class="fn sub">入力ファイル</div>
+  <div class="fh"></div>
+  <div class="fn">プログラム</div>
+  <div class="fh"></div>
+  <div class="fn sub">出力ファイル</div>
+  <div class="fl">パイプ</div>
+  <div class="fn">プログラムA</div>
+  <div class="fh"><span>stdout → stdin</span></div>
+  <div class="fn">プログラムB</div>
+</div>
+</figure>
 
 パイプを使うために，Cのプログラムに特別な文を書く必要はありません．ストリームのつなぎ替えは，プログラムを実行する側（実行環境）が行います．例えば「文字を小文字にする処理」と「文字数を数える処理」をパイプでつなげば，2つを部品のように組み合わせて使えます．
 
@@ -586,12 +602,21 @@ next=new line
 
 固定の文字列を出力する`echo`，ファイルの中身を出力する`cat`，ファイルの一覧を出力する`ls`のような機能も，文字データを送り出す側として考えることができます．これらの名前は，つなぎ方の例を読むために紹介しているだけで，コマンドを実行する課題ではありません．なお，一覧の表示の形などは，画面に出すときとパイプに渡すときで変わることもあります．
 
-~~~text
-文字列を出力する処理
-  stdout → 小文字化フィルタ → バイト数を数える処理 → 結果ファイル
-                 ↓ stderr              ↓ stderr
-               診断を画面へ           診断を画面へ
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto minmax(3.6em, auto) auto minmax(3.6em, auto) auto minmax(3.6em, auto) auto">
+  <div class="fn sub wrap">文字列を出力する処理</div>
+  <div class="fh"><span>stdout</span></div>
+  <div class="fn wrap">小文字化フィルタ</div>
+  <div class="fh"><span>stdout</span></div>
+  <div class="fn wrap">バイト数を数える処理</div>
+  <div class="fh"><span>stdout</span></div>
+  <div class="fn sub">結果ファイル</div>
+  <div class="fv" style="grid-row:2;grid-column:3"><span>stderr</span></div>
+  <div class="fv" style="grid-row:2;grid-column:5"><span>stderr</span></div>
+  <div class="fn sub" style="grid-row:3;grid-column:3">診断を画面へ</div>
+  <div class="fn sub" style="grid-row:3;grid-column:5">診断を画面へ</div>
+</div>
+</figure>
 
 例えば，上流（送り出す側）が`ABC`と改行を出すなら，小文字にした後は`abc`と改行です．下流（受け取る側）で改行も数えるなら，結果は4になります．送り出す側を，ファイルの中身を出す処理やファイルの一覧を出す処理に変えても，フィルタの仕組みは変わりません．ただし，上流が改行を付けるかどうかも含めて，実際に流れてくるデータを考える必要があります．
 

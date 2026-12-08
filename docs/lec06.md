@@ -85,15 +85,15 @@ char word[] = "cat";
 
 `char word[] = "cat";`は，`char word[] = {'c', 'a', 't', '\0'};`と同じものが定義されます．要素数を省略すると終端文字を含めた長さ4の配列になります．`char word[6] = "cat";`とすると，配列の初期化のルールに従って残った要素は値0，すなわち`\0`になります．
 
-~~~text
-添字         0       1       2       3       4       5
-           ┌───────┬───────┬───────┬───────┬───────┬───────┐
-要素       │ 'c'   │ 'a'   │ 't'   │ '\0'  │ '\0'  │ '\0'  │
-ASCII値    │ 99    │ 97    │ 116   │ 0     │ 0     │ 0     │
-           └───────┴───────┴───────┴───────┴───────┴───────┘
-文字列       └─── 表示する3文字 ───┘  ↑ 最初の終端
-配列容量     └──────────────── 6バイト ──────────────────┘
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab r">添字</td><td class="lab">0</td><td class="lab">1</td><td class="lab">2</td><td class="lab">3</td><td class="lab">4</td><td class="lab">5</td></tr>
+<tr><td class="lab r">要素</td><td class="c">'c'</td><td class="c">'a'</td><td class="c">'t'</td><td class="c nul">'\0'</td><td class="c nul">'\0'</td><td class="c nul">'\0'</td></tr>
+<tr><td class="lab r">ASCII値</td><td class="lab">99</td><td class="lab">97</td><td class="lab">116</td><td class="lab">0</td><td class="lab">0</td><td class="lab">0</td></tr>
+<tr><td class="lab r">文字列</td><td class="brace" colspan="3"><span></span>表示する3文字</td><td class="lab over"><span>↑ 最初の終端</span></td><td></td><td></td></tr>
+<tr><td class="lab r">配列容量</td><td class="brace" colspan="6"><span></span>6バイト</td></tr>
+</table>
+</figure>
 
 各要素は1バイトで連続します．数値とアドレスを同時に見れば，第5回の配列と同じ仕組みだと確認できます．
 

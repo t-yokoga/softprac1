@@ -37,12 +37,17 @@ title: 第14回 講義：再帰
 
 階乗は，0以上の整数`n`に対して定義します．0!は1とし，`n`が正なら`n`と`(n`−1)!を掛けます．0!を0にすると，以後のすべての結果が0になってしまいます．0の場合だけを特別扱いするのではなく，積を組み立てる出発点として1が必要です．
 
-~~~text
-問題：n!を求める
-  n = 0      → これ以上分けずに1を返す
-  n > 0      → (n - 1)!を求め，nを掛けて返す
-小さくなる量：n
-~~~
+<figure class="memfig">
+<div class="flowfig" style="grid-template-columns:auto auto auto auto">
+  <div class="fn" style="grid-row:1 / span 2;grid-column:1"><code>n!</code>を求める</div>
+  <div class="fmerge fsplit" style="grid-row:1 / span 2;grid-column:2"></div>
+  <div class="fh" style="grid-row:1;grid-column:3;min-width:4em"><span>n = 0</span></div>
+  <div class="fn sub" style="grid-row:1;grid-column:4;justify-self:start">これ以上分けずに1を返す</div>
+  <div class="fh" style="grid-row:2;grid-column:3;min-width:4em"><span>n > 0</span></div>
+  <div class="fn" style="grid-row:2;grid-column:4;justify-self:start"><code>(n - 1)!</code>を求め，<code>n</code>を掛けて返す</div>
+</div>
+<figcaption>1回呼び出すごとに小さくなる量は<code>n</code>です．</figcaption>
+</figure>
 
 関数の中で自分と同じ関数を呼ぶことを直接再帰といいます．複数の関数が互いに呼び合う間接再帰もありますが，今回の実装は直接再帰を中心にします．どちらも「いつ止まり，何が小さくなるか」を説明できなければなりません．
 
@@ -65,16 +70,16 @@ title: 第14回 講義：再帰
 
 階乗の3!は次のように進みます．
 
-~~~text
-factorial(3) = 3 × factorial(2)   計算の続きを待つ
-factorial(2) = 2 × factorial(1)
-factorial(1) = 1 × factorial(0)
-factorial(0) = 1                 基底条件
-              ↓ 復帰
-factorial(1) = 1
-factorial(2) = 2
-factorial(3) = 6
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab l">↓ 呼び出し（計算の続きを待つ）</td><td class="gap"></td><td class="lab l">↑ 復帰（値が決まる）</td></tr>
+<tr><td class="c" style="text-align:left">factorial(3) = 3 × factorial(2)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(3) = 6</td></tr>
+<tr><td class="c" style="text-align:left">factorial(2) = 2 × factorial(1)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(2) = 2</td></tr>
+<tr><td class="c" style="text-align:left">factorial(1) = 1 × factorial(0)</td><td class="gap"></td><td class="c" style="text-align:left">factorial(1) = 1</td></tr>
+<tr><td class="c hl" colspan="3">factorial(0) = 1　（基底条件）</td></tr>
+</table>
+<figcaption>左の列を上から下へ呼び出し，基底条件に達した後，右の列を下から上へ戻ります．</figcaption>
+</figure>
 
 各呼び出しの仮引数`n`は別々です．深い呼び出しで`n`が0になっても，待っている呼び出しの`n`まで0になるわけではありません．
 
@@ -158,13 +163,17 @@ gcd=6
 
 呼び出しごとに必要な情報のまとまりをスタックフレームと呼びます．`factorial(3)`から`factorial(0)`まで進んだ時点を概念的に表すと，次のようになります．
 
-~~~text
-現在実行中   factorial(0)  n=0，1を返す
-待機中       factorial(1)  n=1，戻った値に1を掛ける
-待機中       factorial(2)  n=2，戻った値に2を掛ける
-待機中       factorial(3)  n=3，戻った値に3を掛ける
-呼び出し元   main          最終結果を表示する
-~~~
+<figure class="memfig">
+<table class="memstrip">
+<tr><td class="lab">状態</td><td class="lab">スタックフレーム</td><td class="lab l">内容</td></tr>
+<tr><td class="lab r">現在実行中</td><td class="c hl" style="min-width:9em">factorial(0)</td><td class="lab l"><code>n=0</code>，1を返す</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(1)</td><td class="lab l"><code>n=1</code>，戻った値に1を掛ける</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(2)</td><td class="lab l"><code>n=2</code>，戻った値に2を掛ける</td></tr>
+<tr><td class="lab r">待機中</td><td class="c">factorial(3)</td><td class="lab l"><code>n=3</code>，戻った値に3を掛ける</td></tr>
+<tr><td class="lab r">呼び出し元</td><td class="c">main</td><td class="lab l">最終結果を表示する</td></tr>
+</table>
+<figcaption>上にあるほど後に呼ばれたフレームです．</figcaption>
+</figure>
 
 一番後に呼ばれた関数から先に戻ります．これを後入れ先出し（LIFO）といいます．図の上下は説明用であり，実際のアドレスの増減方向を表すものではありません．戻る場所や保存する値の実装は，処理系・最適化・呼び出し規約によって変わります．
 
@@ -259,17 +268,10 @@ unsigned long long factorial_loop(unsigned int n)
 
 フィボナッチ数を`F(0)=0`，`F(1)=1`，`F(n)=F(n`−`1)+F(n`−2)と定義します．数列の先頭は0，1，1，2，3，5，8です．定義をそのまま関数にすると，1回の呼び出しから2つへ分かれます．
 
-~~~text
-fib(4)
-├─ fib(3)
-│  ├─ fib(2)
-│  │  ├─ fib(1)
-│  │  └─ fib(0)
-│  └─ fib(1)
-└─ fib(2)
-   ├─ fib(1)
-   └─ fib(0)
-~~~
+<figure class="memfig">
+<ul class="treefig"><li><span class="tn">fib(4)</span><ul><li><span class="tn">fib(3)</span><ul><li><span class="tn dup">fib(2)</span><ul><li><span class="tn">fib(1)</span></li><li><span class="tn">fib(0)</span></li></ul></li><li><span class="tn">fib(1)</span></li></ul></li><li><span class="tn dup">fib(2)</span><ul><li><span class="tn">fib(1)</span></li><li><span class="tn">fib(0)</span></li></ul></li></ul></li></ul>
+<figcaption><span class="legend"></span>同じ<code>fib(2)</code>を2回計算しています．</figcaption>
+</figure>
 
 `fib(2)`を2回計算しています．全体では9回呼び出しますが，左右の枝は順に処理するので，同時に9個を待機させるわけではありません．最も深い経路4→3→2→1は4個です．深さと総回数を別々に数えます．
 
@@ -303,15 +305,10 @@ return left + right;
 
 ### 8.1　構造体のポインタでつなぐ
 
-~~~text
-          1
-       /     \
-      2       7
-     / \     / \
-    3   6   8  10
-   / \     /
-  4   5   9
-~~~
+<figure class="memfig">
+<div class="svgfig"><svg viewBox="0 0 560 244" width="460" role="img" aria-label="1を根とする二分木"><line x1="300" y1="28" x2="160" y2="90" stroke="#9fbfa8" stroke-width="2"/><line x1="300" y1="28" x2="440" y2="90" stroke="#9fbfa8" stroke-width="2"/><line x1="160" y1="90" x2="90" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="160" y1="90" x2="230" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="440" y1="90" x2="370" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="440" y1="90" x2="510" y2="152" stroke="#9fbfa8" stroke-width="2"/><line x1="90" y1="152" x2="50" y2="214" stroke="#9fbfa8" stroke-width="2"/><line x1="90" y1="152" x2="130" y2="214" stroke="#9fbfa8" stroke-width="2"/><line x1="370" y1="152" x2="330" y2="214" stroke="#9fbfa8" stroke-width="2"/><circle cx="300" cy="28" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="300" y="33" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">1</text><circle cx="160" cy="90" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="160" y="95" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">2</text><circle cx="440" cy="90" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="440" y="95" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">7</text><circle cx="90" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="90" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">3</text><circle cx="230" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="230" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">6</text><circle cx="370" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="370" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">8</text><circle cx="510" cy="152" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="510" y="157" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">10</text><circle cx="50" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="50" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">4</text><circle cx="130" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="130" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">5</text><circle cx="330" cy="214" r="18" fill="#f0f7f1" stroke="#388e3c" stroke-width="2"/><text x="330" y="219" text-anchor="middle" font-size="15" font-family="SFMono-Regular, Consolas, Menlo, monospace" fill="#194e2c">9</text></svg></div>
+<figcaption>各ノードは左右に最大2つの子を持ちます．<code>8</code>は左の子<code>9</code>だけを持ちます．</figcaption>
+</figure>
 
 この木では，1の左部分木も，2を根とする同じ形の問題として処理できます．子がない場所を`NULL`で表せば，`NULL`に来たら何もしないことが基底条件になります．
 
