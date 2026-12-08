@@ -2502,7 +2502,7 @@
 </details>
 <p><code>n=1</code>では先頭の要素だけが検索に使われるので，<code>a[1]</code>の12は候補になりません．<code>n</code>が0以下なら要素を読まずに失敗します．<code>find_max</code>は最初に<code>*out = NULL;</code>を実行するので，失敗したときに<code>answer</code>へ前のアドレスが残りません．失敗した関数が出力先をどう扱うかは関数ごとの仕様で，この関数では<code>NULL</code>にすると決めています．</p>
 <p>最大値が2つあるときは，<code>a[i] &gt; *best</code>という比較なので最初の要素（添字0）が選ばれます．<code>&gt;=</code>にすると最後の要素が選ばれます．</p>
-<p><code>find_max</code>は，<code>n</code>が実際の要素数以下かどうかを判定できません．負の<code>n</code>を失敗として扱えることと，大きすぎる<code>n</code>が安全であることは別です．<code>n</code>に4以上を渡す呼び出しは書きません．また，<code>out</code>には有効なポインタ変数のアドレスを渡します．出力結果として<code>NULL</code>を受け取ることと，<code>out</code>自体へ<code>NULL</code>を渡すことは違います．</p>
+<p><code>find_max</code>は，負の<code>n</code>なら失敗として検出できますが，<code>n</code>が実際の要素数より大きいかどうかは判定できません．そのため，<code>n</code>に4以上を渡す呼び出しは書きません．また，<code>out</code>には有効なポインタ変数のアドレスを渡します．出力結果として<code>NULL</code>を受け取ることと，<code>out</code>自体へ<code>NULL</code>を渡すことは違います．</p>
 <h3 id="1-3">課題1-3　値を返す版と場所を返す版<a class="headerlink" href="#1-3" title="Permanent link">&para;</a></h3>
 <p>最大値を値で返す関数と場所で返す関数を使うプログラムを作成し，返された場所を通して配列を書き換えたときに，保存した値と配列がどう変わるかを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -2567,35 +2567,35 @@
 <ul>
 <li>講義の<code>void swap_names(const char *names[], int i, int j)</code>と<code>void print_each(const char *prefectures[], int n)</code>を<code>main</code>の前に定義する．<code>i</code>と<code>j</code>は有効な添字とする．</li>
 <li>関数<code>void try_swap(int i, int j, int times)</code>を作る．<code>try_swap</code>は次の処理を行う．<ul>
-<li><code>const char *names[] = {"Tokyo", "Osaka", "Nagoya"};</code>を宣言する．</li>
+<li><code>const char *names[] = {"Okayama", "Hiroshima", "Tottori"};</code>を宣言する．</li>
 <li><code>swap_names(names, i, j);</code>を<code>times</code>回くり返す．</li>
 <li><code>printf("swap(%d, %d) x%d:", i, j, times);</code>の後，3つの文字列をそれぞれ<code>printf(" %s", names[k]);</code>で表示し，最後に改行する．</li>
 </ul>
 </li>
 <li><code>main</code>では，<code>try_swap(0, 2, 1);</code>，<code>try_swap(1, 1, 1);</code>，<code>try_swap(0, 2, 2);</code>の順に呼ぶ．</li>
-<li>続けて<code>main</code>で<code>const char *names[] = {"Tokyo", "Osaka", "Nagoya"};</code>を宣言し，<code>print_each(names, 3);</code>を呼んでから，<code>printf("%s length=%zu\n", names[2], strlen(names[2]));</code>を実行する．</li>
+<li>続けて<code>main</code>で<code>const char *names[] = {"Okayama", "Hiroshima", "Tottori"};</code>を宣言し，<code>print_each(names, 3);</code>を呼んでから，<code>printf("%s length=%zu\n", names[2], strlen(names[2]));</code>を実行する．</li>
 </ul>
 <p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>swap(0, 2) x1: Nagoya Osaka Tokyo
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>swap(1, 1) x1: Tokyo Osaka Nagoya
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>swap(0, 2) x2: Tokyo Osaka Nagoya
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Tokyo-ken
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Osaka-ken
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Nagoya-ken
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Nagoya length=6
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>swap(0, 2) x1: Tottori Hiroshima Okayama
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>swap(1, 1) x1: Okayama Hiroshima Tottori
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>swap(0, 2) x2: Okayama Hiroshima Tottori
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Okayama-ken
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Hiroshima-ken
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Tottori-ken
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Tottori length=7
 </code></pre></div>
 <p><code>try_swap</code>は呼ばれるたびに<code>names</code>を初期値から作るので，3つの場合はそれぞれ初期状態から試したことになります．同じ添字の交換では何も変わらず，同じ交換を2回行うと元の順に戻ります．</p>
-<p>各文字列の長さが違っても交換できるのは，文字を移動せず，大きさが一定のポインタ値を交換しているからです．<code>print_each</code>は表示のときに<code>-ken</code>を付けるだけで，文字列の末尾へ書き足していません．そのため<code>strlen(names[2])</code>は6のままです．</p>
+<p>各文字列の長さが違っても交換できるのは，文字を移動せず，大きさが一定のポインタ値を交換しているからです．<code>print_each</code>は表示のときに<code>-ken</code>を付けるだけで，文字列の末尾へ書き足していません．そのため<code>strlen(names[2])</code>は7のままです．</p>
 <h3 id="2-2">課題2-2　指す先の文字を書き換える<a class="headerlink" href="#2-2" title="Permanent link">&para;</a></h3>
 <p>ポインタ配列を通して，変更可能な文字配列の先頭の文字を大文字に書き換えるプログラムを作成し，元の配列の内容が変わることを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
 <li>関数<code>void capitalize(char *words[], int n)</code>を作る．<code>words[0]</code>〜<code>words[n - 1]</code>が指す文字列の先頭の文字を，<code>toupper</code>で大文字に書き換える．<code>toupper</code>の戻り値は<code>int</code>なので，<code>char</code>へキャストして代入する．</li>
-<li><code>main</code>では，課題2-1の表示に続けて，<code>char city0[] = "tokyo";</code>，<code>char city1[] = "osaka";</code>，<code>char *editable[] = {city0, city1};</code>を宣言し，<code>capitalize(editable, 2);</code>を呼ぶ．</li>
+<li><code>main</code>では，課題2-1の表示に続けて，<code>char city0[] = "okayama";</code>，<code>char city1[] = "hiroshima";</code>，<code>char *editable[] = {city0, city1};</code>を宣言し，<code>capitalize(editable, 2);</code>を呼ぶ．</li>
 <li>続けて，<code>printf("%s %s\n", city0, city1);</code>と<code>printf("same=%d\n", editable[0] == city0);</code>を実行する．</li>
 </ul>
 <p>課題2-1の7行に続けて，次の2行が表示されます．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Tokyo Osaka
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Okayama Hiroshima
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>same=1
 </code></pre></div>
 <details class="tip">
@@ -2603,16 +2603,16 @@
 <p><code>toupper</code>を使うには<code>ctype.h</code>をインクルードします．引数は<code>(unsigned char)words[i][0]</code>のように変換して渡します．</p>
 </details>
 <p><code>capitalize</code>は<code>editable</code>のポインタ値を変えていません．各ポインタが指している<code>city0</code>や<code>city1</code>の文字を変えています．そのため，<code>city0</code>と<code>city1</code>を直接表示しても先頭が大文字になっています．</p>
-<p><code>names</code>の要素は文字列リテラルを指す<code>const char *</code>なので，<code>names[0][0]</code>のように文字を書き換えることはできません．<code>const</code>を外したりキャストしたりして書き換えることもしません．文字を変えたいときは，この課題のように変更可能な配列を用意します．なお，<code>char *</code>の配列<code>editable</code>を，そのまま<code>const char **</code>の引数（<code>swap_names</code>など）へ渡すことはできません．関数と配列の要素型をそろえます．</p>
+<p><code>names</code>の要素は文字列リテラルを指す<code>const char *</code>なので，<code>names[0][0]</code>のように文字を書き換えることはできません．<code>const</code>を外したりキャストしたりして書き換えることもしません．文字を変えたいときは，この課題のように変更可能な配列を用意します．なお，<code>char *</code>の配列<code>editable</code>を<code>const char **</code>の引数（<code>swap_names</code>など）へ渡すと，型が合わないという警告が出ます．キャストで警告を消さず，関数と配列の要素型をそろえます．</p>
 <p>課題2全体の表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>swap(0, 2) x1: Nagoya Osaka Tokyo
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>swap(1, 1) x1: Tokyo Osaka Nagoya
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>swap(0, 2) x2: Tokyo Osaka Nagoya
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Tokyo-ken
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Osaka-ken
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Nagoya-ken
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Nagoya length=6
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Tokyo Osaka
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>swap(0, 2) x1: Tottori Hiroshima Okayama
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>swap(1, 1) x1: Okayama Hiroshima Tottori
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>swap(0, 2) x2: Okayama Hiroshima Tottori
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Okayama-ken
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Hiroshima-ken
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Tottori-ken
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Tottori length=7
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Okayama Hiroshima
 <a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>same=1
 </code></pre></div>
 <h2 id="3">課題3　行ごとの平均<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -2667,7 +2667,7 @@
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>rows=2: ok=1 overall=1.83
 </code></pre></div>
 <p>仮引数の<code>int a[][COLS]</code>は<code>int (*a)[COLS]</code>と同じ型なので，結果は変わりません．括弧を落として<code>int *a[COLS]</code>と書くと，仮引数は<code>int **</code>になり，別の型です．列数は，次の行までの大きさを決めるために必要です．行数は型に残らないので<code>rows</code>として別に渡します．</p>
-<p><code>rows=0</code>では要素の個数が0なので，割り算をせずに失敗を返します．<code>ok=0</code>の行の<code>overall=0.00</code>は，<code>show_overall</code>が初期化した値がそのまま表示されたもので，平均ではありません．行平均を表示する関数が<code>rows=0</code>で何も表示しないことと，平均値を返す関数が空の入力を失敗として扱うことは，別の仕様です．</p>
+<p><code>rows=0</code>では要素の個数が0なので，割り算をせずに失敗を返します．<code>ok=0</code>の行の<code>overall=0.00</code>は，<code>show_overall</code>が初期化した値がそのまま表示されたもので，平均ではありません．行平均を表示する<code>print_means</code>は<code>rows=0</code>のとき何も表示しないだけですが，平均値を返す<code>overall_mean</code>は，平均を求められない<code>rows=0</code>を失敗として戻り値で知らせます．</p>
 <p><code>a</code>の全体の平均3.5は，行平均2.0と5.0の平均と一致します．これはどの行も要素数が同じだからです．行の長さが異なる場合は，発展1で確かめます．</p>
 <p>課題3全体の表示は次のようになります．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>rows=2: 2.0 5.0
@@ -2709,8 +2709,8 @@
 <summary>ヒント</summary>
 <p>行は配列なので，<code>names[i] = names[j];</code>とは書けません．列<code>c</code>を0〜<code>WIDTH</code>−1まで進め，各文字を一時変数で交換します．終端や初期化で0になった残りの要素も含めて交換します．</p>
 </details>
-<p><code>WIDTH</code>は，最長の<code>ishikawa</code>の8文字と終端の1個を合わせた9です．短い行も9個分が確保され，初期化で余った要素は0になります．<code>.</code>の位置が，その0の要素です．</p>
-<p>交換の後も，各行の開始位置は変わっていません．その位置に保存されている内容が変わっています．課題2では文字列本体を動かさず，配列中のポインタを変えました．ポインタの交換は文字列の長さに関係なく一定回数の代入で済みますが，行の交換は<code>WIDTH</code>回の反復が必要です．一方，二次元配列は本体を連続した固定幅の領域として確保できます．</p>
+<p><code>WIDTH</code>は，最長の<code>ishikawa</code>の8文字と終端の<code>'\0'</code>1個を合わせた9です．短い行も9個分が確保され，文字列の後ろの要素はすべて<code>'\0'</code>（値0）になります．表示の<code>.</code>は，終端の<code>'\0'</code>と，初期化で余った<code>'\0'</code>の両方を表します．例えば<code>toyama...</code>の3つの<code>.</code>は，終端1個と余り2個です．</p>
+<p>交換の後も，各行の開始位置は変わっていません．変わったのは，その位置に保存されている文字です．課題2のポインタ配列では，文字列本体を動かさずにポインタを交換しました．ポインタの交換は文字列の長さに関係なく3回の代入で済みますが，二次元配列の行の交換では<code>WIDTH</code>個の文字をすべて交換する必要があります．その代わり，二次元配列は文字列本体を配列自身の中に持つので，ポインタ配列のように指す先の文字列を別に用意する必要がありません．</p>
 <p>短い<code>fukui</code>の5文字だけを<code>ishikawa</code>の先頭へ上書きすると，終端を書かない限り<code>fukuiawa</code>のように余分な文字が残ります．固定幅全体を交換すれば，長さが違う場合や空文字列の場合も正しく入れ替わります．</p>
 <h2 id="1_1">発展1　長さが異なる行を扱う<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h2>
 <p>長さが異なる2つの行をポインタ配列と長さの配列で管理し，行と長さを組にして交換するプログラムを作成し，交換の前後の各行の合計と平均，全要素の平均，交換後に書き換わる元の配列を確認してください．</p>
@@ -2797,7 +2797,7 @@
 <li><code>**pp = 10;</code>と<code>*pp = &amp;x;</code>では何が変わるか．</li>
 <li><code>find_max</code>で最大値が2個あると，どちらを選ぶか．</li>
 <li>ポインタ配列を交換すると，文字列本体は移動するか．</li>
-<li><code>char *names[]</code>と<code>char names[][9]</code>は何を保存するか．</li>
+<li><code>const char *names[]</code>と<code>char names[][9]</code>は何を保存するか．</li>
 <li>二次元配列の関数引数で列数が必要なのはなぜか．</li>
 <li>ポインタ配列の行を交換する際，長さも交換する理由は何か．</li>
 <li><code>int **</code>へキャストすれば二次元配列を渡せるか．</li>
