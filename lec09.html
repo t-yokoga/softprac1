@@ -3015,31 +3015,31 @@
 <table>
 <thead>
 <tr>
-<th>二重ポインタが指すもの</th>
-<th>その先にあるもの</th>
-<th>例</th>
+<th>宣言の例</th>
+<th>1段目：二重ポインタが指す先</th>
+<th>2段目：その先</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>int *</code>型の変数1個</td>
-<td><code>int</code>型の変数1個</td>
-<td>第1節の<code>pp</code> → <code>p</code> → <code>value</code></td>
+<td><code>int **pp = &amp;p;</code></td>
+<td>ポインタ変数<code>p</code>（1個）</td>
+<td><code>int</code>型の変数<code>value</code>（1個）</td>
 </tr>
 <tr>
-<td><code>const char *</code>型の変数1個</td>
-<td>文字列</td>
-<td><code>const char *animal = "dog";</code>に対する<code>&amp;animal</code></td>
+<td><code>const char *animal = "dog";</code><br><code>const char **q = &amp;animal;</code></td>
+<td>ポインタ変数<code>animal</code>（1個）</td>
+<td>文字列<code>"dog"</code>（終端まで4文字）</td>
 </tr>
 <tr>
-<td>ポインタ配列</td>
-<td>1個ずつの<code>char</code></td>
-<td><code>char c1 = 'a', c2 = 'b';</code>と<code>char *letters[] = {&amp;c1, &amp;c2};</code></td>
+<td><code>char c1 = 'a', c2 = 'b';</code><br><code>char *letters[] = {&amp;c1, &amp;c2};</code><br><code>char **q = letters;</code></td>
+<td>ポインタ配列<code>letters</code>の要素（2個）</td>
+<td>各要素が指す<code>char</code>（1個ずつ）</td>
 </tr>
 <tr>
-<td>ポインタ配列</td>
-<td>配列や文字列</td>
-<td><code>rows</code>，<code>names</code></td>
+<td><code>int **p = rows;</code></td>
+<td>ポインタ配列<code>rows</code>の要素（2個）</td>
+<td>各要素が指す<code>int</code>配列（3個と2個）</td>
 </tr>
 </tbody>
 </table>
