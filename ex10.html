@@ -2423,10 +2423,13 @@
 
 
 <h1 id="10">第10回　演習：ファイル<a class="headerlink" href="#10" title="Permanent link">&para;</a></h1>
-<p>解答・解説は授業で別途提示します．このページには問題とヒントを掲載しています．</p>
+<p>解答・解説は授業で別途提示します．
+このページには問題とヒントを掲載しています．</p>
 <p><a href="lec10.html">講義</a>を読んでから取り組んでください．</p>
 <h2 id="_1">準備と進め方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>作業場所は<code>PL1\week10</code>です．<a href="lec01.html#hello">第1回</a>と同じ設定（Cとしてコンパイル，C17，警告レベル4）を使います．演習では，課題ごとに別の空のプロジェクトを作り，次のファイルを1つだけ追加します．</p>
+<p>作業場所は<code>PL1\week10</code>です．
+<a href="lec01.html#hello">第1回</a>と同じ設定（Cとしてコンパイル，C17，警告レベル4）を使います．
+演習では，課題ごとに別の空のプロジェクトを作り，次のファイルを1つだけ追加します．</p>
 <table>
 <thead>
 <tr>
@@ -2468,10 +2471,13 @@
 </tr>
 </tbody>
 </table>
-<p>各プロジェクトは<code>PL1\week10</code>の下へ保存します．1つのプロジェクトに<code>main</code>を持つファイルを複数追加しないでください．</p>
+<p>各プロジェクトは<code>PL1\week10</code>の下へ保存します．
+1つのプロジェクトに<code>main</code>を持つファイルを複数追加しないでください．</p>
 <p>同じソリューションへ複数のプロジェクトを追加した場合は，実行したいプロジェクトを右クリックして「スタートアッププロジェクトに設定」を選びます．</p>
 <p>保存後にCtrl+Shift+Bでビルドし，成功を確認してCtrl+F5で実行します．</p>
-<p>提出するのは，上の表の6つのソースファイルです．成績はソースファイルで評価します．提出先や締切は，授業時に案内します．</p>
+<p>提出するのは，上の表の6つのソースファイルです．
+成績はソースファイルで評価します．
+提出先や締切は，授業時に案内します．</p>
 <h3 id="_2">今回の課題<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2510,7 +2516,9 @@
 </tbody>
 </table>
 <h3 id="_3">作業フォルダを分ける<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<p>すべてのプロジェクトで，デバッグの「作業ディレクトリ」を<code>$(ProjectDir)</code>にします（<a href="lec10.html#arguments">講義の設定</a>）．どのプログラムも，読むファイルを実行のたびに自分で作るので，前もって入力ファイルを用意する必要はありません．ソースに書いた名前のファイルは，プロジェクトのフォルダ（<code>.vcxproj</code>のあるフォルダ）にできます．</p>
+<p>すべてのプロジェクトで，デバッグの「作業ディレクトリ」を<code>$(ProjectDir)</code>にします（<a href="lec10.html#arguments">講義の設定</a>）．
+どのプログラムも，読むファイルを実行のたびに自分で作るので，前もって入力ファイルを用意する必要はありません．
+ソースに書いた名前のファイルは，プロジェクトのフォルダ（<code>.vcxproj</code>のあるフォルダ）にできます．</p>
 <table>
 <thead>
 <tr>
@@ -2545,7 +2553,10 @@
 </tr>
 </tbody>
 </table>
-<p>ファイルの上書きはプログラムを実行した時点で起きます．ビルドしただけでは起きません．ファイルへ書くプログラムは，そのプロジェクトのフォルダだけで実行し，別の資料や元のデータを出力先に指定しないでください．同じ相対パスでも，作業ディレクトリが違えば別のファイルを指します．</p>
+<p>ファイルの上書きはプログラムを実行した時点で起きます．
+ビルドしただけでは起きません．
+ファイルへ書くプログラムは，そのプロジェクトのフォルダだけで実行し，別の資料や元のデータを出力先に指定しないでください．
+同じ相対パスでも，作業ディレクトリが違えば別のファイルを指します．</p>
 <h3 id="_4">ソースの書き方<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>課題に示した場合は，すべて<code>main</code>から呼び出して表示します．値やファイルを書き換えて実行し直すのではなく，1回の実行ですべての結果が表示されるようにします．</li>
@@ -2555,9 +2566,12 @@
 <li><code>fopen</code>を使うソースは，講義と同じく先頭のインクルードより前に<code>#define _CRT_SECURE_NO_WARNINGS</code>を置きます．</li>
 <li><code>fopen</code>の戻り値が<code>NULL</code>かどうか，読み書き関数の戻り値，<code>fclose</code>の戻り値を調べます．開くのに失敗したときは，読み書きも<code>fclose</code>もしません．</li>
 </ul>
-<p>今回のプログラムはどれも入力を待ちません．実行するとすぐに結果を表示して終了します．起動時の引数（コマンド引数）を設定するのは課題2だけです．</p>
+<p>今回のプログラムはどれも入力を待ちません．
+実行するとすぐに結果を表示して終了します．
+起動時の引数を設定するのは課題2だけです．</p>
 <h2 id="1">課題1　ファイルを読む<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
-<p><code>ReadText</code>プロジェクトに<code>read_text.c</code>を作ります．この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
+<p><code>ReadText</code>プロジェクトに<code>read_text.c</code>を作ります．
+この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
 <li>課題1-1：ファイルを作り，1文字ずつ読んで表示する．</li>
 <li>課題1-2：1行ずつ読んで，各行の長さを表示する．</li>
@@ -2622,11 +2636,18 @@
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p><code>print_file</code>は，講義の<code>read_text.c</code>の<code>main</code>から，引数の検査と診断の表示を除いた形です．<code>return 1;</code>で終わっていた失敗の処理は，<code>return 0;</code>に変わります．</p>
+<p><code>print_file</code>は，講義の<code>read_text.c</code>の<code>main</code>から，引数の検査と診断の表示を除いた形です．
+<code>main</code>では失敗が<code>return 1;</code>，成功が<code>return 0;</code>でしたが，<code>print_file</code>では失敗が<code>return 0;</code>，成功が<code>return 1;</code>に変わります．</p>
 </details>
-<p>角かっこの間が，ファイルから読んだ内容です．空ファイルでは最初の<code>fgetc</code>が<code>EOF</code>を返し，<code>ferror</code>も0なので，読むデータがなかっただけで失敗ではありません．最後に改行がないファイルでも，<code>File</code>の4文字は読まれ，<code>]</code>がその直後に続きます．</p>
-<p>モード<code>r</code>は存在しないファイルを作らないので，<code>missing.txt</code>は開けずに0になります．空の名前は講義と同じく，開く前に拒否します．Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFになり，読むときにLFへ戻るので，表示は書いた文字列と同じです．</p>
-<p>Cの文字列の中では，空白を含む<code>"my input.txt"</code>もそのまま1つのファイル名です．これに対して，Visual Studioの「コマンド引数」欄で同じ名前を渡すには，<code>"my input.txt"</code>と引用符で囲みます．引用符なしの<code>my input.txt</code>は2つの引数になります．</p>
+<p>角かっこの間が，ファイルから読んだ内容です．
+空ファイルでは最初の<code>fgetc</code>が<code>EOF</code>を返し，<code>ferror</code>も0なので，読むデータがなかっただけで失敗ではありません．
+最後に改行がないファイルでも，<code>File</code>の4文字は読まれ，<code>]</code>がその直後に続きます．</p>
+<p>モード<code>r</code>は存在しないファイルを作らないので，<code>missing.txt</code>は開けずに0になります．
+空の名前は講義と同じく，開く前に拒否します．
+Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFになり，読むときにLFへ戻るので，表示は書いた文字列と同じです．</p>
+<p>Cの文字列の中では，空白を含む<code>"my input.txt"</code>もそのまま1つのファイル名です．
+これに対して，Visual Studioの「コマンド引数」欄で同じ名前を渡すには，<code>"my input.txt"</code>と引用符で囲みます．
+引用符なしの<code>my input.txt</code>は2つの引数になります．</p>
 <h3 id="1-2">課題1-2　各行の長さを表示する<a class="headerlink" href="#1-2" title="Permanent link">&para;</a></h3>
 <p>ファイルの各行の長さを表示する関数を加えたプログラムを作成し，改行のない最後の行，空行，31文字の行，32文字の行で，表示される長さを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -2717,16 +2738,24 @@
 <summary>ヒント</summary>
 <p><code>a31.txt</code>と<code>a32.txt</code>の内容は，<code>A</code>の個数を数え間違えないように，10個ずつ区切って確かめてから書きます．</p>
 </details>
-<p>空ファイルは長さ0の行があるのではなく，行がないので長さを1つも表示しません．<code>abc.txt</code>の2行目の空行は長さ0です．最後の<code>ABC</code>には改行がないので，改行を除かずに長さ3になります．<code>strlen(line)</code>から常に1を引くと，この行の長さが2になってしまいます．改行を実際に読み取ったかどうかを調べてから除きます．</p>
-<p><code>a31.txt</code>は31文字で改行がないので，追加で読んだ1文字が<code>EOF</code>になり，31文字の行として扱えます．<code>a32.txt</code>では，<code>fgets</code>が31文字を読んだ後の1文字が<code>A</code>なので，長すぎる行として失敗します．32文字の行を，31文字と1文字の2行として数えることはありません．</p>
+<p>空ファイルは長さ0の行があるのではなく，行がないので長さを1つも表示しません．
+<code>abc.txt</code>の2行目の空行は長さ0です．
+最後の<code>ABC</code>には改行がないので，改行を除かずに長さ3になります．
+<code>strlen(line)</code>から常に1を引くと，この行の長さが2になってしまいます．
+改行を実際に読み取ったかどうかを調べてから除きます．</p>
+<p><code>a31.txt</code>は31文字で改行がないので，追加で読んだ1文字が<code>EOF</code>になり，31文字の行として扱えます．
+<code>a32.txt</code>では，<code>fgets</code>が31文字を読んだ後の1文字が<code>A</code>なので，長すぎる行として失敗します．
+32文字の行を，31文字と1文字の2行として数えることはありません．</p>
 <h2 id="2">課題2　数値と引数の検査<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p><code>Arguments</code>プロジェクトに<code>arguments.c</code>を作ります．この課題では，次の3つの小問を順に行い，同じファイルへ書き足します．</p>
+<p><code>Arguments</code>プロジェクトに<code>arguments.c</code>を作ります．
+この課題では，次の3つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
 <li>課題2-1：文字列が0〜100の整数かどうかを調べる．</li>
 <li>課題2-2：文字列の配列に入った整数を合計する．</li>
 <li>課題2-3：起動時の引数を表示して，特定の文字列を探す．</li>
 </ol>
-<p>課題2-1と2-2は，文字列の配列を<code>main</code>の中で用意して確かめます．課題2-3で，同じ形の配列として<code>argv</code>を使います．</p>
+<p>課題2-1と2-2は，文字列の配列を<code>main</code>の中で用意して確かめます．
+課題2-3で，同じ形の配列として<code>argv</code>を使います．</p>
 <h3 id="2-1">課題2-1　数値文字列を検査する<a class="headerlink" href="#2-1" title="Permanent link">&para;</a></h3>
 <p>文字列が0〜100の整数を表すかどうかを<code>strtol</code>で調べるプログラムを作成し，12通りの文字列で，受け付けるものと拒否するものを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -2802,8 +2831,13 @@
 <summary>ヒント</summary>
 <p>12個の文字列は<code>const char *</code>の配列にまとめ，<code>for</code>文で<code>check</code>へ渡すと簡潔に書けます．</p>
 </details>
-<p>0と100は範囲に含まれます．<code>strtol</code>は先頭の空白と符号を読み飛ばすので，<code>+42</code>と<code>42</code>は42になります．末尾の空白や<code>12x</code>の<code>x</code>は<code>*end != '\0'</code>で拒否するので，途中までの12だけで成功にはなりません．<code>abc</code>と空文字列では数字を1つも読めず，<code>end</code>が先頭のままです．</p>
-<p>9が30個の文字列は<code>long</code>の範囲を超え，<code>errno</code>が<code>ERANGE</code>になります．Windowsと他の環境で<code>long</code>の大きさは同じとは限らないので，「10桁なら必ず範囲外」のようには判断しません．正常な0と変換できなかったときの0は戻り値だけでは区別できないので，<code>end</code>と<code>errno</code>を組み合わせて調べます．</p>
+<p>0と100は範囲に含まれます．
+<code>strtol</code>は先頭の空白と符号を読み飛ばすので，<code>+42</code>と<code>42</code>は42になります．
+末尾の空白や<code>12x</code>の<code>x</code>は<code>*end != '\0'</code>で拒否するので，途中までの12だけで成功にはなりません．
+<code>abc</code>と空文字列では数字を1つも読めず，<code>end</code>が先頭のままです．</p>
+<p>9が30個の文字列は<code>long</code>の範囲を超え，<code>errno</code>が<code>ERANGE</code>になります．
+Windowsと他の環境で<code>long</code>の大きさは同じとは限らないので，「10桁なら必ず範囲外」のようには判断しません．
+正常な0と変換できなかったときの0は戻り値だけでは区別できないので，<code>end</code>と<code>errno</code>を組み合わせて調べます．</p>
 <h3 id="2-2">課題2-2　複数の数値を合計する<a class="headerlink" href="#2-2" title="Permanent link">&para;</a></h3>
 <p>文字列の配列に入った1〜10個の整数を，それぞれ検査しながら合計するプログラムを作成し，6通りの配列で，合計と拒否される場合を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -2860,10 +2894,12 @@
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>[100 100 100 100 100 100 100 100 100 100] -&gt; 1000
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>[100 100 100 100 100 100 100 100 100 100 100] -&gt; invalid
 </code></pre></div>
-<p>各値が0〜100で個数が10個までなので，合計は最大1000で，<code>long</code>の範囲に収まります．途中に<code>x</code>があると，その前の12を加えていても合計は表示しません．</p>
-<p><code>items</code>の型<code>char *items[]</code>は，<code>main</code>の<code>argv</code>と同じ形です．課題2-3では，この形の関数へ<code>argv</code>を渡します．</p>
+<p>各値が0〜100で個数が10個までなので，合計は最大1000で，<code>long</code>の範囲に収まります．
+途中に<code>x</code>があると，その前の12を加えていても合計は表示しません．</p>
+<p><code>items</code>の型<code>char *items[]</code>は，<code>main</code>の<code>argv</code>と同じ形です．
+課題2-3では，この形の関数へ<code>argv</code>を渡します．</p>
 <h3 id="2-3">課題2-3　起動時の引数を調べる<a class="headerlink" href="#2-3" title="Permanent link">&para;</a></h3>
-<p>受け取った文字列を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，4通りの文字列の配列と，コマンド引数<code>nagano "red blue" ishikawa</code>で結果を確認してください．</p>
+<p>受け取った文字列を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，<code>main</code>で用意した配列による4通りの呼び出しと，起動時の引数<code>nagano "red blue" ishikawa</code>で結果を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
 <li>関数<code>int has_hokuriku(int n, char *items[])</code>を作る．<code>items[0]</code>〜<code>items[n - 1]</code>のどれかが<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかと<code>strcmp</code>で一致すれば1，そうでなければ0を返す．</li>
@@ -2905,10 +2941,12 @@
 </tr>
 </tbody>
 </table>
-<p><a href="lec10.html#arguments">講義の設定</a>で，<code>Arguments</code>プロジェクトの「コマンド引数」に次のとおり入力してから実行します．実行ファイル名は書きません．</p>
+<p><a href="lec10.html#arguments">講義の設定</a>で，<code>Arguments</code>プロジェクトの「コマンド引数」に次のとおり入力してから実行します．
+実行ファイル名は書きません．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nagano &quot;red blue&quot; ishikawa
 </code></pre></div>
-<p>課題2-3で加わる表示は次のとおりです．最後の5行が，コマンド引数による表示です．</p>
+<p>課題2-3で加わる表示は次のとおりです．
+最後の5行が，起動時の引数による表示です．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>count=2
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>arg1=nagano
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>arg2=ishikawa
@@ -2962,11 +3000,17 @@
 <a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>arg3=ishikawa
 <a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>hokuriku!
 </code></pre></div>
-<p>コマンド引数を空にして実行すると，最後の5行の代わりに<code>count=0</code>の1行だけが表示されます．</p>
-<p><code>argv[0]</code>はプログラム名なので，<code>argv + 1</code>を渡して<code>argv[1]</code>以降だけを調べます．<code>argc - 1</code>個の要素はすべて有効な文字列で，<code>argv[argc]</code>は<code>NULL</code>です．引用符で囲んだ<code>"red blue"</code>は空白を含む1つの引数になり，引用符そのものは文字列に含まれません．引数欄に<code>""</code>と書くと，空文字列が1個渡されます．</p>
-<p><code>fukui</code>と<code>ishikawa</code>の両方があっても，<code>hokuriku!</code>は1回だけです．大文字を含む<code>Toyama</code>は<code>toyama</code>と一致しません．<code>items[i] == "toyama"</code>のように<code>==</code>で比べると，文字の並びではなく文字列の先頭アドレスを比べることになるので，<code>strcmp</code>を使います．</p>
+<p>「コマンド引数」欄を空にして実行すると，最後の5行の代わりに<code>count=0</code>の1行だけが表示されます．</p>
+<p><code>argv[0]</code>はプログラム名なので，<code>argv + 1</code>を渡して<code>argv[1]</code>以降だけを調べます．
+<code>argc - 1</code>個の要素はすべて有効な文字列で，<code>argv[argc]</code>は<code>NULL</code>です．
+引用符で囲んだ<code>"red blue"</code>は空白を含む1つの引数になり，引用符そのものは文字列に含まれません．
+引数欄に<code>""</code>と書くと，空文字列が1個渡されます．</p>
+<p><code>fukui</code>と<code>ishikawa</code>の両方があっても，<code>hokuriku!</code>は1回だけです．
+大文字を含む<code>Toyama</code>は<code>toyama</code>と一致しません．
+<code>items[i] == "toyama"</code>のように<code>==</code>で比べると，文字の並びではなく文字列の先頭アドレスを比べることになるので，<code>strcmp</code>を使います．</p>
 <h2 id="3">課題3　バイト列を保存する<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<p><code>Binary</code>プロジェクトに<code>binary.c</code>を作ります．この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
+<p><code>Binary</code>プロジェクトに<code>binary.c</code>を作ります．
+この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
 <li>課題3-1：バイト列をバイナリモードで書いて読み戻す．</li>
 <li>課題3-2：変数のバイト並びと1バイトのビットを表示する．</li>
@@ -2994,9 +3038,15 @@
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>more.bin n=5: 41 00 42 0A FF
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>utf8.bin n=4: E3 81 82 0A
 </code></pre></div>
-<p><code>n</code>は<code>fread</code>が実際に読んだ要素数で，ここでは<code>size=1</code>なのでバイト数と一致し，ファイルの大きさにもなります．<code>buffer</code>は16要素ありますが，使えるのは最初の<code>n</code>個だけです．残りの要素は読んでいないので表示しません．16バイトより大きいファイルは1回の<code>fread</code>では読み切れないので，ここでは5バイト以下に限っています．</p>
-<p>途中に00があっても，終端文字ではなく個数で読み書きしているので，その後ろの<code>42 0A</code>も扱えます．<code>fread</code>は後ろに<code>\0</code>を書かないので，<code>buffer</code>を<code>%s</code>で表示しません．</p>
-<p><code>utf8.bin</code>は，ソースに日本語を直接書かずに，UTF-8の「あ」（<code>E3 81 82</code>）とLFを表したものです．画面で「あ」と表示できるかどうかではなく，書いたバイトと読んだバイトが一致することを確かめます．UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，この形式には付けません．</p>
+<p><code>n</code>は<code>fread</code>が実際に読んだ要素数で，ここでは<code>size=1</code>なのでバイト数と一致し，ファイルの大きさにもなります．
+<code>buffer</code>は16要素ありますが，使えるのは最初の<code>n</code>個だけです．
+残りの要素は読んでいないので表示しません．
+16バイトより大きいファイルは1回の<code>fread</code>では読み切れないので，ここでは5バイト以下に限っています．</p>
+<p>途中に00があっても，終端文字ではなく個数で読み書きしているので，その後ろの<code>42 0A</code>も扱えます．
+<code>fread</code>は後ろに<code>\0</code>を書かないので，<code>buffer</code>を<code>%s</code>で表示しません．</p>
+<p><code>utf8.bin</code>は，ソースに日本語を直接書かずに，UTF-8の「あ」（<code>E3 81 82</code>）とLFを表したものです．
+画面で「あ」と表示できるかどうかではなく，書いたバイトと読んだバイトが一致することを確かめます．
+UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，この形式には付けません．</p>
 <h3 id="3-2">課題3-2　バイト順とビットを表示する<a class="headerlink" href="#3-2" title="Permanent link">&para;</a></h3>
 <p><code>unsigned short</code>の値がメモリ上でどの順にバイトを並べているかと，1バイトのビット列を表示する関数を加えたプログラムを作成し，値1と<code>0x1234</code>のバイト順と，3つのバイトのビット列を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -3005,7 +3055,9 @@
 <li>関数<code>void print_bits(unsigned char byte)</code>を作る．<code>printf("byte=0x%02X bits=", (unsigned int)byte);</code>を実行し，続けてビット7からビット0まで<code>1</code>または<code>0</code>を<code>putchar</code>で表示して改行する．</li>
 <li><code>main</code>では，課題3-1の表示の後に，<code>print_representation(1);</code>，<code>print_representation(0x1234);</code>，<code>print_bits(0x01);</code>，<code>print_bits(0x34);</code>，<code>print_bits(0x12);</code>の順に呼ぶ．</li>
 </ul>
-<p>課題3-2で加わる表示は次のとおりです．<code>size</code>とバイトの順序は環境によって異なります．次は通常のVisual Studio（x64）での表示です．</p>
+<p>課題3-2で加わる表示は次のとおりです．
+<code>size</code>とバイトの順序は環境によって異なります．
+次は通常のVisual Studio（x64）での表示です．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>value=0x0001 size=2 bytes=01 00
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>value=0x1234 size=2 bytes=34 12
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>byte=0x01 bits=00000001
@@ -3024,12 +3076,19 @@
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p>ビット<code>bit</code>が1かどうかは，<code>(byte &amp; (1u &lt;&lt; bit)) != 0</code>で調べられます．<code>bit</code>を7から0へ減らしながら調べると，上位ビットから表示できます．</p>
+<p>ビット<code>bit</code>が1かどうかは，<code>(byte &amp; (1u &lt;&lt; bit)) != 0</code>で調べられます．
+<code>bit</code>を7から0へ減らしながら調べると，上位ビットから表示できます．</p>
 </details>
-<p>x64のWindowsはリトルエンディアンなので，<code>0x1234</code>の下位バイト<code>34</code>が先に並びます．ビッグエンディアンの環境なら<code>12 34</code>です．先のバイトが<code>34</code>だからといって，値が<code>0x3412</code>に変わったわけではありません．メモリへ保存する順序の違いです．</p>
-<p>バイト順は複数バイトの並び順で，1バイトの中のビットを反転する話ではありません．各バイトの中は，どちらの環境でも上位ビットから<code>00110100</code>のように表示します．<code>sizeof value</code>を使っているので，<code>unsigned short</code>が2バイトでない環境でもループは正しい回数で終わります．</p>
+<p>x64のWindowsはリトルエンディアンなので，<code>0x1234</code>の下位バイト<code>34</code>が先に並びます．
+ビッグエンディアンの環境なら<code>12 34</code>です．
+先のバイトが<code>34</code>だからといって，値が<code>0x3412</code>に変わったわけではありません．
+メモリへ保存する順序の違いです．</p>
+<p>バイト順は複数バイトの並び順で，1バイトの中のビットを反転する話ではありません．
+各バイトの中は，どちらの環境でも上位ビットから<code>00110100</code>のように表示します．
+<code>sizeof value</code>を使っているので，<code>unsigned short</code>が2バイトでない環境でもループは正しい回数で終わります．</p>
 <h2 id="4">課題4　テキストを書き出す<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p><code>WriteText</code>プロジェクトに<code>write_text.c</code>を作ります．この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
+<p><code>WriteText</code>プロジェクトに<code>write_text.c</code>を作ります．
+この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
 <li>課題4-1：モード<code>w</code>と<code>a</code>で書き，行数を比べる．</li>
 <li>課題4-2：モード<code>wx</code>で書く．</li>
@@ -3050,8 +3109,12 @@
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>scores.txt mode=a: ok=1 lines=9
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>scores.txt mode=w: ok=1 lines=3
 </code></pre></div>
-<p><code>w</code>は開く時点で以前の内容を消すので，2回続けても6行にはなりません．<code>a</code>は末尾へ追記するので，3行ずつ増えます．ファイルがない場合は，<code>a</code>も新しく作ります．最後に<code>w</code>で書くので，実行後の<code>scores.txt</code>は72，85，60の3行で，何回実行し直しても同じ表示になります．</p>
-<p>Windowsのテキストモードでは<code>\n</code>がCRLFとして保存されるので，<code>scores.txt</code>は9バイトではなく12バイトになります．読むときにはLFへ戻るので，<code>count_lines</code>の結果は変わりません．</p>
+<p><code>w</code>は開く時点で以前の内容を消すので，2回続けても6行にはなりません．
+<code>a</code>は末尾へ追記するので，3行ずつ増えます．
+ファイルがない場合は，<code>a</code>も新しく作ります．
+最後に<code>w</code>で書くので，実行後の<code>scores.txt</code>は72，85，60の3行で，何回実行し直しても同じ表示になります．</p>
+<p>Windowsのテキストモードでは<code>\n</code>がCRLFとして保存されるので，<code>scores.txt</code>は9バイトではなく12バイトになります．
+読むときにはLFへ戻るので，<code>count_lines</code>の結果は変わりません．</p>
 <h3 id="4-2">課題4-2　新しいファイルだけを作る<a class="headerlink" href="#4-2" title="Permanent link">&para;</a></h3>
 <p>新しいファイルだけを作るモード<code>wx</code>で書く処理を加えたプログラムを作成し，ファイルがない場合とある場合の結果を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -3061,7 +3124,8 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">removeはファイルを消す</p>
-<p><code>remove</code>はごみ箱を経由せずにファイルを削除します．引数は<code>"new_scores.txt"</code>だけにし，他の名前を書かないでください．</p>
+<p><code>remove</code>はごみ箱を経由せずにファイルを削除します．
+引数は<code>"new_scores.txt"</code>だけにし，他の名前を書かないでください．</p>
 </div>
 <p>課題4-2で加わる表示は次のとおりです．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>new_scores.txt mode=wx: ok=1 lines=3
@@ -3078,7 +3142,10 @@
 <a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>new_scores.txt mode=wx: ok=0 lines=3
 <a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>scores.txt mode=wx: ok=0 lines=3
 </code></pre></div>
-<p><code>wx</code>は，ファイルが既にあれば開くのに失敗します．そのため，2回目の<code>new_scores.txt</code>と<code>scores.txt</code>は<code>ok=0</code>になり，内容は3行のまま残ります．既存のファイルを誤って上書きしないために使うモードです．失敗したときに自動で<code>w</code>へ切り替えると保護の意味がなくなるので，別の未使用の名前を使います．</p>
+<p><code>wx</code>は，ファイルが既にあれば開くのに失敗します．
+そのため，2回目の<code>new_scores.txt</code>と<code>scores.txt</code>は<code>ok=0</code>になり，内容は3行のまま残ります．
+既存のファイルを誤って上書きしないために使うモードです．
+失敗したときに自動で<code>w</code>へ切り替えると保護の意味がなくなるので，別の未使用の名前を使います．</p>
 <table>
 <thead>
 <tr>
@@ -3105,13 +3172,15 @@
 </tr>
 </tbody>
 </table>
-<p><code>fprintf</code>がすべて成功していても，<code>fclose</code>の戻り値は調べます．出力はメモリ上にためられていることがあり，閉じるときに実際に書き込まれて失敗する場合があるからです．</p>
+<p><code>fprintf</code>がすべて成功していても，<code>fclose</code>の戻り値は調べます．
+出力はメモリ上にためられていることがあり，閉じるときに実際に書き込まれて失敗する場合があるからです．</p>
 <h2 id="1_1">発展1　数値をテキスト・バイナリで往復する<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h2>
 <p>3つの<code>double</code>をテキスト形式とバイナリ形式の両方で保存して読み戻すプログラムを作成し，2組の値で，読み戻した値と，保存時の桁数による違いを確認してください．</p>
-<p><code>NumberFormats</code>プロジェクトに<code>number_formats.c</code>を作ります．保存形式は次のとおりです．</p>
+<p><code>NumberFormats</code>プロジェクトに<code>number_formats.c</code>を作ります．
+保存形式は次のとおりです．</p>
 <ul>
 <li>テキスト形式：最初の行に個数を<code>%d</code>で書き，続けて各値を<code>%.2f</code>で1行ずつ書く．</li>
-<li>バイナリ形式：個数を<code>unsigned char</code>の1バイトで書き，続けて<code>double</code>の値をそのまま<code>fwrite</code>で書く．同じ処理系で読み戻す専用とする．</li>
+<li>バイナリ形式：個数を<code>unsigned char</code>の1バイトで書き，続けて<code>double</code>の値をそのまま<code>fwrite</code>で書く．同じ処理系で読み戻す専用とする（<a href="lec10.html#binary-format">講義の図</a>）．</li>
 </ul>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
@@ -3139,26 +3208,41 @@
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p><code>fwrite</code>の第3引数は<code>size_t</code>です．<code>int</code>の<code>n</code>と比べるときは，<code>(size_t)n</code>のように型をそろえると，符号の異なる比較の警告を避けられます．</p>
+<p><code>fwrite</code>の第3引数は<code>size_t</code>です．
+<code>int</code>の<code>n</code>と比べるときは，<code>(size_t)n</code>のように型をそろえると，符号の異なる比較の警告を避けられます．</p>
 </details>
-<p><code>numbers</code>の値は小数点以下2桁で表せるので，テキストで保存しても読み戻した値は元と同じです．<code>precise</code>は保存時に<code>%.2f</code>で丸められるので，テキスト側は0.120のように3桁目が失われます．バイナリ側はメモリ上の<code>double</code>をそのまま保存しているので，文字列への変換による丸めが入りません．テキストでも十分な桁数で書けば精度を保てるので，「テキストだから必ず精度が失われる」わけではありません．</p>
-<p><code>numbers.bin</code>の大きさは<code>1 + 3 * sizeof(double)</code>バイトで，<code>double</code>が8バイトなら25バイトです．<code>numbers.txt</code>の大きさは文字数と改行方式で変わり，WindowsのCRLFでは22バイト，LFでは18バイトです．この小さな例ではテキストの方が小さくなります．どちらの形式が常に小さい・速いというわけではなく，人が読めること，交換しやすいこと，値を正確に戻せることなど，目的で選びます．</p>
-<p>ここでの<code>fscanf</code>は，この実行で自分が作ったファイルを読むためのものです．任意の外部ファイルに対する厳密な検査ではありません．外部のテキストを検査する例は，発展2で扱います．</p>
+<p><code>numbers</code>の値は小数点以下2桁で表せるので，テキストで保存しても読み戻した値は元と同じです．
+<code>precise</code>は保存時に<code>%.2f</code>で丸められるので，テキスト側は0.120のように3桁目が失われます．
+バイナリ側はメモリ上の<code>double</code>をそのまま保存しているので，文字列への変換による丸めが入りません．
+テキストでも十分な桁数で書けば精度を保てるので，「テキストだから必ず精度が失われる」わけではありません．</p>
+<p><code>numbers.bin</code>の大きさは<code>1 + 3 * sizeof(double)</code>バイトで，<code>double</code>が8バイトなら25バイトです．
+<code>numbers.txt</code>の大きさは文字数と改行方式で変わり，WindowsのCRLFでは22バイト，LFでは18バイトです．
+この小さな例ではテキストの方が小さくなります．
+どちらの形式が常に小さい・速いというわけではなく，人が読めること，交換しやすいこと，値を正確に戻せることなど，目的で選びます．</p>
+<p>ここでの<code>fscanf</code>は，この実行で自分が作ったファイルを読むためのものです．
+任意の外部ファイルに対する厳密な検査ではありません．
+外部のテキストを検査する例は，発展2で扱います．</p>
 <h2 id="2_1">発展2　二乗の一覧を書き出して検索する<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h2>
-<p><code>Squares</code>プロジェクトに<code>squares.c</code>を作ります．この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
+<p><code>Squares</code>プロジェクトに<code>squares.c</code>を作ります．
+この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
 <li>発展2-1：二乗の一覧をファイルへ書き，そのファイルから値を探す．</li>
 <li>発展2-2：形式の正しくないファイルも作って検索する．</li>
 </ol>
-<p>保存形式は講義の「保存形式を先に決める」のとおりです．最初の行が個数<code>N</code>，続く<code>N</code>行が0から<code>N</code>−1までの整数の二乗です．<code>N</code>は0〜100，検索する値と保存する値は0〜9801に限ります．99の二乗が9801なので，この条件では計算のオーバーフローが起きません．</p>
-<p>ファイルの各行は，ASCII・<code>NUL</code>なし・1行1整数・30バイト以内とします．値の前後の空白は許しますが，空行，個数不足，余分な行，範囲外の値は拒否します．最後の行に改行がなくても受け付けます．</p>
+<p>保存形式は講義の「保存形式を先に決める」のとおりです．
+最初の行が個数<code>N</code>，続く<code>N</code>行が0から<code>N</code>−1までの整数の二乗です．
+<code>N</code>は0〜100，検索する値と保存する値は0〜9801に限ります．
+99の二乗が9801なので，この条件では計算のオーバーフローが起きません．</p>
+<p>ファイルの各行は，ASCII・<code>NUL</code>なし・1行1整数・30バイト以内とします．
+値の前後の空白は許しますが，空行，個数不足，余分な行，範囲外の値は拒否します．
+最後の行に改行がなくても受け付けます．</p>
 <h3 id="2-1_1">発展2-1　書き出して検索する<a class="headerlink" href="#2-1_1" title="Permanent link">&para;</a></h3>
 <p>個数<code>N</code>と，0から<code>N</code>−1までの整数の二乗を1行ずつファイルへ書き，そのファイルから整数を探すプログラムを作成し，3つのファイルと範囲外の<code>N</code>で，書き込みと検索の結果を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
 <li><code>stdio.h</code>，<code>stdlib.h</code>，<code>string.h</code>，<code>errno.h</code>，<code>ctype.h</code>をインクルードする．</li>
 <li>関数<code>int write_squares(const char *filename, long n)</code>を作る．<code>n</code>が0〜100でなければ，ファイルを開かずに0を返す．範囲内なら，モード<code>w</code>で開き，<code>fprintf</code>の<code>%ld</code>で<code>n</code>と，<code>0 * 0</code>〜<code>(n - 1) * (n - 1)</code>を1行ずつ書く．書き込みと<code>fclose</code>がすべて成功したら1，それ以外は0を返す．</li>
-<li>関数<code>int parse_value(const char *s, long limit, long *out)</code>を作る．<code>strtol</code>で変換し，数字を読めない，<code>ERANGE</code>，0未満，<code>limit</code>より大きい，のどれかなら0を返す．変換の終わりの後は<code>isspace</code>で空白を読み飛ばし，そこが文字列の終わりでなければ0を返す．成功したときだけ<code>*out</code>へ値を書き込んで1を返す．</li>
+<li>関数<code>int parse_value(const char *s, long limit, long *out)</code>を作る．<code>strtol</code>で変換し，数字を読めない，<code>ERANGE</code>，0未満，<code>limit</code>より大きい，のどれかなら0を返す．変換の終わりの後は<code>isspace</code>で空白を読み飛ばし（文字は<code>unsigned char</code>へ変換して渡す），そこが文字列の終わりでなければ0を返す．成功したときだけ<code>*out</code>へ値を書き込んで1を返す．</li>
 <li>関数<code>int read_value(FILE *fp, long limit, long *out)</code>を作る．<code>char line[64];</code>へ<code>fgets</code>で1行読み，読めなければ0を返す．行末の<code>'\n'</code>，続けてその前の<code>'\r'</code>があれば取り除き，残りが30バイトより長ければ0を返す．それ以外は<code>parse_value(line, limit, out)</code>の結果を返す．</li>
 <li>関数<code>int check_value(const char *filename, long target, int *found)</code>を作る．<ul>
 <li>モード<code>r</code>で開き，<code>read_value</code>で個数<code>n</code>（上限100）を読む．</li>
@@ -3233,7 +3317,15 @@
 <a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>squares100.txt 9801: found
 <a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>missing.txt 9: invalid
 </code></pre></div>
-<p><code>squares.txt</code>は4，0，1，4，9の5行です．<code>squares0.txt</code>は個数0の1行だけなので，0も見つかりません．<code>squares100.txt</code>はヘッダを含めて101行で，最後の行は9801です．<code>n=101</code>はファイルを開く前に拒否するので，<code>bad.txt</code>は作られません．</p>
+<details class="tip">
+<summary>ヒント</summary>
+<p><code>isspace</code>へ<code>char</code>の値をそのまま渡すと，負の値になる文字で未定義の動作になります．
+<code>isspace((unsigned char)*p)</code>のように<code>unsigned char</code>へ変換してから渡します．</p>
+</details>
+<p><code>squares.txt</code>は4，0，1，4，9の5行です．
+<code>squares0.txt</code>は個数0の1行だけなので，0も見つかりません．
+<code>squares100.txt</code>はヘッダを含めて101行で，最後の行は9801です．
+<code>n=101</code>はファイルを開く前に拒否するので，<code>bad.txt</code>は作られません．</p>
 <h3 id="2-2_1">発展2-2　形式の正しくないファイルを検索する<a class="headerlink" href="#2-2_1" title="Permanent link">&para;</a></h3>
 <p>いろいろな内容のファイルを作って9を検索する処理を加えたプログラムを作成し，8通りの内容で，受け付けるファイルと拒否するファイルを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
@@ -3323,8 +3415,13 @@
 <a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>header.txt 9: invalid
 <a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>empty.txt 9: invalid
 </code></pre></div>
-<p>ヘッダに個数が書かれていても，その個数の行が本当にあるかは別に確かめます．<code>short.txt</code>は9の行がないので個数不足，<code>extra.txt</code>は値を読み終えた後に空行が残るので失敗です．<code>read_value</code>が失敗したときは，その呼び出しで得られなかった値を使いません．</p>
-<p>このプログラムが検査するのはファイルの形式で，各値が本当に0，1，4，9という順の二乗になっているかまでは調べません．例えば，個数2で5と6を持つファイルも受け付けます．「ファイル形式の検査」と「値が特定の計算結果かの検査」は別のものです．値を集めるだけなら固定長の配列に保存する方法もありますが，検索だけなら1個ずつ比べられるので，全体を配列に保存していません．</p>
+<p>ヘッダに個数が書かれていても，その個数の行が本当にあるかは別に確かめます．
+<code>short.txt</code>は9の行がないので個数不足，<code>extra.txt</code>は値を読み終えた後に空行が残るので失敗です．
+<code>read_value</code>が失敗したときは，その呼び出しで得られなかった値を使いません．</p>
+<p>このプログラムが検査するのはファイルの形式で，各値が本当に0，1，4，9という順の二乗になっているかまでは調べません．
+例えば，個数2で5と6を持つファイルも受け付けます．
+「ファイル形式の検査」と「値が特定の計算結果かの検査」は別のものです．
+値を集めるだけなら固定長の配列に保存する方法もありますが，検索だけなら1個ずつ比べられるので，全体を配列に保存していません．</p>
 <h2 id="_5">確認問題<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>この節は自習用で，成績には含めません．</p>
 <ol>
