@@ -8,7 +8,7 @@ int main(int argc, char *argv[])
         return 1;
     }
     FILE *fp = fopen(argv[1], "r");
-    if (fp == NULL) { perror("fopen"); return 1; }
+    if (fp == NULL) { fprintf(stderr, "cannot open %s\n", argv[1]); return 1; }
     char line[32];
     int failed = 0;
     while (fgets(line, sizeof line, fp) != NULL) {
