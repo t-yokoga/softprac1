@@ -1608,7 +1608,7 @@
           <li class="md-nav__item">
   <a href="#2-3" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-3 起動時の引数を調べる
+      課題2-3 コマンドライン引数を調べる
     </span>
   </a>
   
@@ -2269,7 +2269,7 @@
           <li class="md-nav__item">
   <a href="#2-3" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-3 起動時の引数を調べる
+      課題2-3 コマンドライン引数を調べる
     </span>
   </a>
   
@@ -2495,7 +2495,7 @@
 </tr>
 <tr>
 <td>2</td>
-<td>数値文字列と起動時の引数</td>
+<td>数値文字列とコマンドライン引数</td>
 <td><code>strtol</code>による検査，合計，<code>argc</code>と<code>argv</code></td>
 </tr>
 <tr>
@@ -2568,7 +2568,7 @@
 </ul>
 <p>今回のプログラムはどれも入力を待ちません．
 実行するとすぐに結果を表示して終了します．
-起動時の引数を設定するのは課題2だけです．</p>
+コマンドライン引数を設定するのは課題2だけです．</p>
 <h2 id="1">課題1　ファイルを読む<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p><code>ReadText</code>プロジェクトに<code>read_text.c</code>を作ります．
 この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
@@ -2752,7 +2752,7 @@ Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFに
 <ol>
 <li>課題2-1：文字列が0〜100の整数かどうかを調べる．</li>
 <li>課題2-2：文字列の配列に入った整数を合計する．</li>
-<li>課題2-3：起動時の引数を表示して，特定の文字列を探す．</li>
+<li>課題2-3：コマンドライン引数を表示して，特定の文字列を探す．</li>
 </ol>
 <p>課題2-1と2-2は，文字列の配列を<code>main</code>の中で用意して確かめます．
 課題2-3で，同じ形の配列として<code>argv</code>を使います．</p>
@@ -2898,8 +2898,8 @@ Windowsと他の環境で<code>long</code>の大きさは同じとは限らな�
 途中に<code>x</code>があると，その前の12を加えていても合計は表示しません．</p>
 <p><code>items</code>の型<code>char *items[]</code>は，<code>main</code>の<code>argv</code>と同じ形です．
 課題2-3では，この形の関数へ<code>argv</code>を渡します．</p>
-<h3 id="2-3">課題2-3　起動時の引数を調べる<a class="headerlink" href="#2-3" title="Permanent link">&para;</a></h3>
-<p>受け取った文字列を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，<code>main</code>で用意した配列による4通りの呼び出しと，起動時の引数<code>nagano "red blue" ishikawa</code>で結果を確認してください．</p>
+<h3 id="2-3">課題2-3　コマンドライン引数を調べる<a class="headerlink" href="#2-3" title="Permanent link">&para;</a></h3>
+<p>受け取った文字列を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，<code>main</code>で用意した配列による4通りの呼び出しと，コマンドライン引数<code>nagano "red blue" ishikawa</code>で結果を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
 <li>関数<code>int has_hokuriku(int n, char *items[])</code>を作る．<code>items[0]</code>〜<code>items[n - 1]</code>のどれかが<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかと<code>strcmp</code>で一致すれば1，そうでなければ0を返す．</li>
@@ -2937,7 +2937,7 @@ Windowsと他の環境で<code>long</code>の大きさは同じとは限らな�
 </tr>
 <tr>
 <td><code>show_args(argc - 1, argv + 1)</code></td>
-<td>起動時の引数（プログラム名を除く）</td>
+<td>コマンドライン引数（プログラム名を除く）</td>
 </tr>
 </tbody>
 </table>
@@ -2946,7 +2946,7 @@ Windowsと他の環境で<code>long</code>の大きさは同じとは限らな�
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nagano &quot;red blue&quot; ishikawa
 </code></pre></div>
 <p>課題2-3で加わる表示は次のとおりです．
-最後の5行が，起動時の引数による表示です．</p>
+最後の5行が，コマンドライン引数による表示です．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>count=2
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>arg1=nagano
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>arg2=ishikawa
@@ -3051,8 +3051,8 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <p><code>unsigned short</code>の値がメモリ上でどの順にバイトを並べているかと，1バイトのビット列を表示する関数を加えたプログラムを作成し，値1と<code>0x1234</code>のバイト順と，3つのバイトのビット列を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>関数<code>void print_representation(unsigned short value)</code>を作る．<code>printf("value=0x%04X size=%zu bytes=", (unsigned int)value, sizeof value);</code>を実行し，続けて講義の「バイトオーダを具体的に見る」の断片と同じく，<code>value</code>を<code>const unsigned char *</code>で1バイトずつ<code>%02X</code>で表示する．バイトの間は空白1つで区切り，最後に改行する．</li>
-<li>関数<code>void print_bits(unsigned char byte)</code>を作る．<code>printf("byte=0x%02X bits=", (unsigned int)byte);</code>を実行し，続けてビット7からビット0まで<code>1</code>または<code>0</code>を<code>putchar</code>で表示して改行する．</li>
+<li>関数<code>void print_representation(unsigned short value)</code>を作る．<code>printf("value=0x%04X size=%zu bytes=", (unsigned int)value, sizeof value);</code>を実行し，続けて<a href="lec10.html#byte-order">講義の「バイトオーダ（エンディアン）」</a>の断片と同じく，<code>value</code>を<code>const unsigned char *</code>で1バイトずつ<code>%02X</code>で表示する．バイトの間は空白1つで区切り，最後に改行する．</li>
+<li>関数<code>void print_bits(unsigned char byte)</code>を作る．<code>printf("byte=0x%02X bits=", (unsigned int)byte);</code>を実行し，続けて<a href="lec10.html#bits">講義の「1バイトの中のビットを表示する」</a>と同じく，ビット7からビット0まで<code>1</code>または<code>0</code>を<code>putchar</code>で表示して改行する．</li>
 <li><code>main</code>では，課題3-1の表示の後に，<code>print_representation(1);</code>，<code>print_representation(0x1234);</code>，<code>print_bits(0x01);</code>，<code>print_bits(0x34);</code>，<code>print_bits(0x12);</code>の順に呼ぶ．</li>
 </ul>
 <p>課題3-2で加わる表示は次のとおりです．
@@ -3229,7 +3229,7 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <li>発展2-1：二乗の一覧をファイルへ書き，そのファイルから値を探す．</li>
 <li>発展2-2：形式の正しくないファイルも作って検索する．</li>
 </ol>
-<p>保存形式は講義の「保存形式を先に決める」のとおりです．
+<p>保存形式は<a href="lec10.html#format">講義の「保存形式を先に決める」</a>のとおりです．
 最初の行が個数<code>N</code>，続く<code>N</code>行が0から<code>N</code>−1までの整数の二乗です．
 <code>N</code>は0〜100，検索する値と保存する値は0〜9801に限ります．
 99の二乗が9801なので，この条件では計算のオーバーフローが起きません．</p>
