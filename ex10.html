@@ -1580,17 +1580,17 @@
         <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2 数値と引数の検査
+      課題2 コマンドライン引数と数値
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="課題2 数値と引数の検査">
+    <nav class="md-nav" aria-label="課題2 コマンドライン引数と数値">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#2-1" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-1 数値文字列を検査する
+      課題2-1 コマンドライン引数を調べる
     </span>
   </a>
   
@@ -1599,16 +1599,7 @@
           <li class="md-nav__item">
   <a href="#2-2" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-2 複数の数値を合計する
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      課題2-3 コマンドライン引数を調べる
+      課題2-2 引数を整数として扱う
     </span>
   </a>
   
@@ -2241,17 +2232,17 @@
         <li class="md-nav__item">
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2 数値と引数の検査
+      課題2 コマンドライン引数と数値
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="課題2 数値と引数の検査">
+    <nav class="md-nav" aria-label="課題2 コマンドライン引数と数値">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#2-1" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-1 数値文字列を検査する
+      課題2-1 コマンドライン引数を調べる
     </span>
   </a>
   
@@ -2260,16 +2251,7 @@
           <li class="md-nav__item">
   <a href="#2-2" class="md-nav__link">
     <span class="md-ellipsis">
-      課題2-2 複数の数値を合計する
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      課題2-3 コマンドライン引数を調べる
+      課題2-2 引数を整数として扱う
     </span>
   </a>
   
@@ -2445,7 +2427,7 @@
 <td><code>read_text.c</code></td>
 </tr>
 <tr>
-<td>課題2-1〜2-3：数値と引数の検査</td>
+<td>課題2-1〜2-2：コマンドライン引数と数値</td>
 <td><code>Arguments</code></td>
 <td><code>arguments.c</code></td>
 </tr>
@@ -2495,8 +2477,8 @@
 </tr>
 <tr>
 <td>2</td>
-<td>数値文字列とコマンドライン引数</td>
-<td><code>strtol</code>による検査，合計，<code>argc</code>と<code>argv</code></td>
+<td>コマンドライン引数と数値文字列</td>
+<td><code>argc</code>と<code>argv</code>，<code>strtol</code>による検査と合計</td>
 </tr>
 <tr>
 <td>3</td>
@@ -2559,9 +2541,9 @@
 同じ相対パスでも，作業ディレクトリが違えば別のファイルを指します．</p>
 <h3 id="_4">ソースの書き方<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <ul>
-<li>課題に示した場合は，すべて<code>main</code>から呼び出して表示します．値やファイルを書き換えて実行し直すのではなく，1回の実行ですべての結果が表示されるようにします．</li>
+<li>課題に示した場合は，値やファイルを書き換えて実行し直すのではなく，1回の実行ですべての結果が表示されるようにします．ただし課題2は，「コマンド引数」欄を変えて何回か実行します．</li>
 <li>小問のある課題は，同じファイルへ小問の順に書き足します．前の小問で作った関数や表示は消さずに残します．</li>
-<li>関数の名前，引数，戻り値の型は，課題の指定どおりにします．</li>
+<li>課題1〜4は，ファイル操作などの処理を<code>main</code>の中に自分で書きます．繰り返す処理を自分で関数にまとめてもかまいません．発展課題で関数が指定されている場合は，名前，引数，戻り値の型を指定どおりにします．</li>
 <li>表示は，課題に示した出力と同じにします．</li>
 <li><code>fopen</code>を使うソースは，講義と同じく先頭のインクルードより前に<code>#define _CRT_SECURE_NO_WARNINGS</code>を置きます．</li>
 <li><code>fopen</code>の戻り値が<code>NULL</code>かどうか，読み書き関数の戻り値，<code>fclose</code>の戻り値を調べます．開くのに失敗したときは，読み書きも<code>fclose</code>もしません．</li>
@@ -2577,20 +2559,15 @@
 <li>課題1-2：1行ずつ読んで，各行の長さを表示する．</li>
 </ol>
 <h3 id="1-1-1">課題1-1　1文字ずつ読んで表示する<a class="headerlink" href="#1-1-1" title="Permanent link">&para;</a></h3>
-<p>練習用のテキストファイルを作り，その内容を1文字ずつ読んで表示するプログラムを作成し，空ファイル，最後に改行のないファイル，空白を含む名前，存在しない名前，空の名前で結果を確認してください．</p>
+<p>いくつかのテキストファイルを作り，それぞれを開いて1文字ずつ読んで表示するプログラムを作成し，空ファイル，最後に改行のないファイル，空白を含むファイル名，存在しないファイル名，空のファイル名で結果を確認してください．
+<code>fopen</code>で開く，<code>fputs</code>で書く，<code>fgetc</code>で読む，<code>fclose</code>で閉じる，というファイル操作を自分で書けるようになることが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>関数<code>int write_text_file(const char *filename, const char *text)</code>を作る．<code>filename</code>をモード<code>w</code>で開き，<code>fputs</code>で<code>text</code>を書いて閉じる．開けない，書けない，閉じるのに失敗した，のどれかなら0，成功なら1を返す．</li>
-<li>講義の<code>read_text.c</code>の読み取り部分を，関数<code>int print_file(const char *filename)</code>にする．<ul>
-<li><code>filename</code>が空文字列なら，<code>fopen</code>を呼ばずに0を返す．</li>
-<li>モード<code>r</code>で開けなければ0を返す．</li>
-<li><code>fgetc</code>の戻り値を<code>int</code>で受け取り，<code>EOF</code>以外を<code>putchar</code>で表示する．</li>
-<li>ループの後で<code>ferror</code>を調べ，<code>fclose</code>の戻り値も調べる．読み取り・表示・閉じる処理のどれかが失敗したら0，すべて成功したら1を返す．</li>
-<li>診断メッセージは表示しない．失敗は戻り値だけで知らせる．</li>
+<li><code>main</code>の最初で，次の4つのファイルを作る．<ul>
+<li>ファイルごとに，モード<code>w</code>で<code>fopen</code>し，<code>fputs</code>で内容を書き，<code>fclose</code>で閉じる．</li>
+<li>開けない，書けない，閉じるのに失敗した，のどれかが起きたら，<code>stderr</code>へ<code>write error</code>と表示して1を返す．</li>
 </ul>
 </li>
-<li>関数<code>void show_file(const char *filename)</code>を作る．<code>show_file</code>は<code>printf("\"%s\": [", filename);</code>を実行し，<code>print_file(filename)</code>の戻り値を<code>ok</code>に受け取り，<code>printf("] ok=%d\n", ok);</code>で表示する．</li>
-<li><code>main</code>では，最初に<code>write_text_file</code>で次の4つのファイルを作る．1つでも失敗したら，<code>stderr</code>へ<code>write error</code>と表示して1を返す．</li>
 </ul>
 <table>
 <thead>
@@ -2619,47 +2596,50 @@
 </tbody>
 </table>
 <ul>
-<li>続けて，<code>input.txt</code>，<code>empty.txt</code>，<code>no_newline.txt</code>，<code>my input.txt</code>，<code>missing.txt</code>，<code>""</code>（空文字列）の順に<code>show_file</code>を呼ぶ．<code>missing.txt</code>は作らない．プロジェクトのフォルダに<code>missing.txt</code>という名前のファイルを置かないこと．</li>
+<li>続けて，<code>input.txt</code>，<code>empty.txt</code>，<code>no_newline.txt</code>，<code>my input.txt</code>，<code>missing.txt</code>，<code>""</code>（空文字列）の6つのファイル名について，この順に次の処理を行う．<ol>
+<li><code>printf("\"%s\": ", ファイル名);</code>でファイル名を表示する．</li>
+<li>モード<code>r</code>で<code>fopen</code>する．戻り値が<code>NULL</code>なら<code>printf("cannot open\n");</code>と表示し，次のファイル名へ進む．</li>
+<li><code>putchar('[');</code>を実行してから，<code>fgetc</code>で1文字ずつ読み，<code>EOF</code>でなければ<code>putchar</code>で表示する．<code>fgetc</code>の戻り値は<code>int</code>の変数で受け取る．</li>
+<li><code>EOF</code>になったら，<code>printf("]\n");</code>を実行する．</li>
+<li><code>ferror</code>で読み取りエラーを調べ，エラーなら<code>stderr</code>へ<code>read error</code>と表示する．</li>
+<li><code>fclose</code>で閉じ，失敗したら<code>stderr</code>へ<code>close error</code>と表示する．</li>
+</ol>
+</li>
+<li><code>missing.txt</code>は作らない．プロジェクトのフォルダに<code>missing.txt</code>という名前のファイルを置かないこと．</li>
 </ul>
 <p>表示は次のようになります．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>&quot;input.txt&quot;: [Hello
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>File
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>] ok=1
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>&quot;empty.txt&quot;: [] ok=1
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>]
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>&quot;empty.txt&quot;: []
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>&quot;no_newline.txt&quot;: [Hello
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>File] ok=1
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>File]
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>&quot;my input.txt&quot;: [Hello
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>File
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>] ok=1
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>&quot;missing.txt&quot;: [] ok=0
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>&quot;&quot;: [] ok=0
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>]
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>&quot;missing.txt&quot;: cannot open
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>&quot;&quot;: cannot open
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p><code>print_file</code>は，講義の<code>read_text.c</code>の<code>main</code>から，引数の検査と診断の表示を除いた形です．
-<code>main</code>では失敗が<code>return 1;</code>，成功が<code>return 0;</code>でしたが，<code>print_file</code>では失敗が<code>return 0;</code>，成功が<code>return 1;</code>に変わります．</p>
+<p>ファイルごとに同じ処理を書き並べる代わりに，ファイル名と内容を配列にまとめて<code>for</code>文で繰り返すと，短く書けます．
+例えば<code>const char *names[] = {"input.txt", "empty.txt", "no_newline.txt", "my input.txt"};</code>のように，文字列の配列を使います．
+繰り返す処理を自分で関数にまとめてもかまいません．</p>
 </details>
 <p>角かっこの間が，ファイルから読んだ内容です．
 空ファイルでは最初の<code>fgetc</code>が<code>EOF</code>を返し，<code>ferror</code>も0なので，読むデータがなかっただけで失敗ではありません．
 最後に改行がないファイルでも，<code>File</code>の4文字は読まれ，<code>]</code>がその直後に続きます．</p>
-<p>モード<code>r</code>は存在しないファイルを作らないので，<code>missing.txt</code>は開けずに0になります．
-空の名前は講義と同じく，開く前に拒否します．
+<p>モード<code>r</code>は存在しないファイルを作らないので，<code>missing.txt</code>は開けずに<code>cannot open</code>になります．
+空のファイル名のファイルは作れないので，<code>""</code>も<code>fopen</code>が<code>NULL</code>を返します．
 Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFになり，読むときにLFへ戻るので，表示は書いた文字列と同じです．</p>
 <p>Cの文字列の中では，空白を含む<code>"my input.txt"</code>もそのまま1つのファイル名です．
-これに対して，Visual Studioの「コマンド引数」欄で同じ名前を渡すには，<code>"my input.txt"</code>と引用符で囲みます．
+これに対して，Visual Studioの「コマンド引数」欄で同じファイル名を渡すには，<code>"my input.txt"</code>と引用符で囲みます．
 引用符なしの<code>my input.txt</code>は2つの引数になります．</p>
 <h3 id="1-2">課題1-2　各行の長さを表示する<a class="headerlink" href="#1-2" title="Permanent link">&para;</a></h3>
-<p>ファイルの各行の長さを表示する関数を加えたプログラムを作成し，改行のない最後の行，空行，31文字の行，32文字の行で，表示される長さを確認してください．</p>
+<p>ファイルを1行ずつ読んで各行の長さを表示する処理を加えたプログラムを作成し，改行のない最後の行，空行，31文字の行，32文字の行で，表示される長さを確認してください．
+<code>fgets</code>で1行ずつ読み，<a href="lec10.html#line-length">講義の「行単位で長さを調べる」</a>の2つの注意（行末の改行と，配列に入りきらない行）に対応できるようになることが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>講義の<code>line_lengths.c</code>の処理を，関数<code>int print_line_lengths(const char *filename)</code>にする．<ul>
-<li>空文字列の名前と，開けない場合は0を返す．</li>
-<li><code>char line[32];</code>へ<code>fgets</code>で読み，改行を除いた長さを<code>printf("%zu\n", length);</code>で1行ずつ表示する．</li>
-<li>長さ31で改行が配列にないときは，もう1文字読む．それが改行でも<code>EOF</code>でもなければ，長すぎる行として読み取りをやめ，0を返す．</li>
-<li><code>ferror</code>と<code>fclose</code>の結果も調べ，すべて成功したら1を返す．診断メッセージは表示しない．</li>
-</ul>
-</li>
-<li>関数<code>void show_lengths(const char *filename)</code>を作る．<code>show_lengths</code>は<code>printf("%s:\n", filename);</code>を実行し，<code>print_line_lengths(filename)</code>の戻り値を<code>ok</code>に受け取り，<code>printf("ok=%d\n", ok);</code>で表示する．</li>
 <li><code>main</code>の最初で作るファイルに，次の3つを加える．</li>
 </ul>
 <table>
@@ -2685,58 +2665,59 @@ Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFに
 </tbody>
 </table>
 <ul>
-<li>課題1-1の表示の後に，<code>input.txt</code>，<code>empty.txt</code>，<code>abc.txt</code>，<code>a31.txt</code>，<code>a32.txt</code>の順に<code>show_lengths</code>を呼ぶ．</li>
+<li>課題1-1の表示の後に，<code>input.txt</code>，<code>empty.txt</code>，<code>abc.txt</code>，<code>a31.txt</code>，<code>a32.txt</code>の順に，次の処理を行う．<ol>
+<li><code>printf("%s:\n", ファイル名);</code>でファイル名を表示する．</li>
+<li>モード<code>r</code>で<code>fopen</code>する．戻り値が<code>NULL</code>なら<code>printf("cannot open\n");</code>と表示し，次のファイル名へ進む．</li>
+<li><code>char line[32];</code>へ<code>fgets</code>で1行ずつ読み，改行を除いた長さを<code>printf("%zu\n", length);</code>で表示する．行末に改行があるときだけ，それを除く．</li>
+<li>長さ31で改行が配列にないときは，<code>fgetc</code>でもう1文字読む．それが改行でも<code>EOF</code>でもなければ，<code>printf("too long\n");</code>と表示して，そのファイルの読み取りをやめる．</li>
+<li>課題1-1と同じく，<code>ferror</code>と<code>fclose</code>の結果を調べる．</li>
+</ol>
+</li>
 </ul>
 <p>課題1-2で加わる表示は次のとおりです．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>input.txt:
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>5
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>4
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ok=1
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>empty.txt:
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ok=1
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>abc.txt:
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>empty.txt:
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>abc.txt:
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>3
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>0
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>3
-<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>0
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>3
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>ok=1
-<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>a31.txt:
-<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>31
-<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>ok=1
-<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>a32.txt:
-<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>ok=0
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>a31.txt:
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>31
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>a32.txt:
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>too long
 </code></pre></div>
 <p>課題1全体の表示は次のようになります．</p>
 <div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&quot;input.txt&quot;: [Hello
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>File
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>] ok=1
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>&quot;empty.txt&quot;: [] ok=1
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>]
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>&quot;empty.txt&quot;: []
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>&quot;no_newline.txt&quot;: [Hello
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>File] ok=1
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>File]
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>&quot;my input.txt&quot;: [Hello
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>File
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>] ok=1
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>&quot;missing.txt&quot;: [] ok=0
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>&quot;&quot;: [] ok=0
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>]
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>&quot;missing.txt&quot;: cannot open
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>&quot;&quot;: cannot open
 <a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>input.txt:
 <a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>5
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>4
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>ok=1
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>empty.txt:
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>ok=1
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>abc.txt:
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>empty.txt:
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>abc.txt:
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>3
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>0
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>3
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>0
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>3
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>ok=1
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>a31.txt:
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>31
-<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>ok=1
-<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>a32.txt:
-<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a>ok=0
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>a31.txt:
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>31
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>a32.txt:
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>too long
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p><code>a31.txt</code>と<code>a32.txt</code>の内容は，<code>A</code>の個数を数え間違えないように，10個ずつ区切って確かめてから書きます．</p>
+<p>講義の「2つの注意に対応した場合」のコード片は，<code>char line[8]</code>を<code>char line[32]</code>にすれば，そのまま使えます．
+<code>a31.txt</code>と<code>a32.txt</code>の内容は，<code>A</code>の個数を数え間違えないように，10個ずつ区切って確かめてから書きます．
+<code>"AAAAAAAAAA" "AAAAAAAAAA"</code>のように並べた文字列リテラルは，1つの文字列としてつながります．</p>
 </details>
 <p>空ファイルは長さ0の行があるのではなく，行がないので長さを1つも表示しません．
 <code>abc.txt</code>の2行目の空行は長さ0です．
@@ -2744,270 +2725,134 @@ Windowsのテキストモードでは，書くときに<code>\n</code>がCRLFに
 <code>strlen(line)</code>から常に1を引くと，この行の長さが2になってしまいます．
 改行を実際に読み取ったかどうかを調べてから除きます．</p>
 <p><code>a31.txt</code>は31文字で改行がないので，追加で読んだ1文字が<code>EOF</code>になり，31文字の行として扱えます．
-<code>a32.txt</code>では，<code>fgets</code>が31文字を読んだ後の1文字が<code>A</code>なので，長すぎる行として失敗します．
+<code>a32.txt</code>では，<code>fgets</code>が31文字を読んだ後の1文字が<code>A</code>なので，<code>too long</code>になります．
 32文字の行を，31文字と1文字の2行として数えることはありません．</p>
-<h2 id="2">課題2　数値と引数の検査<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h2 id="2">課題2　コマンドライン引数と数値<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p><code>Arguments</code>プロジェクトに<code>arguments.c</code>を作ります．
-この課題では，次の3つの小問を順に行い，同じファイルへ書き足します．</p>
+この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
 <ol>
-<li>課題2-1：文字列が0〜100の整数かどうかを調べる．</li>
-<li>課題2-2：文字列の配列に入った整数を合計する．</li>
-<li>課題2-3：コマンドライン引数を表示して，特定の文字列を探す．</li>
+<li>課題2-1：コマンドライン引数を表示して，特定の文字列を探す．</li>
+<li>課題2-2：コマンドライン引数を整数として読み，0〜100の値を合計する．</li>
 </ol>
-<p>課題2-1と2-2は，文字列の配列を<code>main</code>の中で用意して確かめます．
-課題2-3で，同じ形の配列として<code>argv</code>を使います．</p>
-<h3 id="2-1">課題2-1　数値文字列を検査する<a class="headerlink" href="#2-1" title="Permanent link">&para;</a></h3>
-<p>文字列が0〜100の整数を表すかどうかを<code>strtol</code>で調べるプログラムを作成し，12通りの文字列で，受け付けるものと拒否するものを確認してください．</p>
+<p><code>main</code>の形は<code>int main(int argc, char *argv[])</code>にします．
+この課題では，<a href="lec10.html#arguments">講義の設定</a>で<code>Arguments</code>プロジェクトの「コマンド引数」を変えながら，何回か実行して確かめます．</p>
+<h3 id="2-1">課題2-1　コマンドライン引数を調べる<a class="headerlink" href="#2-1" title="Permanent link">&para;</a></h3>
+<p>受け取ったコマンドライン引数を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，いくつかのコマンドライン引数で結果を確認してください．
+<code>argc</code>と<code>argv</code>に何が入るかを理解することが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li><code>stdio.h</code>，<code>stdlib.h</code>，<code>string.h</code>，<code>errno.h</code>をインクルードする．</li>
-<li>講義の<code>parse_number.c</code>の検査を，関数<code>int parse_score(const char *s, long *value)</code>にする．<code>errno = 0;</code>としてから<code>strtol(s, &amp;end, 10)</code>で変換し，数字を1つも読めない，後ろに文字が残る，<code>errno</code>が<code>ERANGE</code>，0未満，100より大きい，のどれかなら0を返す．このとき<code>*value</code>は変更しない．それ以外なら，変換した値を<code>*value</code>へ書き込んで1を返す．</li>
-<li>関数<code>void check(const char *s)</code>を作る．<code>check</code>は<code>long value;</code>を宣言して<code>parse_score(s, &amp;value)</code>を呼び，成功なら<code>printf("\"%s\" -&gt; %ld\n", s, value);</code>，失敗なら<code>printf("\"%s\" -&gt; invalid\n", s);</code>で表示する．</li>
-<li><code>main</code>では，次の12個の文字列について，表の順に<code>check</code>を呼ぶ．</li>
+<li><code>printf("count=%d\n", argc - 1);</code>で，プログラム名を除いた引数の個数を表示する．</li>
+<li><code>argv[1]</code>〜<code>argv[argc - 1]</code>を順に，<code>printf("arg%d=%s\n", i, argv[i]);</code>で表示する．</li>
+<li><code>argv[1]</code>〜<code>argv[argc - 1]</code>のどれかが<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかと<code>strcmp</code>で一致すれば，最後に<code>puts("hokuriku!");</code>を1回だけ実行する．</li>
 </ul>
+<p>「コマンド引数」欄に次のとおり入力して実行します．
+実行ファイル名は書きません．</p>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>nagano &quot;red blue&quot; ishikawa
+</code></pre></div>
+<p>表示は次のようになります．</p>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>count=3
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>arg1=nagano
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>arg2=red blue
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>arg3=ishikawa
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>hokuriku!
+</code></pre></div>
+<p>「コマンド引数」欄を変えると，課題2-1の表示は次のように変わります．
+それぞれ試して確かめてください．</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: right;">番号</th>
-<th>文字列</th>
-<th style="text-align: right;">番号</th>
-<th>文字列</th>
+<th>「コマンド引数」欄</th>
+<th>表示</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">1</td>
-<td><code>"42"</code></td>
-<td style="text-align: right;">7</td>
-<td><code>" 42"</code></td>
+<td>（空）</td>
+<td><code>count=0</code>の1行だけ</td>
 </tr>
 <tr>
-<td style="text-align: right;">2</td>
-<td><code>"0"</code></td>
-<td style="text-align: right;">8</td>
-<td><code>"42 "</code></td>
+<td><code>fukui ishikawa</code></td>
+<td><code>count=2</code>，<code>arg1=fukui</code>，<code>arg2=ishikawa</code>，<code>hokuriku!</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">3</td>
-<td><code>"100"</code></td>
-<td style="text-align: right;">9</td>
-<td><code>"12x"</code></td>
+<td><code>Toyama</code></td>
+<td><code>count=1</code>，<code>arg1=Toyama</code>（<code>hokuriku!</code>は表示しない）</td>
 </tr>
 <tr>
-<td style="text-align: right;">4</td>
-<td><code>"101"</code></td>
-<td style="text-align: right;">10</td>
-<td><code>"abc"</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">5</td>
-<td><code>"-1"</code></td>
-<td style="text-align: right;">11</td>
 <td><code>""</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">6</td>
-<td><code>"+42"</code></td>
-<td style="text-align: right;">12</td>
-<td><code>"999999999999999999999999999999"</code>（9が30個）</td>
+<td><code>count=1</code>，<code>arg1=</code>（空文字列が1個）</td>
 </tr>
 </tbody>
 </table>
-<p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&quot;42&quot; -&gt; 42
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>&quot;0&quot; -&gt; 0
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>&quot;100&quot; -&gt; 100
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>&quot;101&quot; -&gt; invalid
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>&quot;-1&quot; -&gt; invalid
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>&quot;+42&quot; -&gt; 42
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>&quot; 42&quot; -&gt; 42
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>&quot;42 &quot; -&gt; invalid
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>&quot;12x&quot; -&gt; invalid
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>&quot;abc&quot; -&gt; invalid
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>&quot;&quot; -&gt; invalid
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>&quot;999999999999999999999999999999&quot; -&gt; invalid
-</code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p>12個の文字列は<code>const char *</code>の配列にまとめ，<code>for</code>文で<code>check</code>へ渡すと簡潔に書けます．</p>
+<p>一致する引数があったかどうかを<code>int found = 0;</code>のような変数に記録し，ループの後で<code>found</code>が1なら<code>hokuriku!</code>を表示すると，何個一致しても1回だけ表示できます．</p>
 </details>
+<p><code>argv[0]</code>はプログラム名なので，表示も検索も<code>argv[1]</code>から始めます．
+<code>argv[1]</code>〜<code>argv[argc - 1]</code>はすべて有効な文字列で，<code>argv[argc]</code>は<code>NULL</code>です．
+引用符で囲んだ<code>"red blue"</code>は空白を含む1つの引数になり，引用符そのものは文字列に含まれません．
+<code>""</code>と書くと，空文字列が1個渡されます．</p>
+<p><code>fukui</code>と<code>ishikawa</code>の両方があっても，<code>hokuriku!</code>は1回だけです．
+大文字を含む<code>Toyama</code>は<code>toyama</code>と一致しません．
+<code>argv[i] == "toyama"</code>のように<code>==</code>で比べると，文字の並びではなく文字列の先頭アドレスを比べることになるので，<code>strcmp</code>を使います．</p>
+<h3 id="2-2">課題2-2　引数を整数として扱う<a class="headerlink" href="#2-2" title="Permanent link">&para;</a></h3>
+<p>コマンドライン引数のそれぞれが0〜100の整数かどうかを<code>strtol</code>で調べ，正しい値だけを合計するプログラムを作成し，12個の引数で，受け付けるものと拒否するものを確認してください．
+文字列として受け取った値を，検査してから数値として使えるようになることが目的です．</p>
+<p>プログラムが満たすこと（仕様）は次のとおりです．</p>
+<ul>
+<li><code>stdio.h</code>，<code>stdlib.h</code>，<code>string.h</code>，<code>errno.h</code>をインクルードする．</li>
+<li>課題2-1の表示の後に，<code>argv[1]</code>〜<code>argv[argc - 1]</code>のそれぞれについて，<a href="lec10.html#parse-number">講義の<code>parse_number.c</code></a>と同じ検査をする．<ul>
+<li><code>errno = 0;</code>としてから<code>strtol(argv[i], &amp;end, 10)</code>で変換する．</li>
+<li>数字を1つも読めない，後ろに文字が残る，<code>errno</code>が<code>ERANGE</code>，0未満，100より大きい，のどれかなら<code>printf("\"%s\" -&gt; invalid\n", argv[i]);</code>で表示する．</li>
+<li>それ以外なら<code>printf("\"%s\" -&gt; %ld\n", argv[i], value);</code>で表示し，正しい値の個数を1増やし，値を<code>long</code>の合計に加える．</li>
+</ul>
+</li>
+<li>最後に<code>printf("valid=%d sum=%ld\n", 正しい値の個数, 合計);</code>で表示する．</li>
+</ul>
+<p>「コマンド引数」欄に次のとおり入力して実行します．
+最後の引数は9が30個です．</p>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>42 0 100 101 -1 +42 &quot; 42&quot; &quot;42 &quot; 12x abc &quot;&quot; 999999999999999999999999999999
+</code></pre></div>
+<p>課題2全体の表示は次のようになります．
+<code>arg8=42</code>の行には，<code>42</code>の後ろに空白が1つあります．</p>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>count=12
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>arg1=42
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>arg2=0
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>arg3=100
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>arg4=101
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>arg5=-1
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>arg6=+42
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>arg7= 42
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>arg8=42 
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>arg9=12x
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>arg10=abc
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>arg11=
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>arg12=999999999999999999999999999999
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>&quot;42&quot; -&gt; 42
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>&quot;0&quot; -&gt; 0
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>&quot;100&quot; -&gt; 100
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>&quot;101&quot; -&gt; invalid
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>&quot;-1&quot; -&gt; invalid
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>&quot;+42&quot; -&gt; 42
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>&quot; 42&quot; -&gt; 42
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>&quot;42 &quot; -&gt; invalid
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>&quot;12x&quot; -&gt; invalid
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>&quot;abc&quot; -&gt; invalid
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>&quot;&quot; -&gt; invalid
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>&quot;999999999999999999999999999999&quot; -&gt; invalid
+<a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>valid=5 sum=226
+</code></pre></div>
+<p>課題2-1の<code>nagano "red blue" ishikawa</code>で実行し直すと，課題2-1の5行の後に，3つの引数がすべて<code>invalid</code>と表示され，最後が<code>valid=0 sum=0</code>になります．</p>
+<p>コマンドライン引数の<code>42</code>は，整数42ではなく<code>'4'</code>，<code>'2'</code>，終端からなる文字列です．
+<code>strtol</code>で変換して初めて，計算に使える整数になります．</p>
 <p>0と100は範囲に含まれます．
 <code>strtol</code>は先頭の空白と符号を読み飛ばすので，<code>+42</code>と<code>42</code>は42になります．
 末尾の空白や<code>12x</code>の<code>x</code>は<code>*end != '\0'</code>で拒否するので，途中までの12だけで成功にはなりません．
 <code>abc</code>と空文字列では数字を1つも読めず，<code>end</code>が先頭のままです．</p>
 <p>9が30個の文字列は<code>long</code>の範囲を超え，<code>errno</code>が<code>ERANGE</code>になります．
 Windowsと他の環境で<code>long</code>の大きさは同じとは限らないので，「10桁なら必ず範囲外」のようには判断しません．
-正常な0と変換できなかったときの0は戻り値だけでは区別できないので，<code>end</code>と<code>errno</code>を組み合わせて調べます．</p>
-<h3 id="2-2">課題2-2　複数の数値を合計する<a class="headerlink" href="#2-2" title="Permanent link">&para;</a></h3>
-<p>文字列の配列に入った1〜10個の整数を，それぞれ検査しながら合計するプログラムを作成し，6通りの配列で，合計と拒否される場合を確認してください．</p>
-<p>プログラムが満たすこと（仕様）は次のとおりです．</p>
-<ul>
-<li>関数<code>int sum_scores(int n, char *items[], long *total)</code>を作る．<code>n</code>が1〜10でなければ0を返す．<code>items[0]</code>〜<code>items[n - 1]</code>を順に<code>parse_score</code>で変換して合計し，1つでも失敗したら0を返す．すべて成功したら，合計を<code>*total</code>へ書き込んで1を返す．値を配列にためず，1つ変換するたびに<code>long</code>の合計へ加える．</li>
-<li>関数<code>void show_sum(int n, char *items[])</code>を作る．<code>show_sum</code>は，<code>[</code>に続けて<code>items[0]</code>〜<code>items[n - 1]</code>を空白1つで区切って表示し，<code>sum_scores</code>が成功なら<code>printf("] -&gt; %ld\n", total);</code>，失敗なら<code>printf("] -&gt; invalid\n");</code>で表示する．</li>
-<li><code>main</code>では，課題2-1の表示の後に，次の配列を宣言して表の順に<code>show_sum</code>を呼ぶ．</li>
-</ul>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">three[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;12&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;23&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;34&quot;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">two[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;0&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">bad[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;12&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;x&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;34&quot;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">hundreds[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span style="color: #F8F8F2">                    </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;100&quot;</span><span style="color: #F8F8F2">};</span>
-</code></pre></div>
-<table>
-<thead>
-<tr>
-<th>呼び出し</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>show_sum(3, three)</code></td>
-<td>3個の正しい値</td>
-</tr>
-<tr>
-<td><code>show_sum(2, two)</code></td>
-<td>下限と上限</td>
-</tr>
-<tr>
-<td><code>show_sum(3, bad)</code></td>
-<td>途中に数値でない文字列</td>
-</tr>
-<tr>
-<td><code>show_sum(0, three)</code></td>
-<td>個数が0</td>
-</tr>
-<tr>
-<td><code>show_sum(10, hundreds)</code></td>
-<td>10個の100</td>
-</tr>
-<tr>
-<td><code>show_sum(11, hundreds)</code></td>
-<td>個数が11</td>
-</tr>
-</tbody>
-</table>
-<p>課題2-2で加わる表示は次のとおりです．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[12 23 34] -&gt; 69
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>[0 100] -&gt; 100
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>[12 x 34] -&gt; invalid
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>[] -&gt; invalid
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>[100 100 100 100 100 100 100 100 100 100] -&gt; 1000
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>[100 100 100 100 100 100 100 100 100 100 100] -&gt; invalid
-</code></pre></div>
-<p>各値が0〜100で個数が10個までなので，合計は最大1000で，<code>long</code>の範囲に収まります．
-途中に<code>x</code>があると，その前の12を加えていても合計は表示しません．</p>
-<p><code>items</code>の型<code>char *items[]</code>は，<code>main</code>の<code>argv</code>と同じ形です．
-課題2-3では，この形の関数へ<code>argv</code>を渡します．</p>
-<h3 id="2-3">課題2-3　コマンドライン引数を調べる<a class="headerlink" href="#2-3" title="Permanent link">&para;</a></h3>
-<p>受け取った文字列を1つずつ表示し，<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかがあれば<code>hokuriku!</code>を表示するプログラムを作成し，<code>main</code>で用意した配列による4通りの呼び出しと，コマンドライン引数<code>nagano "red blue" ishikawa</code>で結果を確認してください．</p>
-<p>プログラムが満たすこと（仕様）は次のとおりです．</p>
-<ul>
-<li>関数<code>int has_hokuriku(int n, char *items[])</code>を作る．<code>items[0]</code>〜<code>items[n - 1]</code>のどれかが<code>toyama</code>，<code>ishikawa</code>，<code>fukui</code>のどれかと<code>strcmp</code>で一致すれば1，そうでなければ0を返す．</li>
-<li>関数<code>void show_args(int n, char *items[])</code>を作る．<code>show_args</code>は<code>printf("count=%d\n", n);</code>を実行し，各文字列を<code>printf("arg%d=%s\n", i + 1, items[i]);</code>で表示する．最後に，<code>has_hokuriku</code>が1なら<code>puts("hokuriku!");</code>を1回だけ実行する．</li>
-<li><code>main</code>の形を<code>int main(int argc, char *argv[])</code>にする．</li>
-<li><code>main</code>では，課題2-2の表示の後に，次の配列を宣言して表の順に<code>show_args</code>を呼ぶ．</li>
-</ul>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">nagano[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;nagano&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">twice[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;fukui&quot;</span><span style="color: #F8F8F2">, </span><span style="color: #E6DB74">&quot;ishikawa&quot;</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> </span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">upper[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #E6DB74">&quot;Toyama&quot;</span><span style="color: #F8F8F2">};</span>
-</code></pre></div>
-<table>
-<thead>
-<tr>
-<th>呼び出し</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>show_args(2, nagano)</code></td>
-<td>2番目が一致</td>
-</tr>
-<tr>
-<td><code>show_args(2, twice)</code></td>
-<td>2つとも一致</td>
-</tr>
-<tr>
-<td><code>show_args(1, upper)</code></td>
-<td>大文字を含む</td>
-</tr>
-<tr>
-<td><code>show_args(0, upper)</code></td>
-<td>文字列が0個</td>
-</tr>
-<tr>
-<td><code>show_args(argc - 1, argv + 1)</code></td>
-<td>コマンドライン引数（プログラム名を除く）</td>
-</tr>
-</tbody>
-</table>
-<p><a href="lec10.html#arguments">講義の設定</a>で，<code>Arguments</code>プロジェクトの「コマンド引数」に次のとおり入力してから実行します．
-実行ファイル名は書きません．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>nagano &quot;red blue&quot; ishikawa
-</code></pre></div>
-<p>課題2-3で加わる表示は次のとおりです．
-最後の5行が，コマンドライン引数による表示です．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>count=2
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>arg1=nagano
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>arg2=ishikawa
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>hokuriku!
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>count=2
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>arg1=fukui
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>arg2=ishikawa
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>hokuriku!
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>count=1
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>arg1=Toyama
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>count=0
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>count=3
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>arg1=nagano
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>arg2=red blue
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>arg3=ishikawa
-<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>hokuriku!
-</code></pre></div>
-<p>課題2全体の表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&quot;42&quot; -&gt; 42
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>&quot;0&quot; -&gt; 0
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>&quot;100&quot; -&gt; 100
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>&quot;101&quot; -&gt; invalid
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>&quot;-1&quot; -&gt; invalid
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>&quot;+42&quot; -&gt; 42
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>&quot; 42&quot; -&gt; 42
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>&quot;42 &quot; -&gt; invalid
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>&quot;12x&quot; -&gt; invalid
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>&quot;abc&quot; -&gt; invalid
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>&quot;&quot; -&gt; invalid
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>&quot;999999999999999999999999999999&quot; -&gt; invalid
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>[12 23 34] -&gt; 69
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>[0 100] -&gt; 100
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>[12 x 34] -&gt; invalid
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>[] -&gt; invalid
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>[100 100 100 100 100 100 100 100 100 100] -&gt; 1000
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>[100 100 100 100 100 100 100 100 100 100 100] -&gt; invalid
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>count=2
-<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>arg1=nagano
-<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>arg2=ishikawa
-<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>hokuriku!
-<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>count=2
-<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>arg1=fukui
-<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>arg2=ishikawa
-<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>hokuriku!
-<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>count=1
-<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>arg1=Toyama
-<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>count=0
-<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>count=3
-<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>arg1=nagano
-<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>arg2=red blue
-<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>arg3=ishikawa
-<a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>hokuriku!
-</code></pre></div>
-<p>「コマンド引数」欄を空にして実行すると，最後の5行の代わりに<code>count=0</code>の1行だけが表示されます．</p>
-<p><code>argv[0]</code>はプログラム名なので，<code>argv + 1</code>を渡して<code>argv[1]</code>以降だけを調べます．
-<code>argc - 1</code>個の要素はすべて有効な文字列で，<code>argv[argc]</code>は<code>NULL</code>です．
-引用符で囲んだ<code>"red blue"</code>は空白を含む1つの引数になり，引用符そのものは文字列に含まれません．
-引数欄に<code>""</code>と書くと，空文字列が1個渡されます．</p>
-<p><code>fukui</code>と<code>ishikawa</code>の両方があっても，<code>hokuriku!</code>は1回だけです．
-大文字を含む<code>Toyama</code>は<code>toyama</code>と一致しません．
-<code>items[i] == "toyama"</code>のように<code>==</code>で比べると，文字の並びではなく文字列の先頭アドレスを比べることになるので，<code>strcmp</code>を使います．</p>
+正常な0と変換できなかったときの0は戻り値だけでは区別できないので，<code>end</code>と<code>errno</code>を組み合わせて調べます．
+合計に加えるのは，検査に通った42，0，100，42，42の5個で，合計は226です．</p>
 <h2 id="3">課題3　バイト列を保存する<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p><code>Binary</code>プロジェクトに<code>binary.c</code>を作ります．
 この課題では，次の2つの小問を順に行い，同じファイルへ書き足します．</p>
@@ -3016,28 +2861,37 @@ Windowsと他の環境で<code>long</code>の大きさは同じとは限らな�
 <li>課題3-2：変数のバイト並びと1バイトのビットを表示する．</li>
 </ol>
 <h3 id="3-1">課題3-1　書いたバイト列を読み戻す<a class="headerlink" href="#3-1" title="Permanent link">&para;</a></h3>
-<p>バイト列をモード<code>wb</code>でファイルへ書き，モード<code>rb</code>で読み戻して16進数で表示するプログラムを作成し，途中に00を含む4バイト，末尾にFFを加えた5バイト，UTF-8の「あ」と改行の4バイトで，書いたバイトと読み戻したバイトが一致することを確認してください．</p>
+<p>バイト列をモード<code>wb</code>でファイルへ書き，モード<code>rb</code>で読み戻して16進数で表示するプログラムを作成し，途中に00を含む4バイト，末尾にFFを加えた5バイト，UTF-8の「あ」と改行の4バイトで，書いたバイトと読み戻したバイトが一致することを確認してください．
+<code>fwrite</code>と<code>fread</code>で，個数を指定してバイト列を読み書きできるようになることが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>関数<code>int write_bytes(const char *filename, const unsigned char data[], size_t n)</code>を作る．モード<code>wb</code>で開き，<code>fwrite(data, 1, n, fp)</code>で書いて閉じる．書けた個数が<code>n</code>で，<code>fclose</code>も成功したら1，それ以外は0を返す．</li>
-<li>関数<code>int print_bytes(const char *filename)</code>を作る．<ul>
-<li>モード<code>rb</code>で開き，<code>unsigned char buffer[16];</code>へ<code>fread(buffer, 1, sizeof buffer, fp)</code>で読む．戻り値を<code>size_t n</code>に受け取る．</li>
-<li><code>ferror</code>と<code>fclose</code>を調べ，開けない場合も含めて失敗なら何も表示せず0を返す．</li>
-<li>成功なら<code>printf("%s n=%zu:", filename, n);</code>に続けて，読んだ<code>n</code>バイトだけを<code>printf(" %02X", (unsigned int)buffer[i]);</code>で表示し，改行して1を返す．</li>
+<li><code>main</code>で次の3つの配列を宣言する．</li>
 </ul>
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> data[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0x41</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x00</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x42</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> more[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0x41</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x00</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x42</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0xFF</span><span style="color: #F8F8F2">};</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> utf8[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0xE3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x81</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x82</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">};</span>
+</code></pre></div>
+<ul>
+<li><code>data</code>を<code>bytes.bin</code>，<code>more</code>を<code>more.bin</code>，<code>utf8</code>を<code>utf8.bin</code>に，この順で次のように書いて読み戻す．<ol>
+<li>モード<code>wb</code>で<code>fopen</code>し，<code>fwrite(配列, 1, 配列のバイト数, fp)</code>で書いて，<code>fclose</code>で閉じる．開けない，<code>fwrite</code>の戻り値が配列のバイト数と違う，<code>fclose</code>が失敗した，のどれかなら<code>printf("%s: write error\n", ファイル名);</code>と表示し，次のファイルへ進む．</li>
+<li>モード<code>rb</code>で<code>fopen</code>し，<code>unsigned char buffer[16];</code>へ<code>fread(buffer, 1, sizeof buffer, fp)</code>で読む．戻り値を<code>size_t n</code>に受け取る．</li>
+<li><code>ferror</code>と<code>fclose</code>を調べる．開けない場合も含めて失敗なら<code>printf("%s: read error\n", ファイル名);</code>と表示し，次のファイルへ進む．</li>
+<li><code>printf("%s n=%zu:", ファイル名, n);</code>に続けて，読んだ<code>n</code>バイトだけを<code>printf(" %02X", (unsigned int)buffer[i]);</code>で表示し，改行する．</li>
+</ol>
 </li>
-<li>関数<code>void show_bytes(const char *filename, const unsigned char data[], size_t n)</code>を作る．<code>write_bytes</code>で書いてから<code>print_bytes</code>で表示する．どちらかが失敗したら<code>printf("%s: error\n", filename);</code>で表示する．</li>
-<li><code>main</code>では，次の3つの配列を宣言し，<code>show_bytes("bytes.bin", data, sizeof data);</code>，<code>show_bytes("more.bin", more, sizeof more);</code>，<code>show_bytes("utf8.bin", utf8, sizeof utf8);</code>の順に呼ぶ．</li>
 </ul>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> data[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0x41</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x00</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x42</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> more[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0x41</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x00</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x42</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0xFF</span><span style="color: #F8F8F2">};</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span style="color: #66D9EF">const</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">unsigned</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">char</span><span style="color: #F8F8F2"> utf8[] </span><span style="color: #FF4689">=</span><span style="color: #F8F8F2"> {</span><span style="color: #AE81FF">0xE3</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x81</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x82</span><span style="color: #F8F8F2">, </span><span style="color: #AE81FF">0x0A</span><span style="color: #F8F8F2">};</span>
-</code></pre></div>
 <p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>bytes.bin n=4: 41 00 42 0A
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>more.bin n=5: 41 00 42 0A FF
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>utf8.bin n=4: E3 81 82 0A
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>bytes.bin n=4: 41 00 42 0A
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>more.bin n=5: 41 00 42 0A FF
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>utf8.bin n=4: E3 81 82 0A
 </code></pre></div>
+<details class="tip">
+<summary>ヒント</summary>
+<p>3つの配列は長さが違うので，ファイル名・配列・バイト数をそれぞれ配列にまとめると，<code>for</code>文で繰り返せます．
+例えば<code>const unsigned char *arrays[] = {data, more, utf8};</code>と<code>size_t sizes[] = {sizeof data, sizeof more, sizeof utf8};</code>のようにします．
+<code>sizeof</code>は，配列<code>data</code>そのものに使うと配列全体のバイト数になりますが，ポインタの<code>arrays[i]</code>に使うとポインタの大きさになるので注意します．
+同じ処理を3回書き並べても，繰り返す処理を自分で関数にまとめてもかまいません．</p>
+</details>
 <p><code>n</code>は<code>fread</code>が実際に読んだ要素数で，ここでは<code>size=1</code>なのでバイト数と一致し，ファイルの大きさにもなります．
 <code>buffer</code>は16要素ありますが，使えるのは最初の<code>n</code>個だけです．
 残りの要素は読んでいないので表示しません．
@@ -3048,35 +2902,44 @@ Windowsと他の環境で<code>long</code>の大きさは同じとは限らな�
 画面で「あ」と表示できるかどうかではなく，書いたバイトと読んだバイトが一致することを確かめます．
 UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，この形式には付けません．</p>
 <h3 id="3-2">課題3-2　バイト順とビットを表示する<a class="headerlink" href="#3-2" title="Permanent link">&para;</a></h3>
-<p><code>unsigned short</code>の値がメモリ上でどの順にバイトを並べているかと，1バイトのビット列を表示する関数を加えたプログラムを作成し，値1と<code>0x1234</code>のバイト順と，3つのバイトのビット列を確認してください．</p>
+<p><code>unsigned short</code>の値がメモリ上でどの順にバイトを並べているかと，1バイトのビット列を表示する処理を加えたプログラムを作成し，値1と<code>0x1234</code>のバイト順と，3つのバイト<code>0x01</code>，<code>0x34</code>，<code>0x12</code>のビット列を確認してください．
+メモリ上のバイトの並びと，1バイトの中のビットを，自分で表示できるようになることが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>関数<code>void print_representation(unsigned short value)</code>を作る．<code>printf("value=0x%04X size=%zu bytes=", (unsigned int)value, sizeof value);</code>を実行し，続けて<a href="lec10.html#byte-order">講義の「バイトオーダ（エンディアン）」</a>の断片と同じく，<code>value</code>を<code>const unsigned char *</code>で1バイトずつ<code>%02X</code>で表示する．バイトの間は空白1つで区切り，最後に改行する．</li>
-<li>関数<code>void print_bits(unsigned char byte)</code>を作る．<code>printf("byte=0x%02X bits=", (unsigned int)byte);</code>を実行し，続けて<a href="lec10.html#bits">講義の「1バイトの中のビットを表示する」</a>と同じく，ビット7からビット0まで<code>1</code>または<code>0</code>を<code>putchar</code>で表示して改行する．</li>
-<li><code>main</code>では，課題3-1の表示の後に，<code>print_representation(1);</code>，<code>print_representation(0x1234);</code>，<code>print_bits(0x01);</code>，<code>print_bits(0x34);</code>，<code>print_bits(0x12);</code>の順に呼ぶ．</li>
+<li>課題3-1の表示の後に，<code>unsigned short</code>の値1と<code>0x1234</code>について，この順に次の処理を行う．<ol>
+<li><code>printf("value=0x%04X size=%zu bytes=", (unsigned int)value, sizeof value);</code>を実行する．<code>value</code>は，表示する値を入れた<code>unsigned short</code>の変数とする．</li>
+<li><a href="lec10.html#byte-order">講義の「バイトオーダ（エンディアン）」</a>を参考にして，<code>value</code>を<code>const unsigned char *</code>で1バイトずつ<code>%02X</code>で表示する．バイトの間は空白1つで区切り，最後に改行する．</li>
+</ol>
+</li>
+<li>続けて，<code>unsigned char</code>の値<code>0x01</code>，<code>0x34</code>，<code>0x12</code>について，この順に次の処理を行う．<ol>
+<li><code>printf("byte=0x%02X bits=", (unsigned int)byte);</code>を実行する．<code>byte</code>は，表示する値を入れた<code>unsigned char</code>の変数とする．</li>
+<li><a href="lec10.html#bits">講義の「1バイトの中のビットを表示する」</a>を参考にして，ビット7からビット0まで<code>1</code>または<code>0</code>を<code>putchar</code>で表示して改行する．</li>
+</ol>
+</li>
 </ul>
 <p>課題3-2で加わる表示は次のとおりです．
 <code>size</code>とバイトの順序は環境によって異なります．
 次は通常のVisual Studio（x64）での表示です．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>value=0x0001 size=2 bytes=01 00
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>value=0x1234 size=2 bytes=34 12
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>byte=0x01 bits=00000001
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>byte=0x34 bits=00110100
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>byte=0x12 bits=00010010
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>value=0x0001 size=2 bytes=01 00
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>value=0x1234 size=2 bytes=34 12
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>byte=0x01 bits=00000001
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>byte=0x34 bits=00110100
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>byte=0x12 bits=00010010
 </code></pre></div>
 <p>課題3全体の表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>bytes.bin n=4: 41 00 42 0A
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>more.bin n=5: 41 00 42 0A FF
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>utf8.bin n=4: E3 81 82 0A
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>value=0x0001 size=2 bytes=01 00
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>value=0x1234 size=2 bytes=34 12
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>byte=0x01 bits=00000001
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>byte=0x34 bits=00110100
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>byte=0x12 bits=00010010
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>bytes.bin n=4: 41 00 42 0A
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>more.bin n=5: 41 00 42 0A FF
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>utf8.bin n=4: E3 81 82 0A
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>value=0x0001 size=2 bytes=01 00
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>value=0x1234 size=2 bytes=34 12
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>byte=0x01 bits=00000001
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>byte=0x34 bits=00110100
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>byte=0x12 bits=00010010
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
-<p>ビット<code>bit</code>が1かどうかは，<code>(byte &amp; (1u &lt;&lt; bit)) != 0</code>で調べられます．
+<p><code>const unsigned short values[] = {1, 0x1234};</code>と<code>const unsigned char bytes[] = {0x01, 0x34, 0x12};</code>のように値を配列にまとめ，<code>for</code>文で1つずつ取り出して変数<code>value</code>や<code>byte</code>に入れると，同じ処理を書き並べずに済みます．
+ビット<code>bit</code>が1かどうかは，<code>(byte &amp; (1u &lt;&lt; bit)) != 0</code>で調べられます．
 <code>bit</code>を7から0へ減らしながら調べると，上位ビットから表示できます．</p>
 </details>
 <p>x64のWindowsはリトルエンディアンなので，<code>0x1234</code>の下位バイト<code>34</code>が先に並びます．
@@ -3094,33 +2957,42 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <li>課題4-2：モード<code>wx</code>で書く．</li>
 </ol>
 <h3 id="4-1">課題4-1　上書きと追記を比べる<a class="headerlink" href="#4-1" title="Permanent link">&para;</a></h3>
-<p>72，85，60を1行ずつファイルへ書く処理を，<code>fopen</code>のモードを変えて繰り返すプログラムを作成し，<code>w</code>と<code>a</code>で書いたときのファイルの行数を確認してください．</p>
+<p>72，85，60を1行ずつファイルへ書く処理を，<code>fopen</code>のモードを変えて繰り返すプログラムを作成し，<code>w</code>と<code>a</code>で書いたときのファイルの行数を確認してください．
+<code>fprintf</code>でファイルへ書くことと，モードによって書き方が変わることを確かめるのが目的です．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>関数<code>int write_scores(const char *filename, const char *mode)</code>を作る．<code>filename</code>を<code>mode</code>で開き，<code>fprintf(fp, "%d\n", 値)</code>で72，85，60を1行ずつ書く．開けない場合，<code>fprintf</code>が負の値を返した場合，<code>fclose</code>が失敗した場合は0，成功なら1を返す．</li>
-<li>関数<code>int count_lines(const char *filename)</code>を作る．モード<code>r</code>で開き，<code>fgetc</code>で最後まで読んで改行<code>'\n'</code>の個数を返す．開けない場合や読み取りエラーの場合は−1を返す．</li>
-<li>関数<code>void try_write(const char *filename, const char *mode)</code>を作る．<code>try_write</code>は<code>write_scores(filename, mode)</code>の戻り値を<code>ok</code>に受け取り，<code>printf("%s mode=%s: ok=%d lines=%d\n", filename, mode, ok, count_lines(filename));</code>で表示する．</li>
-<li><code>main</code>では，<code>scores.txt</code>に対して，モード<code>w</code>，<code>w</code>，<code>a</code>，<code>a</code>，<code>w</code>の順に<code>try_write</code>を呼ぶ．</li>
+<li><code>scores.txt</code>に対して，モード<code>w</code>，<code>w</code>，<code>a</code>，<code>a</code>，<code>w</code>の順に，次の処理を行う．<ol>
+<li><code>scores.txt</code>をそのモードで<code>fopen</code>し，<code>fprintf(fp, "%d\n", 値)</code>で72，85，60を1行ずつ書いて，<code>fclose</code>で閉じる．開けない，<code>fprintf</code>が負の値を返した，<code>fclose</code>が失敗した，のどれかなら<code>ok</code>を0，すべて成功したら1とする．</li>
+<li><code>scores.txt</code>をモード<code>r</code>で<code>fopen</code>し，<code>fgetc</code>で最後まで読んで，改行<code>'\n'</code>の個数を数える．これを<code>lines</code>とする．開けない場合や読み取りエラーの場合は，<code>lines</code>を−1とする．</li>
+<li><code>printf("%s mode=%s: ok=%d lines=%d\n", ファイル名, モード, ok, lines);</code>で表示する．</li>
+</ol>
+</li>
 </ul>
 <p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>scores.txt mode=w: ok=1 lines=3
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>scores.txt mode=w: ok=1 lines=3
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>scores.txt mode=a: ok=1 lines=6
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>scores.txt mode=a: ok=1 lines=9
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>scores.txt mode=w: ok=1 lines=3
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>scores.txt mode=w: ok=1 lines=3
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>scores.txt mode=w: ok=1 lines=3
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>scores.txt mode=a: ok=1 lines=6
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>scores.txt mode=a: ok=1 lines=9
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>scores.txt mode=w: ok=1 lines=3
 </code></pre></div>
+<details class="tip">
+<summary>ヒント</summary>
+<p><code>const char *modes[] = {"w", "w", "a", "a", "w"};</code>のようにモードを配列にまとめ，<code>for</code>文で繰り返します．
+課題4-2では対象のファイル名も変わるので，ファイル名も同じ長さの配列にしておくと，課題4-2で要素を加えるだけで済みます．
+繰り返す処理を自分で関数にまとめてもかまいません．</p>
+</details>
 <p><code>w</code>は開く時点で以前の内容を消すので，2回続けても6行にはなりません．
 <code>a</code>は末尾へ追記するので，3行ずつ増えます．
 ファイルがない場合は，<code>a</code>も新しく作ります．
 最後に<code>w</code>で書くので，実行後の<code>scores.txt</code>は72，85，60の3行で，何回実行し直しても同じ表示になります．</p>
 <p>Windowsのテキストモードでは<code>\n</code>がCRLFとして保存されるので，<code>scores.txt</code>は9バイトではなく12バイトになります．
-読むときにはLFへ戻るので，<code>count_lines</code>の結果は変わりません．</p>
+読むときにはLFへ戻るので，数えた行数は変わりません．</p>
 <h3 id="4-2">課題4-2　新しいファイルだけを作る<a class="headerlink" href="#4-2" title="Permanent link">&para;</a></h3>
 <p>新しいファイルだけを作るモード<code>wx</code>で書く処理を加えたプログラムを作成し，ファイルがない場合とある場合の結果を確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li><code>main</code>では，課題4-1の表示の後に，<code>remove("new_scores.txt");</code>を実行する．前回の実行で作られた<code>new_scores.txt</code>を消して，毎回同じ結果にするためである．ファイルがなければ失敗するので，戻り値は調べない．</li>
-<li>続けて，<code>try_write("new_scores.txt", "wx");</code>を2回呼び，最後に<code>try_write("scores.txt", "wx");</code>を呼ぶ．</li>
+<li><code>main</code>の最初（課題4-1の処理より前）に，<code>remove("new_scores.txt");</code>を実行する．前回の実行で作られた<code>new_scores.txt</code>を消して，毎回同じ結果にするためである．ファイルがなければ失敗するので，戻り値は調べない．</li>
+<li>課題4-1の5回の後に，ファイル名とモードの組を<code>new_scores.txt</code>と<code>wx</code>，<code>new_scores.txt</code>と<code>wx</code>，<code>scores.txt</code>と<code>wx</code>の順に加え，課題4-1と同じ処理を行う．</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">removeはファイルを消す</p>
@@ -3128,19 +3000,19 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 引数は<code>"new_scores.txt"</code>だけにし，他の名前を書かないでください．</p>
 </div>
 <p>課題4-2で加わる表示は次のとおりです．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>new_scores.txt mode=wx: ok=1 lines=3
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>new_scores.txt mode=wx: ok=0 lines=3
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>scores.txt mode=wx: ok=0 lines=3
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>new_scores.txt mode=wx: ok=1 lines=3
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>new_scores.txt mode=wx: ok=0 lines=3
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>scores.txt mode=wx: ok=0 lines=3
 </code></pre></div>
 <p>課題4全体の表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>scores.txt mode=w: ok=1 lines=3
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>scores.txt mode=w: ok=1 lines=3
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>scores.txt mode=a: ok=1 lines=6
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>scores.txt mode=a: ok=1 lines=9
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>scores.txt mode=w: ok=1 lines=3
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>new_scores.txt mode=wx: ok=1 lines=3
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>new_scores.txt mode=wx: ok=0 lines=3
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>scores.txt mode=wx: ok=0 lines=3
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>scores.txt mode=w: ok=1 lines=3
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>scores.txt mode=w: ok=1 lines=3
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>scores.txt mode=a: ok=1 lines=6
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>scores.txt mode=a: ok=1 lines=9
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>scores.txt mode=w: ok=1 lines=3
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>new_scores.txt mode=wx: ok=1 lines=3
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>new_scores.txt mode=wx: ok=0 lines=3
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>scores.txt mode=wx: ok=0 lines=3
 </code></pre></div>
 <p><code>wx</code>は，ファイルが既にあれば開くのに失敗します．
 そのため，2回目の<code>new_scores.txt</code>と<code>scores.txt</code>は<code>ok=0</code>になり，内容は3行のまま残ります．
@@ -3201,10 +3073,10 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <li><code>main</code>では，<code>const double numbers[] = {0.5, 1.25, -2.0};</code>と<code>const double precise[] = {0.123, 0.456, -7.891};</code>を宣言し，<code>round_trip("numbers.txt", "numbers.bin", numbers, 3);</code>，<code>round_trip("precision.txt", "precision.bin", precise, 3);</code>の順に呼ぶ．</li>
 </ul>
 <p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>numbers.txt: 0.500 1.250 -2.000
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>numbers.bin: 0.500 1.250 -2.000
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>precision.txt: 0.120 0.460 -7.890
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>precision.bin: 0.123 0.456 -7.891
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>numbers.txt: 0.500 1.250 -2.000
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>numbers.bin: 0.500 1.250 -2.000
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>precision.txt: 0.120 0.460 -7.890
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>precision.bin: 0.123 0.456 -7.891
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
@@ -3306,16 +3178,16 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 </tbody>
 </table>
 <p>表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>write squares.txt n=4: ok=1
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>write squares0.txt n=0: ok=1
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>write squares100.txt n=100: ok=1
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>write bad.txt n=101: ok=0
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>squares.txt 9: found
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>squares.txt 12: not found
-<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>squares0.txt 0: not found
-<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>squares100.txt 0: found
-<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>squares100.txt 9801: found
-<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>missing.txt 9: invalid
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>write squares.txt n=4: ok=1
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>write squares0.txt n=0: ok=1
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>write squares100.txt n=100: ok=1
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>write bad.txt n=101: ok=0
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>squares.txt 9: found
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>squares.txt 12: not found
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>squares0.txt 0: not found
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>squares100.txt 0: found
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>squares100.txt 9801: found
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>missing.txt 9: invalid
 </code></pre></div>
 <details class="tip">
 <summary>ヒント</summary>
@@ -3330,7 +3202,7 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <p>いろいろな内容のファイルを作って9を検索する処理を加えたプログラムを作成し，8通りの内容で，受け付けるファイルと拒否するファイルを確認してください．</p>
 <p>プログラムが満たすこと（仕様）は次のとおりです．</p>
 <ul>
-<li>課題1-1と同じ<code>int write_text_file(const char *filename, const char *text)</code>を作る．</li>
+<li>関数<code>int write_text_file(const char *filename, const char *text)</code>を作る．<code>filename</code>をモード<code>w</code>で開き，<code>fputs</code>で<code>text</code>を書いて閉じる．開けない，書けない，閉じるのに失敗した，のどれかなら0，成功なら1を返す．</li>
 <li>関数<code>void try_content(const char *filename, const char *text)</code>を作る．<code>write_text_file</code>で<code>text</code>を書き，失敗なら<code>printf("%s: write error\n", filename);</code>で表示して戻る．成功なら<code>search(filename, 9)</code>を呼ぶ．</li>
 <li><code>main</code>では，発展2-1の表示の後に，次の表の順に<code>try_content</code>を呼ぶ．</li>
 </ul>
@@ -3386,34 +3258,34 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 </tbody>
 </table>
 <p>発展2-2で加わる表示は次のとおりです．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>no_newline.txt 9: found
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>spaces.txt 9: found
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>short.txt 9: invalid
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>letters.txt 9: invalid
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>large.txt 9: invalid
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>extra.txt 9: invalid
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>header.txt 9: invalid
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>empty.txt 9: invalid
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>no_newline.txt 9: found
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>spaces.txt 9: found
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>short.txt 9: invalid
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>letters.txt 9: invalid
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>large.txt 9: invalid
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>extra.txt 9: invalid
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>header.txt 9: invalid
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>empty.txt 9: invalid
 </code></pre></div>
 <p>発展2全体の表示は次のようになります．</p>
-<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>write squares.txt n=4: ok=1
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>write squares0.txt n=0: ok=1
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>write squares100.txt n=100: ok=1
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>write bad.txt n=101: ok=0
-<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>squares.txt 9: found
-<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>squares.txt 12: not found
-<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>squares0.txt 0: not found
-<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>squares100.txt 0: found
-<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>squares100.txt 9801: found
-<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>missing.txt 9: invalid
-<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>no_newline.txt 9: found
-<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>spaces.txt 9: found
-<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>short.txt 9: invalid
-<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>letters.txt 9: invalid
-<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>large.txt 9: invalid
-<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>extra.txt 9: invalid
-<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>header.txt 9: invalid
-<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>empty.txt 9: invalid
+<div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>write squares.txt n=4: ok=1
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>write squares0.txt n=0: ok=1
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>write squares100.txt n=100: ok=1
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>write bad.txt n=101: ok=0
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>squares.txt 9: found
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>squares.txt 12: not found
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>squares0.txt 0: not found
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>squares100.txt 0: found
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>squares100.txt 9801: found
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>missing.txt 9: invalid
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>no_newline.txt 9: found
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a>spaces.txt 9: found
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>short.txt 9: invalid
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>letters.txt 9: invalid
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>large.txt 9: invalid
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>extra.txt 9: invalid
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>header.txt 9: invalid
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>empty.txt 9: invalid
 </code></pre></div>
 <p>ヘッダに個数が書かれていても，その個数の行が本当にあるかは別に確かめます．
 <code>short.txt</code>は9の行がないので個数不足，<code>extra.txt</code>は値を読み終えた後に空行が残るので失敗です．
@@ -3437,9 +3309,9 @@ UTF-8のBOMを付けるなら先頭に<code>EF BB BF</code>が増えますが，
 <h2 id="_6">チェックリスト<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li>各課題のソースが1つのファイルにまとまり，警告なしでビルドできる．</li>
-<li>1回の実行で，課題に示したすべての場合の結果が表示される．</li>
+<li>1回の実行で，課題に示したすべての場合の結果が表示される（課題2は，課題に示した「コマンド引数」で実行したとき）．</li>
 <li>表示が，課題に示した出力と一致する．</li>
-<li>関数の名前，引数，戻り値の型が課題の指定どおりである．</li>
+<li>発展課題で指定された関数の名前，引数，戻り値の型が，指定どおりである．</li>
 <li>小問のある課題で，前の小問の関数や表示を残している．</li>
 <li><code>fopen</code>の戻り値，読み書き関数の戻り値，<code>fclose</code>の戻り値を調べている．</li>
 <li>課題に示した名前以外のファイルへ書き込んだり，削除したりしていない．</li>
